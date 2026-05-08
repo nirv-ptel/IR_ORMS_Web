@@ -1,0 +1,106 @@
+<div class="flex flex-col bg-dark-500 text-white overflow-hidden border border-gray-800 shadow-2xl rounded-[30px]">
+  <!-- Modal Header -->
+  <div class="px-6 py-3 bg-gray-900 border-b border-gray-800 flex items-center justify-between">
+    <div>
+      <h3 class="text-xl font-bold text-white">{{isEdit ? 'Edit Parcel Entry' : 'Create New Parcel Entry'}}</h3>
+      <p class="text-sm text-secondary-200">Record a new parcel shipment record.</p>
+    </div>
+    <button (click)="close()"
+      class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-red-500/10 text-secondary-200 hover:text-red-500 transition-all">
+      <i class="fa-regular fa-times text-lg"></i>
+    </button>
+  </div>
+
+  <!-- Modal Content -->
+  <div class="px-6 py-4 space-y-4 max-h-[70vh] overflow-y-auto custom-scrollbar">
+    <div class="grid grid-cols-2 gap-x-6 gap-y-2">
+      <!-- Name -->
+      <div class="col-span-2">
+        <label class="text-sm text-secondary-200 tracking-widest pl-1 font-medium italic">Parcel Name / Consignment
+          <span class="text-red-500">*</span></label>
+        <mat-form-field appearance="fill" class="w-full" color="primary">
+          <input matInput type="text" [(ngModel)]="newParcel.name" placeholder="Enter parcel name" class="text-white">
+        </mat-form-field>
+      </div>
+
+      <!-- Revenue -->
+      <div>
+        <label class="text-sm text-secondary-200 tracking-widest pl-1 font-medium italic">Revenue (In Cr.) <span
+            class="text-red-500">*</span></label>
+        <mat-form-field appearance="fill" class="w-full" color="primary">
+          <span matPrefix class="text-secondary-400 mr-1">₹</span>
+          <input matInput type="number" [(ngModel)]="newParcel.revenue" placeholder="0.00" class="text-white font-bold">
+        </mat-form-field>
+      </div>
+
+      <!-- Weight -->
+      <div>
+        <label class="text-sm text-secondary-200 tracking-widest pl-1 font-medium italic">Weight (In Tonnes) <span
+            class="text-red-500">*</span></label>
+        <mat-form-field appearance="fill" class="w-full" color="primary">
+          <input matInput type="number" [(ngModel)]="newParcel.weight" placeholder="0.00" class="text-white font-bold">
+        </mat-form-field>
+      </div>
+
+      <!-- Package Count -->
+      <div>
+        <label class="text-sm text-secondary-200 tracking-widest pl-1 font-medium italic">Package (In Lakh) <span
+            class="text-red-500">*</span></label>
+        <mat-form-field appearance="fill" class="w-full" color="primary">
+          <input matInput type="number" [(ngModel)]="newParcel.package" placeholder="0.00" class="text-white font-bold">
+        </mat-form-field>
+      </div>
+
+      <!-- Select Date -->
+      <div>
+        <label class="text-sm text-secondary-200 tracking-widest pl-1 font-medium italic">Select Date <span
+            class="text-red-500">*</span></label>
+        <mat-form-field appearance="fill" class="w-full" color="primary">
+          <input matInput [matDatepicker]="picker" [(ngModel)]="newParcel.date" placeholder="Choose a date" class="text-white">
+          <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-datepicker #picker></mat-datepicker>
+        </mat-form-field>
+      </div>
+
+      <!-- Item Type -->
+      <div>
+        <label class="text-sm text-secondary-200 tracking-widest pl-1 font-medium italic">Item Type <span
+            class="text-red-500">*</span></label>
+        <mat-form-field appearance="fill" class="w-full" color="primary">
+          <mat-select [(ngModel)]="newParcel.items" placeholder="Select Item Type">
+            <mat-option value="electronics">Electronics</mat-option>
+            <mat-option value="agri">Agricultural</mat-option>
+            <mat-option value="auto">Auto Spare Parts</mat-option>
+            <mat-option value="textile">Textile</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      <!-- Station -->
+      <div>
+        <label class="text-sm text-secondary-200 tracking-widest pl-1 font-medium italic">Station <span
+            class="text-red-500">*</span></label>
+        <mat-form-field appearance="fill" class="w-full" color="primary">
+          <mat-select [(ngModel)]="newParcel.station" placeholder="Select Station">
+            <mat-option value="BCT">Mumbai Central (BCT)</mat-option>
+            <mat-option value="NGP">Nagpur (NGP)</mat-option>
+            <mat-option value="MAS">Chennai Central (MAS)</mat-option>
+            <mat-option value="ST">Surat (ST)</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Footer -->
+  <div class="px-6 py-3 bg-gray-900 border-t border-gray-800 flex items-center gap-4">
+    <button (click)="close()"
+      class="w-1/2 py-3 bg-gray-800 hover:bg-gray-800/70 text-white rounded-xl font-semibold tracking-widest transition-all">
+      Cancel
+    </button>
+    <button (click)="save()"
+      class="w-1/2 py-3 bg-primary-500 hover:bg-primary-600 text-white rounded-xl font-semibold tracking-widest shadow-[0_0_20px_rgba(37,99,235,0.4)] transition-all uppercase">
+      Create Entry
+    </button>
+  </div>
+</div>

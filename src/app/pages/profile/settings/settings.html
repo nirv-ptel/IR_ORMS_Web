@@ -1,0 +1,172 @@
+<div>
+  <!-- Material Tabs Navigation -->
+  <div class="relative">
+    <mat-tab-group class="setting-tabs relative" animationDuration="0ms">
+      
+      <!-- Targets Tab -->
+      <mat-tab class="grow-0" label="Targets">
+        <!-- Page Header -->
+        <div class="flex items-center justify-between mb-6">
+          <div class="space-y-1">
+            <h2 class="text-3xl font-semibold text-white">Revenue Targets</h2>
+            <p class="text-secondary-400 text-sm font-medium">Configure and manage annual performance targets for each category.</p>
+          </div>
+          <div class="flex gap-4 items-center">
+            <button class="bg-secondary-800/50 hover:bg-secondary-800 text-secondary-300 px-5 py-2.5 rounded-lg text-sm font-medium transition-all flex items-center gap-2 border border-secondary-700">
+              <i class="fa-regular fa-download"></i> Export
+            </button>
+            <button (click)="openModal()"
+              class="flex items-center gap-2 px-4 py-2 bg-primary-500 hover:bg-primary-600 text-white rounded-xl font-semibold transition-all">
+              <i class="fa-regular fa-save"></i>
+              <span>Save Changes</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Tab Content -->
+        <div class="bg-dark-600 border border-secondary-800 rounded-xl overflow-hidden shadow-2xl backdrop-blur-xl">
+          <div class="w-full text-left overflow-auto scrollbar-thin relative h-[calc(100vh_-_230px)]">
+            <div class="min-w-max">
+              <!-- Header -->
+              <div class="targets-grid grid z-10 sticky top-0 bg-gray-900 text-sm font-semibold text-secondary-100 border-b border-white/5 tracking-wider">
+                <div class="px-6 py-4">Category</div>
+                <div class="px-6 py-4">Annual Target Value</div>
+                <div class="px-6 py-4">Last Updated</div>
+                <div class="px-6 py-4">Performance</div>
+                <div class="px-6 py-4">Actions</div>
+              </div>
+              
+              <!-- Rows -->
+              <div class="divide-y divide-white/5">
+                <div *ngFor="let target of targets" class="targets-grid grid hover:bg-white/5 transition-colors group items-center">
+                  <div class="px-6 py-3 flex items-center gap-4">
+                    <div class="w-10 h-10 rounded-xl flex items-center justify-center font-bold border" [ngClass]="target.iconBg + ' ' + target.iconBg.replace('bg-', 'border-')">
+                      <i [class]="target.icon"></i>
+                    </div>
+                    <span class="text-sm font-bold text-white group-hover:text-primary-400 transition-colors">{{target.category}}</span>
+                  </div>
+                  <div class="px-6 py-3 text-sm font-semibold text-primary-500 tracking-wider">
+                    {{target.val}}
+                  </div>
+                  <div class="px-6 py-3 text-sm text-secondary-300">
+                    {{target.date}}
+                  </div>
+                  <div class="px-6 py-3">
+                    <div class="flex items-center gap-4">
+                      <div class="h-1.5 flex-1 bg-secondary-900 rounded-full overflow-hidden border border-white/5">
+                        <div class="h-full rounded-full transition-all duration-1000 shadow-[0_0_8px_rgba(37,99,235,0.4)]" 
+                             [ngClass]="target.perfColor" 
+                             [style.width.%]="target.perf"></div>
+                      </div>
+                      <span class="text-xs font-bold text-secondary-200 w-10 text-right">{{target.perf}}%</span>
+                    </div>
+                  </div>
+                  <div class="px-6 py-3 text-center">
+                    <button
+                      class="w-8 h-8 flex items-center justify-center rounded-lg bg-secondary-900 text-secondary-400 hover:text-primary-400 transition-all border border-secondary-800">
+                      <i class="fa-regular fa-pencil"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pagination Container -->
+          <div class="px-8 py-3 bg-gray-900 flex items-center justify-between border-t border-white/5 text-sm tracking-widest">
+            <div class="text-secondary-200">
+              Showing <span>1</span> to <span>5</span> of <span>12</span> items
+            </div>
+            <div class="flex items-center gap-6">
+              <div class="flex items-center gap-3">
+                <span class="text-secondary-200">Records per page</span>
+                <select class="bg-secondary-800 border border-secondary-700 rounded-lg px-3 py-1.5 text-secondary-300 focus:outline-none focus:border-primary-500 transition-colors">
+                  <option>10</option>
+                  <option>25</option>
+                  <option>50</option>
+                </select>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button class="w-8 h-8 bg-secondary-800 rounded-lg border border-secondary-700 text-secondary-200 cursor-not-allowed">
+                  <i class="fa-regular fa-chevron-left text-sm"></i>
+                </button>
+                <button class="w-8 h-8 rounded-lg bg-primary-600 text-white flex items-center justify-center shadow-lg shadow-primary-600/20">1</button>
+                <button class="w-8 h-8 rounded-lg bg-secondary-800 text-secondary-400 hover:bg-secondary-700 transition-colors border border-secondary-700">2</button>
+                <button class="w-8 h-8 bg-secondary-800 rounded-lg border border-secondary-700 text-secondary-200 hover:bg-secondary-700 transition-all">
+                  <i class="fa-regular fa-chevron-right text-sm"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </mat-tab>
+
+      <!-- Stations Tab -->
+      <mat-tab class="grow-0" label="Stations">
+        <!-- Page Header -->
+        <div class="flex items-center justify-between mb-6">
+          <div class="space-y-1">
+            <h2 class="text-3xl font-semibold text-white">Stations</h2>
+            <p class="text-secondary-400 text-sm font-medium">Manage and configure station-specific parameters and settings.</p>
+          </div>
+          <button (click)="openStationModal()"
+            class="flex items-center gap-2 px-4 py-2 bg-primary-500 hover:bg-primary-600 text-white rounded-xl font-semibold transition-all">
+            <i class="fa-regular fa-plus"></i>
+            <span>Add New Station</span>
+          </button>
+        </div>
+
+        <!-- Tab Content -->
+        <div class="bg-dark-600 border border-secondary-800 rounded-xl overflow-hidden shadow-2xl backdrop-blur-xl">
+          <div class="w-full text-left overflow-auto scrollbar-thin relative h-[calc(100vh_-_230px)]">
+            <div class="min-w-max">
+              <!-- Header -->
+              <div class="stations-grid grid z-10 sticky top-0 bg-gray-900 text-sm font-semibold text-secondary-100 border-b border-white/5 tracking-wider">
+                <div class="px-6 py-4">Station Code</div>
+                <div class="px-6 py-4">City</div>
+                <div class="px-6 py-4">State</div>
+                <div class="px-6 py-4">Actions</div>
+              </div>
+
+              <!-- Rows -->
+              <div class="divide-y divide-white/5">
+                <div *ngFor="let st of stations" class="stations-grid grid hover:bg-white/5 transition-colors group items-center">
+                  <div class="px-6 py-3 flex items-center gap-4">
+                    <div class="w-10 h-10 rounded-xl flex items-center justify-center bg-blue-500/10 text-blue-400 border border-blue-500/20 font-bold">
+                      <i class="fa-regular fa-map-marker-alt"></i>
+                    </div>
+                    <span class="font-bold text-white tracking-widest text-sm uppercase">{{st.code}}</span>
+                  </div>
+                  <div class="px-6 py-3 text-sm text-secondary-200">{{st.city}}</div>
+                  <div class="px-6 py-3 text-sm text-secondary-400 italic">{{st.state}}</div>
+                  <div class="px-6 py-3 text-center">
+                    <button
+                      class="w-8 h-8 flex items-center justify-center rounded-lg bg-secondary-900 text-secondary-400 hover:text-primary-400 transition-all border border-secondary-800">
+                      <i class="fa-regular fa-pencil"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pagination Container -->
+          <div class="px-8 py-3 bg-gray-900 flex items-center justify-between border-t border-white/5 text-sm tracking-widest">
+            <div class="text-secondary-200">
+              Showing <span>{{stations.length}}</span> stations
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button class="w-8 h-8 bg-secondary-800 rounded-lg border border-secondary-700 text-secondary-200 hover:bg-secondary-700 transition-all">
+                <i class="fa-regular fa-chevron-left text-sm"></i>
+              </button>
+              <button class="w-8 h-8 bg-secondary-800 rounded-lg border border-secondary-700 text-secondary-200 hover:bg-secondary-700 transition-all">
+                <i class="fa-regular fa-chevron-right text-sm"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </mat-tab>
+
+    </mat-tab-group>
+  </div>
+</div>

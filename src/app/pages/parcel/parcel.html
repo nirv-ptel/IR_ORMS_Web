@@ -1,0 +1,153 @@
+<div>
+  <!-- Page Header -->
+  <div class="flex items-center justify-between mb-6">
+    <div class="space-y-1">
+      <h2 class="text-3xl font-semibold text-white">Parcel Management</h2>
+      <p class="text-secondary-400 text-sm font-medium">Overview of passenger volume and operational revenue across zones.</p>
+    </div>
+    <div class="flex items-center gap-3">
+      <button
+        class="flex items-center gap-2 px-4 py-2 bg-secondary-900 hover:bg-secondary-800 text-white rounded-xl border border-secondary-800 font-semibold transition-all">
+        <i class="fa-regular fa-upload"></i>
+        <span>Bulk Upload</span>
+      </button>
+      <button (click)="openModal()"
+        class="flex items-center gap-2 px-4 py-2 bg-primary-500 hover:bg-primary-600 text-white rounded-xl font-semibold transition-all shadow-[0_0_20px_rgba(37,99,235,0.4)]">
+        <i class="fa-regular fa-plus"></i>
+        <span>Create Parcel</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Metric Cards -->
+  <div class="grid grid-cols-3 gap-6 mb-8">
+    <div class="bg-gray-900 p-5 border border-secondary-800 rounded-xl space-y-3 hover:border-primary-500/30 transition-colors group">
+      <div class="flex items-center justify-between">
+        <div class="text-secondary-400 text-xs font-bold tracking-wider uppercase">REVENUE (IN CR.)</div>
+        <div class="w-8 h-8 rounded-lg bg-primary-500/20 flex items-center justify-center text-primary-400 border border-primary-500/30">
+          <i class="fa-regular fa-money-bill-trend-up"></i>
+        </div>
+      </div>
+      <div class="flex items-center gap-4">
+        <div class="text-white text-3xl font-bold">₹450.25</div>
+        <div class="bg-emerald-500/10 text-emerald-400 text-xs font-bold px-2 py-1 rounded flex items-center gap-1 border border-emerald-500/20">
+          <i class="fa-solid fa-arrow-up-right"></i> 12.5%
+        </div>
+      </div>
+    </div>
+    
+    <div class="bg-gray-900 p-5 border border-secondary-800 rounded-xl space-y-3 hover:border-primary-500/30 transition-colors group">
+      <div class="flex items-center justify-between">
+        <div class="text-secondary-400 text-xs font-bold tracking-wider uppercase">WEIGHT (IN TONNES)</div>
+        <div class="w-8 h-8 rounded-lg bg-orange-500/20 flex items-center justify-center text-orange-400 border border-orange-500/30">
+          <i class="fa-regular fa-weight-hanging"></i>
+        </div>
+      </div>
+       <div class="flex items-center gap-4">
+        <div class="text-white text-3xl font-bold">85,200</div>
+        <div class="bg-emerald-500/10 text-emerald-400 text-xs font-bold px-2 py-1 rounded flex items-center gap-1 border border-emerald-500/20">
+          <i class="fa-solid fa-arrow-up-right"></i> 5.2%
+        </div>
+      </div>
+    </div>
+    
+    <div class="bg-gray-900 p-5 border border-secondary-800 rounded-xl space-y-3 hover:border-primary-500/30 transition-colors group">
+      <div class="flex items-center justify-between">
+        <div class="text-secondary-400 text-xs font-bold tracking-wider uppercase">PACKAGE (IN LAKH)</div>
+        <div class="w-8 h-8 rounded-lg bg-green-500/20 flex items-center justify-center text-green-400 border border-green-500/30">
+          <i class="fa-regular fa-box-open"></i>
+        </div>
+      </div>
+      <div class="flex items-center gap-4">
+        <div class="text-white text-3xl font-bold">12.5</div>
+        <div class="bg-emerald-500/10 text-emerald-400 text-xs font-bold px-2 py-1 rounded flex items-center gap-1 border border-emerald-500/20">
+          <i class="fa-solid fa-arrow-up-right"></i> 8.1%
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Table Container -->
+  <div class="bg-dark-600 border border-secondary-800 rounded-xl overflow-hidden shadow-2xl backdrop-blur-xl mt-6">
+    <div class="w-full text-left overflow-auto scrollbar-thin relative h-[calc(100vh_-_160px)]">
+      <div class="min-w-max">
+        <div
+          class="parcel-grid grid z-10 sticky top-0 bg-gray-900 text-sm font-semibold text-secondary-100 border-b border-white/5">
+          <div class="px-6 py-4">Parcel ID / Name</div>
+          <div class="px-6 py-4">Station</div>
+          <div class="px-6 py-4">Revenue</div>
+          <div class="px-6 py-4">Weight</div>
+          <div class="px-6 py-4 border-hidden">Pkg Count</div>
+          <div class="px-6 py-4">Date</div>
+          <div class="px-6 py-4">Actions</div>
+        </div>
+        <div class="divide-y divide-white/5 ">
+        <div *ngFor="let item of parcelData; let i = index" class="parcel-grid grid hover:bg-white/5 transition-colors group items-center">
+          <div class="px-6 py-3 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-primary-500/20 flex items-center justify-center text-primary-400 font-bold text-xs border border-primary-500/30">PKG</div>
+            <div>
+              <div class="text-sm font-bold text-white">{{item.name}}</div>
+              <div class="text-xs text-secondary-500">{{item.id}}</div>
+            </div>
+          </div>
+          <div class="px-6 py-3 text-sm text-secondary-200">{{item.station}}</div>
+          <div class="px-6 py-3 text-sm text-emerald-400 font-semibold">{{item.revenue}}</div>
+          <div class="px-6 py-3 text-sm text-secondary-200">{{item.weight}}</div>
+          <div class="px-6 py-3 text-sm text-secondary-200">{{item.pkgCount}}</div>
+          <div class="px-6 py-3 text-sm text-secondary-200">{{item.date}}</div>
+          <div class="px-6 py-3 text-right">
+            <div class="flex items-center gap-2">
+              <button (click)="editParcel(item, i)" class="w-8 h-8 flex items-center justify-center rounded-lg bg-secondary-900 text-secondary-400 hover:text-primary-400 transition-all">
+                <i class="fa-regular fa-pencil"></i>
+              </button>
+              <button (click)="deleteParcel(i)" class="w-8 h-8 flex items-center justify-center rounded-lg bg-secondary-900 text-secondary-400 hover:text-red-400 transition-all">
+                <i class="fa-regular fa-trash"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      </div>
+    </div>
+
+    <!-- Pagination Container -->
+    <div
+      class="px-8 py-3 bg-gray-900 flex items-center justify-between border-t border-white/5 text-sm tracking-widest">
+      <div class="text-secondary-200 font-medium font-medium">
+        Showing <span>1</span> to <span>10</span> of <span>1,240</span> transactions
+      </div>
+      <div class="flex items-center gap-6">
+        <div class="flex items-center gap-3">
+          <span class="text-secondary-200 font-medium font-medium">Records per page</span>
+          <select
+            class="bg-secondary-800 border border-secondary-700 rounded-lg px-3 py-1.5 text-secondary-300 focus:outline-none focus:border-primary-500 transition-colors">
+            <option>10</option>
+            <option>20</option>
+            <option>30</option>
+            <option>40</option>
+            <option>50</option>
+          </select>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button
+            class="w-8 h-8 bg-secondary-800 rounded-lg border border-secondary-700 text-secondary-200 cursor-not-allowed">
+            <i class="fa-regular fa-chevron-left text-sm"></i>
+          </button>
+          <button
+            class="w-8 h-8 rounded-lg bg-primary-600 text-white flex items-center justify-center shadow-lg shadow-primary-600/20 font-bold font-bold">1</button>
+          <button
+            class="w-8 h-8 rounded-lg bg-secondary-800 text-secondary-400 hover:bg-secondary-700 transition-colors border border-secondary-700 font-bold font-bold">2</button>
+          <button
+            class="w-8 h-8 rounded-lg bg-secondary-800 text-secondary-400 hover:bg-secondary-700 transition-colors border border-secondary-700 font-bold font-bold">3</button>
+          <span class="text-secondary-200 px-1 font-bold font-bold">...</span>
+          <button
+            class="w-8 h-8 rounded-lg bg-secondary-800 text-secondary-400 hover:bg-secondary-700 transition-colors border border-secondary-700 font-bold font-bold">124</button>
+          <button
+            class="w-8 h-8 bg-secondary-800 rounded-lg border border-secondary-700 text-secondary-200 hover:bg-secondary-700 transition-all font-bold font-bold">
+            <i class="fa-regular fa-chevron-right text-sm"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

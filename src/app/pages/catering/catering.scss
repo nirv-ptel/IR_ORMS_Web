@@ -1,0 +1,75 @@
+:host {
+  display: block;
+  overflow: hidden;
+}
+
+::ng-deep .custom-tabs {
+  .mat-mdc-tab.mdc-tab {
+    flex-grow: 0 !important;
+  }
+
+  .mat-mdc-tab-header {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    position: absolute;
+    top: 80px;
+    z-index: 10;
+  }
+
+  .mat-mdc-tab-labels {
+    gap: 2rem;
+    border-bottom-color: var(--secondary);
+  }
+
+  .mat-mdc-tab {
+    height: 48px;
+    padding: 0;
+    min-width: 0;
+    opacity: 0.75;
+    transition: opacity 0.3s ease;
+
+    &.mdc-tab--active {
+      opacity: 1;
+
+      .mdc-tab__text-label {
+        color: #3b82f6 !important;
+      }
+    }
+
+    .mdc-tab__text-label {
+      color: #ffffff !important;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.025em;
+      transition: color 0.3s ease;
+    }
+
+    .mdc-tab-indicator__content--underline {
+      border-color: #3b82f6 !important;
+      border-top-width: 2px !important;
+      border-radius: 4px 4px 0 0;
+    }
+  }
+
+  .mat-mdc-tab-body-wrapper {
+    background: transparent;
+  }
+}
+
+/* Custom Table Shadows & Polish */
+table tr {
+  position: relative;
+  z-index: 1;
+}
+
+table tr:hover {
+  z-index: 10;
+}
+
+select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2364748b'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='top-19 9l-7 7-7-7'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 1rem;
+  padding-right: 2.5rem;
+}

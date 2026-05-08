@@ -1,0 +1,312 @@
+@use '@angular/material' as mat;
+@include mat.core();
+
+$my-dark-theme: mat.define-theme((color: (theme-type: dark,
+                primary: mat.$blue-palette,
+            ),
+            typography: (brand-family: "'Inter', sans-serif !important",
+                plain-family: "'Inter', sans-serif !important",
+            ),
+        ));
+
+html {
+    @include mat.all-component-themes($my-dark-theme);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --dark: #0A0F1A;
+    --dark2: #0c1220;
+    --primary: #135BEC;
+    --secondary: #64748B;
+    --white: #FFFFFF;
+    --black: #000000;
+}
+
+body {
+    background: var(--dark);
+    min-height: 100vh;
+    font-family: 'Inter', sans-serif !important;
+}
+
+/* Custom UI Utilities */
+.glass-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.input-accent {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.input-accent:focus {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(59, 130, 246, 0.5);
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+}
+
+.text-gradient-blue {
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.btn-glow {
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.4);
+    transition: all 0.3s ease;
+}
+
+.btn-glow:hover {
+    box-shadow: 0 0 30px rgba(59, 130, 246, 0.6);
+    transform: translateY(-1px);
+}
+
+.divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+}
+
+.profile-img-glow {
+    box-shadow: 0 0 15px rgba(59, 130, 246, 0.3);
+}
+
+/* Global Material UI Overrides (The "Perfect" UI) */
+
+.mat-mdc-form-field {
+    width: 100%;
+    margin-top: 4px;
+    outline: none !important;
+}
+
+/* Unified input box styling */
+.mdc-text-field--filled:not(.mdc-text-field--disabled) {
+    background-color: rgba(255, 255, 255, 0.03) !important;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 12px !important;
+    transition: all 0.3s ease;
+
+    &:hover {
+        background-color: rgba(255, 255, 255, 0.05) !important;
+        border-color: rgba(255, 255, 255, 0.1);
+    }
+
+    &.mdc-text-field--focused {
+        border-color: rgba(59, 130, 246, 0.5) !important;
+        background-color: rgba(255, 255, 255, 0.06) !important;
+    }
+}
+
+/* Remove default material underline ripples */
+.mdc-text-field--filled .mdc-line-ripple::before,
+.mdc-text-field--filled .mdc-line-ripple::after {
+    display: none !important;
+}
+
+/* Cleanup extra material paddings/overlays */
+.mat-mdc-form-field-focus-overlay {
+    display: none !important;
+}
+
+.mat-mdc-form-field-flex {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    height: 46px !important;
+}
+
+.mat-mdc-form-field-subscript-wrapper {
+    display: none !important;
+}
+
+/* Select value styling */
+.mat-mdc-select-value {
+    color: #fff !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+}
+
+.mat-mdc-select-placeholder {
+    color: #64748b !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    font-style: italic !important;
+}
+
+/* Checkbox specific override */
+.mat-mdc-checkbox .mdc-checkbox .mdc-checkbox__native-control:enabled:not(:checked):not(:indeterminate):not([data-indeterminate=true])~.mdc-checkbox__background {
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Global Select Panel styling */
+.mat-mdc-select-panel {
+    background-color: #1e293b !important;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4) !important;
+    border-radius: 12px !important;
+    margin-top: 8px !important;
+
+    .mat-mdc-option {
+        color: #94a3b8 !important;
+        font-size: 13px !important;
+        font-weight: 600 !important;
+
+        &:hover {
+            background-color: rgba(255, 255, 255, 0.05) !important;
+            color: #fff !important;
+        }
+
+        &.mat-mdc-option-active {
+            color: #3b82f6 !important;
+            background-color: rgba(59, 130, 246, 0.1) !important;
+        }
+    }
+}
+
+/* Dialog & Backdrop Styles */
+.custom-backdrop {
+    background: rgba(15, 23, 42, 0.9) !important;
+    backdrop-filter: blur(8px) !important;
+}
+
+.mat-mdc-dialog-container {
+    .mdc-dialog__surface {
+        background-color: transparent !important;
+    }
+}
+
+.custom-dialog-container,
+.custom-dialog-container {
+    .mat-mdc-dialog-container {
+        padding: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+    }
+}
+
+/* Custom Profile Menu Styles */
+.custom-profile-menu.mat-mdc-menu-panel {
+    background-color: var(--dark) !important; // slate-900
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 10px 10px -5px rgba(0, 0, 0, 0.4) !important;
+    min-width: 220px !important;
+    margin-top: 8px !important;
+
+    .mat-mdc-menu-content {
+        padding: 4px !important;
+    }
+
+    .mat-mdc-menu-item {
+        border-radius: 12px !important;
+        min-height: 44px !important;
+        color: #C9C9C9 !important; // text-secondary-400
+        display: flex !important;
+        align-items: center !important;
+
+        &:hover:not([disabled]) {
+            background-color: rgba(255, 255, 255, 0.05) !important;
+            color: var(--white) !important;
+        }
+
+        .mat-mdc-menu-item-text {
+            font-size: 14px !important;
+            // font-weight: 600 !important;
+        }
+
+        i {
+            font-size: 16px;
+            width: 20px;
+            text-align: center;
+        }
+
+        &.logout-item:hover {
+            background-color: rgba(255, 0, 0, 0.2) !important;
+
+            .mat-mdc-menu-item-text,
+            span,
+            i {
+                color: #ef4444 !important;
+            }
+        }
+    }
+
+}
+
+/* Custom Notification Menu Styles */
+.custom-notification-menu.mat-mdc-menu-panel {
+    background-color: var(--dark) !important; // slate-900
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 20px !important;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7) !important;
+    min-width: 360px !important;
+    max-width: 360px !important;
+    margin-top: 12px !important;
+
+    .mat-mdc-menu-content {
+        padding: 0 !important;
+    }
+}
+
+// setting-tabs
+.ticket-management,
+.setting-tabs {
+    &.mat-mdc-tab-group.mat-mdc-tab-group-stretch-tabs>.mat-mdc-tab-header .mat-mdc-tab {
+        flex-grow: 0 !important;
+    }
+
+    .mat-mdc-tab-header {
+        margin-bottom: 1.5rem;
+    }
+}
+
+/* Scrollbar Styling */
+*::-webkit-scrollbar {
+    width: 8px;
+    scrollbar-color: rgba(255, 255, 255, 0.1) transparent;
+}
+
+*::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.1) transparent;
+
+    &::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    &::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+    }
+
+    &::-webkit-scrollbar-thumb:hover {
+        background: rgba(255, 255, 255, 0.2);
+    }
+}

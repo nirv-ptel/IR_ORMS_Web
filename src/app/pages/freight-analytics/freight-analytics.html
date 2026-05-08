@@ -1,0 +1,88 @@
+<div class="h-full flex flex-col overflow-y-auto">
+
+  <!-- Header -->
+  <div class="flex items-start justify-between mb-6">
+    <div>
+      <h2 class="text-3xl font-semibold text-white">Freight Revenue Analytics</h2>
+      <p class="text-secondary-400 text-sm font-medium">In-depth analysis of freight volume, revenue and commodity trends.</p>
+    </div>
+    <button class="bg-primary-600 hover:bg-primary-500 text-white px-5 py-2.5 rounded-lg text-sm font-medium transition-all flex items-center gap-2">
+      <i class="fa-regular fa-file-arrow-down"></i> Export
+    </button>
+  </div>
+
+  <!-- Filters -->
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+    <div>
+      <label class="block text-[11px] font-bold text-secondary-400 uppercase tracking-wider mb-1.5 ml-1">SELECT CUSTOMER</label>
+      <mat-form-field appearance="fill" class="w-full">
+        <mat-select [(ngModel)]="customer" placeholder="All Customers">
+          <mat-option value="">All Customers</mat-option>
+          <mat-option value="NTPC">NTPC</mat-option>
+          <mat-option value="SAIL">SAIL</mat-option>
+          <mat-option value="ACC">ACC</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+    <div>
+      <label class="block text-[11px] font-bold text-secondary-400 uppercase tracking-wider mb-1.5 ml-1">SELECT LOCATION</label>
+      <mat-form-field appearance="fill" class="w-full">
+        <mat-select [(ngModel)]="location" placeholder="All Locations">
+          <mat-option value="">All Locations</mat-option>
+          <mat-option value="ADI">ADI</mat-option>
+          <mat-option value="PNU">PNU</mat-option>
+          <mat-option value="BRC">BRC</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+    <div>
+      <label class="block text-[11px] font-bold text-secondary-400 uppercase tracking-wider mb-1.5 ml-1">SELECT COMMODITY</label>
+      <mat-form-field appearance="fill" class="w-full">
+        <mat-select [(ngModel)]="commodity" placeholder="All Commodities">
+          <mat-option value="">All Commodities</mat-option>
+          <mat-option value="Coal">Coal</mat-option>
+          <mat-option value="Cement">Cement</mat-option>
+          <mat-option value="Iron">Iron</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+    <div>
+      <label class="block text-[11px] font-bold text-secondary-400 uppercase tracking-wider mb-1.5 ml-1">DATE RANGE</label>
+      <mat-form-field appearance="fill" class="w-full">
+        <input matInput type="text" [(ngModel)]="dateRange">
+      </mat-form-field>
+    </div>
+  </div>
+
+  <!-- Metric Cards -->
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+    <div *ngFor="let m of metrics" class="glass-card rounded-xl p-5 text-center">
+      <div class="text-secondary-400 text-[10px] font-bold tracking-widest uppercase mb-2">{{m.label}}</div>
+      <div class="text-white text-3xl font-bold mb-1">{{m.value}}</div>
+      <span [class]="(m.up ? 'text-emerald-400' : 'text-red-400') + ' text-xs font-bold flex items-center justify-center gap-1'">
+        <i class="fa-solid" [class.fa-caret-up]="m.up" [class.fa-caret-down]="!m.up"></i> {{m.delta}}
+      </span>
+    </div>
+  </div>
+
+  <!-- Row 1: Spline Charts -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+    <div class="glass-card rounded-xl p-4">
+      <div #freightLine></div>
+    </div>
+    <div class="glass-card rounded-xl p-4">
+      <div #wagonsLine></div>
+    </div>
+  </div>
+
+  <!-- Row 2: Donut Charts -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+    <div class="glass-card rounded-xl p-4">
+      <div #locationDonut></div>
+    </div>
+    <div class="glass-card rounded-xl p-4">
+      <div #commodityDonut></div>
+    </div>
+  </div>
+
+</div>

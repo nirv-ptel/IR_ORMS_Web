@@ -1,0 +1,92 @@
+<div class="flex flex-col bg-dark-500 text-white overflow-hidden border border-gray-800 shadow-2xl rounded-[30px]">
+    <!-- Modal Header -->
+    <div class="px-6 py-3 bg-gray-900 border-b border-gray-800 flex items-center justify-between">
+        <h3 class="text-xl font-bold text-white">{{isEdit ? 'Edit Payment' : 'Record New Payment'}}</h3>
+        <button (click)="close()" class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-red-500/10 text-secondary-200 hover:text-red-500 transition-all">
+            <i class="fa-regular fa-times text-lg"></i>
+        </button>
+    </div>
+
+    <!-- Modal Content -->
+    <div class="px-6 py-4 space-y-6 max-h-[70vh] overflow-y-auto custom-scrollbar">
+        <div class="grid grid-cols-2 gap-6 mb-2">
+
+            <!-- Customer Selection -->
+            <div>
+                <label class="text-sm text-secondary-200 tracking-widest pl-1">Customer Selection <span class="text-red-500">*</span></label>
+                <mat-form-field appearance="fill" class="w-full" color="primary">
+                    <mat-select [(ngModel)]="newPayment.customerId" placeholder="Select Customer" class="text-white">
+                        <mat-option value="a">Customer A</mat-option>
+                        <mat-option value="b">Customer B</mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </div>
+
+            <!-- Payment Date -->
+            <div>
+                <label class="text-sm text-secondary-200 tracking-widest pl-1">Payment Date <span class="text-red-500">*</span></label>
+                <mat-form-field appearance="fill" class="w-full" color="primary">
+                    <input matInput [matDatepicker]="paymentPicker" [(ngModel)]="newPayment.paymentDate" placeholder="Choose a date" class="text-white">
+                    <mat-datepicker-toggle matIconSuffix [for]="paymentPicker"></mat-datepicker-toggle>
+                    <mat-datepicker #paymentPicker></mat-datepicker>
+                </mat-form-field>
+            </div>
+
+            <!-- Select Quarter -->
+            <div>
+                <label class="text-sm text-secondary-200 tracking-widest pl-1">Select Quarter<span class="text-red-500">*</span></label>
+                <mat-form-field appearance="fill" class="w-full" color="primary">
+                    <mat-select [(ngModel)]="newPayment.quarter" placeholder="Select Quarter" class="text-white">
+                        <mat-option value="1">Q1</mat-option>
+                        <mat-option value="2">Q2</mat-option>
+                        <mat-option value="3">Q3</mat-option>
+                        <mat-option value="4">Q4</mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </div>
+
+            <!-- Annual Fee -->
+            <div>
+                <label class="text-sm text-secondary-200 tracking-widest pl-1">Annual Fee<span class="text-red-500">*</span></label>
+                <mat-form-field appearance="fill" class="w-full" color="primary">
+                    <input matInput type="number" [(ngModel)]="newPayment.annualFee" placeholder="0.00" class="text-white">
+                </mat-form-field>
+            </div>
+
+            <!-- Annual to pay -->
+            <div>
+                <label class="text-sm text-secondary-200 tracking-widest pl-1">Annual to pay<span class="text-red-500">*</span></label>
+                <mat-form-field appearance="fill" class="w-full" color="primary">
+                    <input matInput type="number" [(ngModel)]="newPayment.annualToPay" placeholder="0.00" class="text-white">
+                </mat-form-field>
+                <span class="text-xs text-secondary-300">Calculated based on quarter (1/4 of annual)</span>
+            </div>
+
+            <!-- Penalty / Discount -->
+            <div>
+                <label class="text-sm text-secondary-200 tracking-widest pl-1">Penalty / Discount<span class="text-red-500">*</span></label>
+                <mat-form-field appearance="fill" class="w-full" color="primary">
+                    <input matInput type="number" [(ngModel)]="newPayment.penaltyDiscount" placeholder="0.00" class="text-white">
+                </mat-form-field>
+            </div>
+
+            <!-- Comment Box -->
+            <div class="col-span-2">
+                <label class="text-sm text-secondary-200 tracking-widest pl-1">Comment Box<span class="text-red-500">*</span></label>
+                <mat-form-field appearance="fill" class="w-full" color="primary">
+                    <textarea matInput type="text" [(ngModel)]="newPayment.comment" placeholder="Enter any additional payment details..." class="text-white"></textarea>
+                </mat-form-field>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Footer -->
+    <div class="px-6 py-3 text-sm bg-gray-900 border-t border-gray-800 flex items-center gap-4">
+        <button (click)="close()" class="w-1/2 py-3 bg-gray-800 hover:bg-gray-800/70 text-white rounded-xl font-semibold tracking-widest transition-all">
+            Cancel
+        </button>
+        <button (click)="save()" class="w-1/2 py-3 bg-primary-500 hover:bg-primary-600 text-white rounded-xl font-semibold tracking-widest shadow-[0_0_20px_rgba(37,99,235,0.4)] transition-all uppercase">
+            {{isEdit ? 'Update Payment' : 'Record Payment'}}
+        </button>
+    </div>
+</div>

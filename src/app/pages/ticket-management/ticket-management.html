@@ -1,0 +1,341 @@
+<div>
+  <div class="relative">
+    <!-- Material Tabs -->
+    <mat-tab-group class="ticket-management" animationDuration="200ms">
+
+      <!-- Dashboard Tab -->
+      <mat-tab class="grow-0" label="Dashboard">
+        <div class="h-full flex flex-col">
+
+          <!-- Header Actions -->
+          <div class="flex items-center justify-between mb-8">
+            <div class="space-y-1">
+              <h2 class="text-3xl font-semibold text-white">Ticket Management Dashboard</h2>
+              <p class="text-secondary-400 text-sm font-medium">Real-time revenue monitoring and staff performance
+                tracking.</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <button
+                class="bg-secondary-800/50 hover:bg-secondary-800 text-secondary-300 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all border border-secondary-700 flex items-center gap-2">
+                <i class="fa-regular fa-upload"></i> Bulk Upload
+              </button>
+              <button (click)="openTicketModal()"
+                class="bg-primary-500 hover:bg-primary-600 text-white px-5 py-2.5 rounded-xl text-sm font-semibold transition-all shadow-lg shadow-primary-500/20 flex items-center gap-2">
+                <i class="fa-regular fa-plus"></i> Create Ticket
+              </button>
+            </div>
+          </div>
+
+          <!-- Stat Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+            <div
+              class="bg-gradient-to-br from-primary-600 to-primary-800 rounded-2xl p-6 relative overflow-hidden shadow-xl">
+              <div class="relative z-10">
+                <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center mb-4 text-white">
+                  <i class="fa-regular fa-money-bill"></i>
+                </div>
+                <div class="text-white/70 text-xs font-bold tracking-widest uppercase mb-1">TOTAL AMOUNT</div>
+                <div class="text-white text-3xl font-extrabold mb-4">₹12,45,600</div>
+                <div
+                  class="inline-flex items-center gap-1.5 px-2 py-1 rounded bg-white/20 text-white text-xs font-bold">
+                  <i class="fa-solid fa-arrow-up"></i> ₹1.2L projected growth
+                </div>
+              </div>
+              <div class="absolute bottom-0 right-0 w-32 h-24 text-white/5 pointer-events-none">
+                <i class="fa-solid fa-chart-line text-8xl -rotate-12 translate-x-4 translate-y-4"></i>
+              </div>
+            </div>
+
+            <div
+              class="bg-dark-600 border border-secondary-800 rounded-2xl p-6 hover:border-secondary-700 transition-colors">
+              <div
+                class="w-10 h-10 rounded-xl bg-secondary-900 border border-white/5 flex items-center justify-center mb-4 text-primary-400">
+                <i class="fa-regular fa-folder-open"></i>
+              </div>
+              <div class="text-secondary-400 text-xs font-bold tracking-widest uppercase mb-1">TOTAL CASES</div>
+              <div class="text-white text-3xl font-extrabold mb-4">4,250</div>
+              <div class="flex items-center gap-2 text-xs font-bold text-emerald-400">
+                <i class="fa-solid fa-arrow-trend-up"></i> +12.5% vs last month
+              </div>
+            </div>
+
+            <div class="bg-dark-600 border border-secondary-800 rounded-2xl p-6">
+              <div class="flex items-center justify-between mb-4">
+                <div
+                  class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-500">
+                  <i class="fa-regular fa-hourglass-half"></i>
+                </div>
+                <div class="text-secondary-400 text-xs font-bold uppercase tracking-widest">OT/HT CASES</div>
+              </div>
+              <div class="text-white text-3xl font-extrabold mb-6">2,410</div>
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between text-xs font-bold">
+                  <span class="text-secondary-500 uppercase">Utilization</span>
+                  <span class="text-white">57%</span>
+                </div>
+                <div class="h-1.5 bg-secondary-900 rounded-full overflow-hidden border border-white/5">
+                  <div class="h-full bg-amber-500 w-[57%] rounded-full shadow-[0_0_8px_rgba(245,158,11,0.5)]"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-dark-600 border border-secondary-800 rounded-2xl p-6">
+              <div class="flex items-center justify-between mb-4">
+                <div
+                  class="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400">
+                  <i class="fa-regular fa-ticket"></i>
+                </div>
+                <div class="text-secondary-400 text-xs font-bold uppercase tracking-widest">WT CASES</div>
+              </div>
+              <div class="text-white text-3xl font-extrabold mb-6">1,840</div>
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between text-xs font-bold">
+                  <span class="text-secondary-500 uppercase">Progress</span>
+                  <span class="text-white">43%</span>
+                </div>
+                <div class="h-1.5 bg-secondary-900 rounded-full overflow-hidden border border-white/5">
+                  <div class="h-full bg-blue-500 w-[43%] rounded-full shadow-[0_0_8px_rgba(59,130,246,0.5)]"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Registry Table -->
+          <div class="bg-dark-600 border border-secondary-800 rounded-xl overflow-hidden shadow-2xl backdrop-blur-xl">
+            <div class="flex items-center justify-between px-6 py-3 border-b border-white/5">
+              <div class="text-lg text-white font-semibold">Staff Performance Registry</div>
+              <div class="relative w-64">
+                <i class="fa-regular fa-search absolute left-3 top-1/2 -translate-y-1/2 text-secondary-500 text-xs"></i>
+                <input type="text" placeholder="Search staff..."
+                  class="w-full bg-secondary-900 border border-secondary-800 text-white text-xs rounded-lg py-2 pl-9 pr-4 focus:border-primary-500 transition-all outline-none">
+              </div>
+            </div>
+
+            <div class="w-full text-left overflow-auto scrollbar-thin h-[calc(100vh_-_230px)]">
+              <div class="min-w-max">
+                <!-- Header -->
+                <div
+                  class="performance-grid grid z-10 sticky top-0 bg-gray-900 text-sm font-semibold text-secondary-100 border-b border-white/5 tracking-wider">
+                  <div class="px-6 py-4">Group Name</div>
+                  <div class="px-6 py-4">Staff Member</div>
+                  <div class="px-6 py-4">Designation</div>
+                  <div class="px-6 py-4">Mobile No.</div>
+                  <div class="px-6 py-4">WT (C/A)</div>
+                  <div class="px-6 py-4">OT/HT (C/A)</div>
+                  <div class="px-6 py-4">Total Amount</div>
+                  <div class="px-6 py-4">Trains</div>
+                </div>
+
+                <!-- Rows -->
+                <div class="divide-y divide-white/5">
+                  <div *ngFor="let p of performanceData"
+                    class="performance-grid grid hover:bg-white/5 transition-colors group items-center">
+                    <div class="px-6 py-4 text-sm font-semibold text-secondary-400">{{p.group}}</div>
+                    <div class="px-6 py-4 text-sm font-bold text-white">{{p.staff}}</div>
+                    <div class="px-6 py-4 text-sm font-bold text-secondary-500">{{p.design}}</div>
+                    <div class="px-6 py-4 text-sm text-secondary-300">{{p.mobile}}</div>
+                    <div class="px-6 py-4">
+                      <div class="text-blue-400 font-bold text-sm">{{p.wt}}</div>
+                      <div class="text-xs text-secondary-600">{{p.wtAmt}}</div>
+                    </div>
+                    <div class="px-6 py-4">
+                      <div class="text-amber-500 font-bold text-sm">{{p.ot}}</div>
+                      <div class="text-xs text-secondary-600">{{p.otAmt}}</div>
+                    </div>
+                    <div class="px-6 py-4">
+                      <div class="text-white font-bold text-sm">{{p.total}}</div>
+                      <div class="text-xs font-bold"
+                        [ngClass]="p.trend.startsWith('+') ? 'text-emerald-400' : 'text-red-400'">{{p.trend}}</div>
+                    </div>
+                    <div class="px-6 py-4">
+                      <span
+                        class="bg-secondary-900 text-secondary-300 font-bold px-2 py-1 rounded-lg border border-white/5 text-sm inline-block min-w-[28px]">{{p.trains}}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pagination -->
+            <div
+              class="px-8 py-3 bg-gray-900 border-t border-white/5 flex items-center justify-between text-sm tracking-wide">
+              <div class="text-secondary-400 text-xs">
+                Showing <span class="text-white font-semibold">1 to 10</span> of <span
+                  class="text-white font-semibold">1,240</span> items
+              </div>
+              <div class="flex items-center gap-6">
+                <div class="flex items-center gap-3">
+                  <span class="text-secondary-500 text-xs font-bold uppercase">Per Page</span>
+                  <select
+                    class="bg-secondary-800 border border-secondary-700 rounded-lg px-3 py-1.5 text-white text-xs outline-none focus:border-primary-500">
+                    <option>50</option>
+                    <option>100</option>
+                  </select>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button
+                    class="w-8 h-8 bg-secondary-800 rounded-lg border border-secondary-700 text-secondary-400 cursor-not-allowed items-center justify-center flex">
+                    <i class="fa-regular fa-chevron-left text-xs"></i>
+                  </button>
+                  <button
+                    class="w-8 h-8 rounded-lg bg-primary-600 text-white font-bold flex items-center justify-center text-xs shadow-lg shadow-primary-600/20">1</button>
+                  <button
+                    class="w-8 h-8 rounded-lg bg-secondary-800 text-secondary-400 hover:bg-secondary-700 border border-secondary-700 text-xs flex items-center justify-center">2</button>
+                  <button
+                    class="w-8 h-8 bg-secondary-800 rounded-lg border border-secondary-700 text-secondary-400 hover:bg-secondary-700 transition-all items-center justify-center flex">
+                    <i class="fa-regular fa-chevron-right text-xs"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </mat-tab>
+
+      <!-- Staff Groups Tab -->
+      <mat-tab class="grow-0" label="Staff Groups">
+        <div class="h-full flex flex-col">
+
+          <!-- Header Actions -->
+          <div class="flex items-center justify-between mb-8">
+            <div class="space-y-1">
+              <h2 class="text-3xl font-semibold text-white">Staff Group Management</h2>
+              <p class="text-secondary-400 text-sm font-medium">Configure and oversee operational staff hierarchies.</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <button (click)="openGroupModal()"
+                class="bg-primary-500 hover:bg-primary-600 text-white px-5 py-2.5 rounded-xl text-sm font-semibold transition-all shadow-lg flex items-center gap-2">
+                <i class="fa-regular fa-plus"></i> Create Group
+              </button>
+              <button
+                class="bg-secondary-800/50 hover:bg-secondary-800 text-secondary-300 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all border border-secondary-700 flex items-center gap-2">
+                <i class="fa-regular fa-upload"></i> Bulk Upload
+              </button>
+            </div>
+          </div>
+
+          <div class="mb-8">
+            <div
+              class="bg-dark-600 border border-secondary-800 rounded-2xl p-8 max-w-sm relative overflow-hidden group hover:border-primary-500/30 transition-colors border-2">
+              <div
+                class="w-12 h-12 rounded-xl bg-primary-500/10 text-primary-400 flex items-center justify-center mb-6 border border-primary-500/20">
+                <i class="fa-regular fa-users-gear text-xl"></i>
+              </div>
+              <div class="text-secondary-400 text-xs font-bold tracking-wider uppercase mb-1">TOTAL ACTIVE GROUPS</div>
+              <div class="flex items-end gap-3">
+                <div class="text-white text-4xl font-bold">24</div>
+                <div
+                  class="bg-emerald-500/10 text-emerald-400 text-xs font-bold px-2 py-1 rounded-lg border border-emerald-500/20 flex items-center gap-1 mb-1">
+                  <i class="fa-solid fa-arrow-up-right"></i> +12.5%
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- <div
+            class="bg-dark-600 border border-secondary-800 rounded-2xl overflow-hidden shadow-2xl flex-1 flex flex-col">
+            <div class="px-6 py-4 border-b border-white/5 bg-gray-900/50 flex items-center justify-between">
+              <h3 class="text-white font-bold text-sm tracking-wide">Existing Operational Groups</h3>
+              <div class="flex items-center gap-3">
+                <button
+                  class="bg-secondary-900 hover:bg-secondary-800 text-secondary-300 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-2 border border-white/5">
+                  <i class="fa-regular fa-filter"></i> Filter
+                </button>
+              </div>
+            </div> -->
+          <div class="bg-dark-600 border border-secondary-800 rounded-xl overflow-hidden shadow-2xl backdrop-blur-xl">
+            <div class="flex items-center justify-between px-6 py-3 border-b border-white/5">
+              <div class="text-lg text-white font-semibold">Staff Performance Registry</div>
+              <div class="flex items-center justify-end gap-6">
+                <a href="/" class="hover:text-white"><i class="fa-regular fa-bars-filter"></i></a>
+              </div>
+            </div>
+
+            <div class="w-full text-left overflow-auto scrollbar-thin h-[calc(100vh_-_230px)]">
+              <div class="min-w-max">
+                <div
+                  class="groups-grid grid z-10 sticky top-0 bg-gray-900 text-sm font-semibold text-secondary-100 border-b border-white/5 tracking-wider">
+                  <div class="px-6 py-4">Group Name</div>
+                  <div class="px-6 py-4">Station / Cluster</div>
+                  <div class="px-6 py-4">Created By</div>
+                  <div class="px-6 py-4">Staff Count</div>
+                  <div class="px-6 py-4">Status</div>
+                  <div class="px-6 py-4">Actions</div>
+                </div>
+
+                <div class="divide-y divide-white/5">
+                  <div *ngFor="let group of groups"
+                    class="groups-grid grid hover:bg-white/5 transition-colors group items-center">
+                    <div class="px-6 py-4">
+                      <div class="flex items-center gap-3">
+                        <div
+                          class="w-10 h-10 rounded-xl bg-secondary-900 border border-white/5 flex items-center justify-center font-bold text-primary-400 uppercase text-xs">
+                          {{group.name.split(' ')[1]}}
+                        </div>
+                        <div>
+                          <div class="font-bold text-white text-sm mb-0.5">{{group.name}}</div>
+                          <div class="text-xs text-secondary-500 font-medium">{{group.subtitle}}</div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="px-6 py-4">
+                      <div class="text-white font-semibold text-sm">{{group.station}}</div>
+                      <div class="text-xs text-secondary-500">{{group.cluster}}</div>
+                    </div>
+                    <div class="px-6 py-4">
+                      <div class="flex items-center gap-2">
+                        <div class="w-6 h-6 rounded-full bg-secondary-800 overflow-hidden border border-white/5">
+                          <img src="https://i.pravatar.cc/100?u={{group.createdBy}}" alt=""
+                            class="w-full h-full object-cover">
+                        </div>
+                        <span class="text-secondary-300 text-sm font-medium">{{group.createdBy}}</span>
+                      </div>
+                    </div>
+                    <div class="px-6 py-4 text-sm text-secondary-400 font-medium">{{group.staffCount}}</div>
+                    <div class="px-6 py-4">
+                      <span
+                        [ngClass]="group.status === 'ACTIVE' ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' : 'bg-secondary-800 text-secondary-500 border-secondary-700'"
+                        class="text-xs font-bold px-2 py-0.5 rounded-full border flex items-center gap-1.5 w-fit uppercase">
+                        <span class="w-1.5 h-1.5 rounded-full"
+                          [ngClass]="group.status === 'ACTIVE' ? 'bg-emerald-400' : 'bg-secondary-500'"></span>
+                        {{group.status}}
+                      </span>
+                    </div>
+                    <div class="px-6 py-4">
+                      <div class="flex items-center gap-3">
+                        <button (click)="openGroupModal(group)"
+                          class="w-8 h-8 flex items-center justify-center rounded-lg bg-secondary-900 text-secondary-400 hover:text-primary-400 hover:bg-primary-500/10 transition-all">
+                          <i class="fa-regular fa-pencil"></i>
+                        </button>
+                        <button
+                          class="w-8 h-8 flex items-center justify-center rounded-lg bg-secondary-900 text-secondary-400 hover:text-red-400 hover:bg-red-500/10 transition-all">
+                          <i class="fa-regular fa-trash"></i>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="px-8 py-3 bg-gray-900 border-t border-white/5 flex items-center justify-between text-sm tracking-wide">
+              <div class="text-secondary-400 text-xs">Showing 1 to 10 of 1,240 groups</div>
+              <div class="flex items-center gap-1.5">
+                <button
+                  class="w-8 h-8 bg-secondary-800 rounded-lg border border-secondary-700 text-secondary-400 hover:bg-secondary-700 transition-all flex items-center justify-center">
+                  <i class="fa-regular fa-chevron-left text-xs"></i>
+                </button>
+                <button
+                  class="w-8 h-8 bg-secondary-800 rounded-lg border border-secondary-700 text-secondary-400 hover:bg-secondary-700 transition-all flex items-center justify-center">
+                  <i class="fa-regular fa-chevron-right text-xs"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </mat-tab>
+
+    </mat-tab-group>
+  </div>
+</div>

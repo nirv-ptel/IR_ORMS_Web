@@ -1,0 +1,170 @@
+<div class="flex flex-col bg-dark-500 text-white overflow-hidden border border-gray-800 shadow-2xl rounded-[30px]">
+    <!-- Modal Header -->
+    <div class="px-6 py-3 bg-gray-900 border-b border-gray-800 flex items-center justify-between">
+        <div>
+            <h3 class="text-2xl font-bold text-white mb-1">{{isEditMode ? 'Edit Operational Group' : 'Create Operational Group'}}</h3>
+            <p class="text-xs text-secondary-500 uppercase tracking-widest font-bold">PHASE 2: PERSONNEL ASSIGNMENT</p>
+        </div>
+        <button (click)="close()"
+            class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-red-500/10 text-secondary-200 hover:text-red-500 transition-all">
+            <i class="fa-regular fa-times text-lg"></i>
+        </button>
+    </div>
+
+    <!-- Modal Content -->
+    <div class="p-8 max-h-[70vh] overflow-y-auto custom-scrollbar">
+
+        <!-- Group General Info -->
+        <div class="mb-8 p-6 bg-primary-500/5 rounded-2xl border border-primary-500/10 space-y-4">
+            <div class="flex items-center mb-2">
+                <i class="fa-regular fa-circle-info text-primary-500 text-lg mr-2"></i>
+                <span class="text-xs font-bold text-secondary-400 uppercase tracking-widest">Group Information</span>
+            </div>
+
+            <!-- Group Name + Subtitle -->
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-[10px] font-bold text-secondary-400 uppercase tracking-widest mb-2 pl-1">
+                        Group Name <span class="text-red-500">*</span>
+                    </label>
+                    <mat-form-field appearance="fill" class="w-full" color="primary">
+                        <input matInput type="text" [(ngModel)]="groupData.name" placeholder="e.g. Group I">
+                        <mat-icon matSuffix class="text-primary-500 text-sm">group</mat-icon>
+                    </mat-form-field>
+                </div>
+                <div>
+                    <label class="block text-[10px] font-bold text-secondary-400 uppercase tracking-widest mb-2 pl-1">
+                        Subtitle / Description
+                    </label>
+                    <mat-form-field appearance="fill" class="w-full" color="primary">
+                        <input matInput type="text" [(ngModel)]="groupData.subtitle" placeholder="e.g. Central Operations">
+                    </mat-form-field>
+                </div>
+            </div>
+
+            <!-- Station + Cluster -->
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-[10px] font-bold text-secondary-400 uppercase tracking-widest mb-2 pl-1">
+                        Station <span class="text-red-500">*</span>
+                    </label>
+                    <mat-form-field appearance="fill" class="w-full" color="primary">
+                        <input matInput type="text" [(ngModel)]="groupData.station" placeholder="e.g. Mumbai CSMT">
+                    </mat-form-field>
+                </div>
+                <div>
+                    <label class="block text-[10px] font-bold text-secondary-400 uppercase tracking-widest mb-2 pl-1">
+                        Cluster <span class="text-red-500">*</span>
+                    </label>
+                    <mat-form-field appearance="fill" class="w-full" color="primary">
+                        <mat-select [(ngModel)]="groupData.cluster" placeholder="Select Cluster">
+                            <mat-option value="Cluster A">Cluster A</mat-option>
+                            <mat-option value="Cluster B">Cluster B</mat-option>
+                            <mat-option value="Cluster C">Cluster C</mat-option>
+                            <mat-option value="Cluster D">Cluster D</mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+            </div>
+
+            <!-- Status -->
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-[10px] font-bold text-secondary-400 uppercase tracking-widest mb-2 pl-1">
+                        Status <span class="text-red-500">*</span>
+                    </label>
+                    <mat-form-field appearance="fill" class="w-full" color="primary">
+                        <mat-select [(ngModel)]="groupData.status" placeholder="Select Status">
+                            <mat-option value="ACTIVE">Active</mat-option>
+                            <mat-option value="STANDBY">Standby</mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+            </div>
+        </div>
+
+        <!-- Staff Members List -->
+        <div class="space-y-6">
+            <div class="flex items-center justify-between px-2">
+                <h4 class="text-xs font-bold text-secondary-300 uppercase tracking-widest">Add Staff Members</h4>
+                <button
+                    class="text-[10px] font-bold text-primary-400 hover:text-primary-300 transition-colors flex items-center gap-2 uppercase tracking-widest">
+                    <i class="fa-regular fa-upload"></i> BULK IMPORT CSV
+                </button>
+            </div>
+
+            <div class="space-y-4">
+                <div *ngFor="let member of groupData.staffMembers; let i = index"
+                    class="grid grid-cols-12 gap-4 items-center p-4 bg-gray-900/40 rounded-xl border border-white/5">
+
+                    <!-- Staff Name -->
+                    <div class="col-span-4">
+                        <label class="block text-[9px] font-bold text-secondary-500 uppercase tracking-widest mb-1.5 ml-1">
+                            Staff Name
+                        </label>
+                        <mat-form-field appearance="fill" class="w-full" color="primary">
+                            <mat-select [(ngModel)]="member.name" placeholder="Select Staff">
+                                <mat-option value="Rajesh Kumar Verma">Rajesh Kumar Verma</mat-option>
+                                <mat-option value="Amit Sharma">Amit Sharma</mat-option>
+                                <mat-option value="Suman Gupta">Suman Gupta</mat-option>
+                                <mat-option value="Vijay Pratap">Vijay Pratap</mat-option>
+                                <mat-option value="Harsh Patel">Harsh Patel</mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                    </div>
+
+                    <!-- Designation -->
+                    <div class="col-span-3">
+                        <label class="block text-[9px] font-bold text-secondary-500 uppercase tracking-widest mb-1.5 ml-1">
+                            Designation
+                        </label>
+                        <mat-form-field appearance="fill" class="w-full" color="primary">
+                            <mat-select [(ngModel)]="member.designation" placeholder="Select">
+                                <mat-option value="CTI">CTI</mat-option>
+                                <mat-option value="CTI & IC">CTI & IC</mat-option>
+                                <mat-option value="Dy. CTI">Dy. CTI</mat-option>
+                                <mat-option value="Sr TTE">Sr TTE</mat-option>
+                                <mat-option value="TTE">TTE</mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                    </div>
+
+                    <!-- Mobile No. -->
+                    <div class="col-span-4">
+                        <label class="block text-[9px] font-bold text-secondary-500 uppercase tracking-widest mb-1.5 ml-1">
+                            Mobile No.
+                        </label>
+                        <mat-form-field appearance="fill" class="w-full" color="primary">
+                            <input matInput type="text" [(ngModel)]="member.mobile" placeholder="+91 00000 00000">
+                        </mat-form-field>
+                    </div>
+
+                    <!-- Remove Button -->
+                    <div class="col-span-1 flex items-center justify-center pt-5">
+                        <button (click)="removeStaffMember(i)"
+                            class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-red-500/10 text-secondary-600 hover:text-red-400 transition-all">
+                            <i class="fa-regular fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <button (click)="addStaffMember()"
+                    class="w-full py-4 border-2 border-dashed border-secondary-800 hover:border-primary-500/50 hover:bg-primary-500/5 rounded-xl text-secondary-400 hover:text-primary-400 transition-all flex items-center justify-center gap-3 text-xs font-bold uppercase tracking-widest mt-6">
+                    <i class="fa-regular fa-plus"></i> ADD ANOTHER STAFF MEMBER
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Footer -->
+    <div class="px-6 py-4 bg-gray-900 border-t border-gray-800 flex items-center gap-4">
+        <button (click)="close()"
+            class="w-1/2 py-3 bg-gray-800 hover:bg-gray-800/70 text-white rounded-xl font-semibold tracking-widest transition-all">
+            Cancel
+        </button>
+        <button (click)="close()"
+            class="w-1/2 py-3 bg-primary-500 hover:bg-primary-600 text-white rounded-xl font-semibold tracking-widest shadow-[0_0_20px_rgba(37,99,235,0.4)] transition-all">
+            {{isEditMode ? 'Update Group' : 'Initialise Group'}}
+        </button>
+    </div>
+</div>

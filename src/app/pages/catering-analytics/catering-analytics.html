@@ -1,0 +1,88 @@
+<div class="h-full flex flex-col overflow-y-auto">
+
+  <!-- Header -->
+  <div class="mb-6">
+    <h2 class="text-3xl font-semibold text-white">Catering Analytics</h2>
+    <p class="text-secondary-400 text-sm font-medium">In-depth analysis of catering revenue and unit performance.</p>
+  </div>
+
+  <!-- Filters -->
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+    <div>
+      <label class="block text-[11px] font-bold text-secondary-400 uppercase tracking-wider mb-1.5 ml-1">CATEGORY</label>
+      <mat-form-field appearance="fill" class="w-full">
+        <mat-select [(ngModel)]="category" placeholder="All Categories">
+          <mat-option value="">All Categories</mat-option>
+          <mat-option value="Veg Meals">Veg Meals</mat-option>
+          <mat-option value="Non-Veg">Non-Veg</mat-option>
+          <mat-option value="Beverages">Beverages</mat-option>
+          <mat-option value="Snacks">Snacks</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+    <div>
+      <label class="block text-[11px] font-bold text-secondary-400 uppercase tracking-wider mb-1.5 ml-1">STATION</label>
+      <mat-form-field appearance="fill" class="w-full">
+        <mat-select [(ngModel)]="station" placeholder="All Stations">
+          <mat-option value="">All Stations</mat-option>
+          <mat-option value="NDLS">NDLS</mat-option>
+          <mat-option value="CSMT">CSMT</mat-option>
+          <mat-option value="ADI">ADI</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+    <div>
+      <label class="block text-[11px] font-bold text-secondary-400 uppercase tracking-wider mb-1.5 ml-1">UNIT TYPE</label>
+      <mat-form-field appearance="fill" class="w-full">
+        <mat-select [(ngModel)]="unitType" placeholder="All Unit Types">
+          <mat-option value="">All Unit Types</mat-option>
+          <mat-option value="Food Plaza">Food Plaza</mat-option>
+          <mat-option value="Jan Ahaar">Jan Ahaar</mat-option>
+          <mat-option value="Refresh Room">Refresh Room</mat-option>
+          <mat-option value="Book Stall">Book Stall</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+    <div>
+      <label class="block text-[11px] font-bold text-secondary-400 uppercase tracking-wider mb-1.5 ml-1">DATE RANGE</label>
+      <mat-form-field appearance="fill" class="w-full">
+        <input matInput type="text" [(ngModel)]="dateRange" placeholder="Select range">
+      </mat-form-field>
+    </div>
+  </div>
+
+  <!-- Summary Cards -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+    <div *ngFor="let s of summary" class="glass-card rounded-xl p-6 text-center">
+      <div class="text-secondary-400 text-[11px] font-bold tracking-widest uppercase mb-3">{{s.label}}</div>
+      <div class="text-white text-4xl font-bold mb-2">{{s.value}}</div>
+      <div class="flex items-center justify-center gap-2">
+        <span [class]="(s.up ? 'text-emerald-400' : 'text-red-400') + ' text-xs font-bold flex items-center gap-1'">
+          <i class="fa-solid" [class.fa-caret-up]="s.up" [class.fa-caret-down]="!s.up"></i> {{s.delta}}
+        </span>
+        <span class="text-secondary-500 text-xs">{{s.sub}}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Row 1: Donut Charts -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+    <div class="glass-card rounded-xl p-4">
+      <div #unitDonut></div>
+    </div>
+    <div class="glass-card rounded-xl p-4">
+      <div #categoryDonut></div>
+    </div>
+  </div>
+
+  <!-- Row 2: Monthly Revenue Column + Occupancy Spline -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+    <div class="glass-card rounded-xl p-4">
+      <div #monthlyBar></div>
+    </div>
+    <div class="glass-card rounded-xl p-4">
+      <div #occupancyLine></div>
+    </div>
+  </div>
+
+</div>

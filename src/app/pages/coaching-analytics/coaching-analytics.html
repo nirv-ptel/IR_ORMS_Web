@@ -1,0 +1,80 @@
+<div class="h-full flex flex-col overflow-y-auto">
+
+  <!-- Header -->
+  <div class="mb-6">
+    <h2 class="text-3xl font-semibold text-white">Coaching Analytics</h2>
+    <p class="text-secondary-400 text-sm font-medium">In-depth analysis of passenger volume and revenue trends.</p>
+  </div>
+
+  <!-- Filters -->
+  <div class="glass-card rounded-xl p-5 mb-6">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
+      <div>
+        <label class="block text-[11px] font-bold text-secondary-400 uppercase tracking-wider mb-1.5 ml-1">STATION</label>
+        <mat-form-field appearance="fill" class="w-full">
+          <mat-select [(ngModel)]="station" placeholder="All Stations">
+            <mat-option value="">All Stations</mat-option>
+            <mat-option value="NDLS">NDLS</mat-option>
+            <mat-option value="CSMT">CSMT</mat-option>
+            <mat-option value="ADI">ADI</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+      <div>
+        <label class="block text-[11px] font-bold text-secondary-400 uppercase tracking-wider mb-1.5 ml-1">MONTH</label>
+        <mat-form-field appearance="fill" class="w-full">
+          <mat-select [(ngModel)]="month" placeholder="Select Month">
+            <mat-option value="">All Months</mat-option>
+            <mat-option value="January">January</mat-option>
+            <mat-option value="February">February</mat-option>
+            <mat-option value="March">March</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+      <div>
+        <label class="block text-[11px] font-bold text-secondary-400 uppercase tracking-wider mb-1.5 ml-1">DATE RANGE</label>
+        <mat-form-field appearance="fill" class="w-full">
+          <input matInput type="text" [(ngModel)]="dateRange">
+        </mat-form-field>
+      </div>
+      <button class="flex items-center gap-2 px-4 py-3 bg-primary-500 hover:bg-primary-600 text-white rounded-xl font-semibold transition-all">
+        <i class="fa-regular fa-filter"></i> Apply Filters
+      </button>
+    </div>
+  </div>
+
+  <!-- Summary Cards -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+    <div *ngFor="let s of summary" class="glass-card rounded-xl p-6 text-center">
+      <div class="text-secondary-400 text-[11px] font-bold tracking-widest uppercase mb-3">{{s.label}}</div>
+      <div class="text-white text-4xl font-bold mb-2">{{s.value}}</div>
+      <div class="flex items-center justify-center gap-2">
+        <span [class]="(s.up ? 'text-emerald-400' : 'text-red-400') + ' text-xs font-bold flex items-center gap-1'">
+          <i class="fa-solid" [class.fa-caret-up]="s.up" [class.fa-caret-down]="!s.up"></i> {{s.delta}}
+        </span>
+        <span class="text-secondary-500 text-xs">{{s.sub}}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Row 1: Grouped Column Charts -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+    <div class="glass-card rounded-xl p-4">
+      <div #passengerChart></div>
+    </div>
+    <div class="glass-card rounded-xl p-4">
+      <div #revenueChart></div>
+    </div>
+  </div>
+
+  <!-- Row 2: Growth Spline + Class Donut -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+    <div class="glass-card rounded-xl p-4">
+      <div #growthChart></div>
+    </div>
+    <div class="glass-card rounded-xl p-4">
+      <div #classDonut></div>
+    </div>
+  </div>
+
+</div>

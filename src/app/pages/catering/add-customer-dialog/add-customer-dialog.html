@@ -1,0 +1,84 @@
+<div class="flex flex-col bg-dark-500 text-white overflow-hidden border border-gray-800 shadow-2xl rounded-[30px]">
+    <!-- Modal Header -->
+    <div class="px-6 py-3 bg-gray-900 border-b border-gray-800 flex items-center justify-between">
+        <h3 class="text-xl font-bold">Create New Customer</h3>
+        <button (click)="close()" class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-red-500/10 text-secondary-200 hover:text-red-500 transition-all">
+            <i class="fa-regular fa-times text-lg"></i>
+        </button>
+    </div>
+
+    <!-- Modal Content -->
+    <div class="px-6 py-4 space-y-6 max-h-[70vh] overflow-y-auto custom-scrollbar">
+        <!-- Customer Name -->
+        <div>
+            <label class="text-sm text-secondary-200 tracking-widest pl-1">Customer Name <span class="text-red-500">*</span></label>
+            <mat-form-field appearance="fill" class="w-full" color="primary">
+                <input matInput type="text" [(ngModel)]="newCustomer.name" placeholder="Enter company or individual name" class="text-white">
+            </mat-form-field>
+        </div>
+
+        <div class="grid grid-cols-2 gap-6">
+            <!-- Contact Number -->
+            <div>
+                <label class="text-sm text-secondary-200 tracking-widest pl-1">Contact Number <span class="text-red-500">*</span></label>
+                <mat-form-field appearance="fill" class="w-full" color="primary">
+                    <input matInput type="text" [(ngModel)]="newCustomer.contactNumber" placeholder="+91 00000 00000" class="text-white">
+                </mat-form-field>
+            </div>
+            <!-- Email Address -->
+            <div>
+                <label class="text-sm text-secondary-200 tracking-widest pl-1">Email Address <span class="text-red-500">*</span></label>
+                <mat-form-field appearance="fill" class="w-full" color="primary">
+                    <input matInput type="email" [(ngModel)]="newCustomer.email" placeholder="name@company.com" class="text-white">
+                </mat-form-field>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-6">
+            <!-- Firm Type -->
+            <div>
+                <label class="text-sm text-secondary-200 tracking-widest pl-1">Firm Type <span class="text-red-500">*</span></label>
+                <mat-form-field appearance="fill" class="w-full" color="primary">
+                    <mat-select [(ngModel)]="newCustomer.firmType" placeholder="Select firm type" class="text-white">
+                        <mat-option value="corporate">Corporate</mat-option>
+                        <mat-option value="private">Private</mat-option>
+                        <mat-option value="government">Government</mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </div>
+            <!-- PAN Number -->
+            <div>
+                <label class="text-sm text-secondary-200 tracking-widest pl-1">PAN Number <span class="text-red-500">*</span></label>
+                <mat-form-field appearance="fill" class="w-full" color="primary">
+                    <input matInput type="text" [(ngModel)]="newCustomer.panNumber" placeholder="ABCDE1234F" class="text-white">
+                </mat-form-field>
+            </div>
+        </div>
+
+        <!-- GST Number -->
+        <div>
+            <label class="text-sm text-secondary-200 tracking-widest pl-1">GST Number (Optional)</label>
+            <mat-form-field appearance="fill" class="w-full" color="primary">
+                <input matInput type="text" [(ngModel)]="newCustomer.gstNumber" placeholder="22AAAAA0000A1Z5" class="text-white">
+            </mat-form-field>
+        </div>
+
+        <!-- Info Box -->
+        <div class="p-2.5 bg-primary-500/10 border border-primary-500/40 rounded-xl flex gap-3">
+            <i class="fa-regular fa-info-circle text-primary-500 mt-1"></i>
+            <p class="text-xs text-primary-500 leading-relaxed tracking-wider">
+                Note: GST Number is mandatory for Pvt. Ltd and Partnership firms. PAN matches the GST identification number.
+            </p>
+        </div>
+    </div>
+
+    <!-- Modal Footer -->
+    <div class="px-6 py-3 text-sm bg-gray-900 border-t border-gray-800 flex items-center gap-4">
+        <button (click)="close()" class="w-1/2 py-3 bg-gray-800 hover:bg-gray-800/70 text-white rounded-xl font-semibold tracking-widest transition-all">
+            Cancel
+        </button>
+        <button (click)="save()" class="w-1/2 py-3 bg-primary-500 hover:bg-primary-600 text-white rounded-xl font-semibold tracking-widest shadow-[0_0_20px_rgba(37,99,235,0.4)] transition-all uppercase">
+            {{isEdit ? 'Update Customer' : 'Add Customer'}}
+        </button>
+    </div>
+</div>

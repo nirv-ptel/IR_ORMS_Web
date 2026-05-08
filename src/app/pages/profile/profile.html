@@ -1,0 +1,90 @@
+<div class="p-8">
+  <div class="flex items-center justify-between mb-8">
+    <div>
+      <h1 class="text-3xl font-extrabold text-white tracking-tight">User Profile</h1>
+      <p class="text-secondary-400 mt-1">Manage your administrative profile and credentials</p>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+    <!-- Left: Profile Info Card -->
+    <div class="lg:col-span-1">
+      <div class="bg-secondary-900 border border-secondary-800 rounded-3xl p-8 flex flex-col items-center text-center">
+        <div class="w-32 h-32 rounded-full bg-primary-600/10 border-4 border-secondary-800 p-2 mb-6 relative">
+          <div class="w-full h-full bg-primary-600 rounded-full flex items-center justify-center shadow-[0_0_20px_rgba(37,99,235,0.4)]">
+            <i class="fa-regular fa-user text-white text-5xl"></i>
+          </div>
+          <button class="absolute bottom-1 right-1 w-8 h-8 rounded-full bg-primary-600 border-2 border-secondary-900 flex items-center justify-center text-white hover:bg-primary-500 transition-colors">
+            <i class="fa-regular fa-camera text-xs"></i>
+          </button>
+        </div>
+        <h2 class="text-2xl font-bold text-white mb-1">Railway Admin</h2>
+        <p class="text-primary-400 text-sm font-semibold uppercase tracking-widest mb-6">System Control</p>
+        
+        <div class="w-full space-y-4 pt-6 border-t border-secondary-800">
+          <div class="flex items-center justify-between text-sm">
+            <span class="text-secondary-500">Employee ID</span>
+            <span class="text-white font-medium">IR-99827</span>
+          </div>
+          <div class="flex items-center justify-between text-sm">
+            <span class="text-secondary-500">Status</span>
+            <span class="px-2 py-0.5 rounded-full bg-green-500/10 text-green-500 text-[10px] font-bold uppercase">Active</span>
+          </div>
+          <div class="flex items-center justify-between text-sm">
+            <span class="text-secondary-500">Division</span>
+            <span class="text-white font-medium">Western Railway</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Account Details -->
+    <div class="lg:col-span-2">
+      <div class="bg-secondary-900 border border-secondary-800 rounded-3xl overflow-hidden">
+        <div class="p-6 border-b border-secondary-800 flex items-center gap-3">
+          <i class="fa-regular fa-id-card text-primary-400"></i>
+          <h3 class="font-bold text-white text-lg">Account Information</h3>
+        </div>
+        <div class="p-8">
+          <form class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="space-y-2">
+              <label class="text-xs font-bold text-secondary-500 uppercase tracking-widest pl-1">First Name</label>
+              <mat-form-field appearance="fill" class="w-full">
+                <input matInput type="text" value="Railway" placeholder="First Name">
+              </mat-form-field>
+            </div>
+            <div class="space-y-2">
+              <label class="text-xs font-bold text-secondary-500 uppercase tracking-widest pl-1">Last Name</label>
+              <mat-form-field appearance="fill" class="w-full">
+                <input matInput type="text" value="Admin" placeholder="Last Name">
+              </mat-form-field>
+            </div>
+            <div class="space-y-2 lg:col-span-2">
+              <label class="text-xs font-bold text-secondary-500 uppercase tracking-widest pl-1">Email Address</label>
+              <mat-form-field appearance="fill" class="w-full">
+                <input matInput type="email" value="admin@railway.gov.in" placeholder="Email Address">
+              </mat-form-field>
+            </div>
+            <div class="space-y-2">
+              <label class="text-xs font-bold text-secondary-500 uppercase tracking-widest pl-1">Phone Number</label>
+              <mat-form-field appearance="fill" class="w-full">
+                <input matInput type="tel" value="+91 98765 43210" placeholder="Phone Number">
+              </mat-form-field>
+            </div>
+            <div class="space-y-2">
+              <label class="text-xs font-bold text-secondary-500 uppercase tracking-widest pl-1">Designation</label>
+              <mat-form-field appearance="fill" class="w-full">
+                <input matInput type="text" value="Chief Operations Manager" placeholder="Designation">
+              </mat-form-field>
+            </div>
+          </form>
+
+          <div class="mt-10 flex justify-end gap-4 pt-6 border-t border-secondary-800">
+            <button class="px-6 py-2.5 rounded-xl border border-secondary-700 text-secondary-300 font-bold hover:bg-secondary-800 transition-colors">Discard Changes</button>
+            <button class="px-8 py-2.5 rounded-xl bg-primary-600 text-white font-bold hover:bg-primary-500 transition-colors shadow-lg shadow-primary-600/20">Save Profile</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

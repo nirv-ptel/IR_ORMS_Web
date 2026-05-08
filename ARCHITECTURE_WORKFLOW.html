@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indrv - Architecture & Workflow Documentation</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 3px solid #2196F3;
+            padding-bottom: 20px;
+        }
+        
+        h1 {
+            color: #1565c0;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #666;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+        
+        .tech-stack {
+            display: flex;
+            gap: 30px;
+            margin-top: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .tech-item {
+            background: #e3f2fd;
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-weight: 500;
+            color: #1565c0;
+        }
+        
+        h2 {
+            color: #1565c0;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #2196F3;
+            font-size: 1.8em;
+        }
+        
+        h3 {
+            color: #2196F3;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+        }
+        
+        .diagram-container {
+            background: #fafafa;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 20px;
+            margin: 20px 0;
+            overflow-x: auto;
+            display: flex;
+            justify-content: center;
+        }
+        
+        .mermaid {
+            display: flex;
+            justify-content: center;
+        }
+        
+        .description {
+            background: #f0f7ff;
+            padding: 15px;
+            border-left: 4px solid #2196F3;
+            margin: 15px 0;
+            border-radius: 3px;
+        }
+        
+        .feature-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .feature-item {
+            background: #e8f5e9;
+            padding: 15px;
+            border-left: 4px solid #4caf50;
+            border-radius: 3px;
+        }
+        
+        .feature-item strong {
+            color: #2e7d32;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background: #2196F3;
+            color: white;
+            font-weight: bold;
+        }
+        
+        tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+        
+        .page-break {
+            page-break-after: always;
+            margin: 40px 0;
+            border-top: 2px dashed #ccc;
+            padding-top: 20px;
+        }
+        
+        footer {
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 2px solid #ddd;
+            text-align: center;
+            color: #666;
+            font-size: 0.9em;
+        }
+        
+        .info-box {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        
+        .success-box {
+            background: #d4edda;
+            border: 1px solid #28a745;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        
+        ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+        
+        li {
+            margin: 8px 0;
+        }
+        
+        @media print {
+            body {
+                background: white;
+            }
+            .container {
+                max-width: 100%;
+                box-shadow: none;
+                padding: 0;
+            }
+            .page-break {
+                page-break-after: always;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>📊 Indrv</h1>
+            <p class="subtitle">Integrated Resource & Order Management System</p>
+            <div class="tech-stack">
+                <span class="tech-item">Angular 21</span>
+                <span class="tech-item">Spring Boot</span>
+                <span class="tech-item">PostgreSQL</span>
+                <span class="tech-item">Material Design</span>
+                <span class="tech-item">Tailwind CSS</span>
+            </div>
+        </header>
+
+        <!-- Section 1: System Architecture -->
+        <div class="section">
+            <h2>1. System Architecture Overview</h2>
+            <p class="description">
+                Indrv is a three-tier web application that manages resources and orders across multiple modules including catering, coaching, freight, and parcels. The architecture follows modern best practices with separation of concerns.
+            </p>
+            
+            <h3>Architecture Diagram</h3>
+            <div class="diagram-container">
+                <div class="mermaid">
+graph TB
+    subgraph "Frontend (Angular 21)"
+        UI["UI Components<br/>Material Design<br/>Tailwind CSS"]
+        Service["Angular Services<br/>HTTP Client<br/>RxJS"]
+        Router["Routing<br/>Lazy Loading"]
+    end
+    
+    subgraph "API Gateway"
+        API["REST API<br/>Spring Boot"]
+    end
+    
+    subgraph "Backend Services"
+        Auth["Authentication<br/>Service"]
+        Catering["Catering<br/>Service"]
+        Coaching["Coaching<br/>Service"]
+        Freight["Freight<br/>Service"]
+        Parcel["Parcel<br/>Service"]
+        Task["Task<br/>Service"]
+        Ticket["Ticket<br/>Service"]
+    end
+    
+    subgraph "Data Layer"
+        DB["PostgreSQL<br/>Database"]
+    end
+    
+    UI --> Service
+    Service --> Router
+    Router --> API
+    API --> Auth
+    API --> Catering
+    API --> Coaching
+    API --> Freight
+    API --> Parcel
+    API --> Task
+    API --> Ticket
+    Auth --> DB
+    Catering --> DB
+    Coaching --> DB
+    Freight --> DB
+    Parcel --> DB
+    Task --> DB
+    Ticket --> DB
+                </div>
+            </div>
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- Section 2: Technology Stack -->
+        <div class="section">
+            <h2>2. Technology Stack</h2>
+            
+            <h3>Frontend Stack</h3>
+            <table>
+                <tr>
+                    <th>Technology</th>
+                    <th>Version</th>
+                    <th>Purpose</th>
+                </tr>
+                <tr>
+                    <td>Angular</td>
+                    <td>21.0.0</td>
+                    <td>Frontend Framework</td>
+                </tr>
+                <tr>
+                    <td>Angular Material</td>
+                    <td>21.0.0</td>
+                    <td>UI Component Library</td>
+                </tr>
+                <tr>
+                    <td>Tailwind CSS</td>
+                    <td>3.4.19</td>
+                    <td>Utility-first CSS Framework</td>
+                </tr>
+                <tr>
+                    <td>RxJS</td>
+                    <td>7.8.0</td>
+                    <td>Reactive Programming</td>
+                </tr>
+                <tr>
+                    <td>Angular CDK</td>
+                    <td>21.0.0</td>
+                    <td>Component Development Kit</td>
+                </tr>
+            </table>
+
+            <h3>Backend Stack (Spring Boot)</h3>
+            <table>
+                <tr>
+                    <th>Technology</th>
+                    <th>Purpose</th>
+                </tr>
+                <tr>
+                    <td>Spring Boot</td>
+                    <td>Java Framework for building REST APIs</td>
+                </tr>
+                <tr>
+                    <td>Spring Security</td>
+                    <td>Authentication & Authorization</td>
+                </tr>
+                <tr>
+                    <td>Spring Data JPA</td>
+                    <td>ORM & Database Operations</td>
+                </tr>
+                <tr>
+                    <td>Hibernate</td>
+                    <td>Object-Relational Mapping</td>
+                </tr>
+            </table>
+
+            <h3>Database</h3>
+            <table>
+                <tr>
+                    <th>Component</th>
+                    <th>Details</th>
+                </tr>
+                <tr>
+                    <td>Database Engine</td>
+                    <td>PostgreSQL</td>
+                </tr>
+                <tr>
+                    <td>Data Type Support</td>
+                    <td>Full support for complex data types</td>
+                </tr>
+                <tr>
+                    <td>Features</td>
+                    <td>ACID compliance, JSON support, Full-text search</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- Section 3: Application Modules -->
+        <div class="section">
+            <h2>3. Application Modules</h2>
+            <p class="description">
+                The Indrv system is built with multiple interconnected modules, each handling specific business domains.
+            </p>
+
+            <h3>Modules Overview</h3>
+            <div class="feature-list">
+                <div class="feature-item">
+                    <strong>🍽️ Catering Module</strong>
+                    <p>Manage catering services, allocations, customers, payments, and units.</p>
+                </div>
+                <div class="feature-item">
+                    <strong>👥 Coaching Module</strong>
+                    <p>Handle coaching sessions, schedules, and coaching analytics.</p>
+                </div>
+                <div class="feature-item">
+                    <strong>🚚 Freight Module</strong>
+                    <p>Manage freight operations and logistics tracking.</p>
+                </div>
+                <div class="feature-item">
+                    <strong>📦 Parcel Module</strong>
+                    <p>Handle parcel management and delivery tracking.</p>
+                </div>
+                <div class="feature-item">
+                    <strong>✅ Task Module</strong>
+                    <p>Task management and assignment system.</p>
+                </div>
+                <div class="feature-item">
+                    <strong>🎫 Ticket Management</strong>
+                    <p>Support ticket system and issue tracking.</p>
+                </div>
+            </div>
+
+            <h3>Module Structure</h3>
+            <div class="diagram-container">
+                <div class="mermaid">
+graph LR
+    A["Dashboard"] --> B["Catering"]
+    A --> C["Coaching"]
+    A --> D["Freight"]
+    A --> E["Parcel"]
+    A --> F["Task"]
+    A --> G["Ticket Mgmt"]
+    
+    B --> B_A["Add Allocation"]
+    B --> B_C["Add Customer"]
+    B --> B_P["Add Payment"]
+    
+    C --> C_A["Add Session"]
+    
+    D --> D_A["Add Freight"]
+    
+    E --> E_A["Add Parcel"]
+    
+    F --> F_A["Add Task"]
+    
+    style A fill:#4CAF50
+    style B fill:#2196F3
+    style C fill:#FF9800
+    style D fill:#F44336
+    style E fill:#9C27B0
+    style F fill:#00BCD4
+    style G fill:#FFC107
+                </div>
+            </div>
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- Section 4: Data Flow & Workflow -->
+        <div class="section">
+            <h2>4. Data Flow & User Workflow</h2>
+
+            <h3>User Authentication Flow</h3>
+            <div class="diagram-container">
+                <div class="mermaid">
+sequenceDiagram
+    participant User
+    participant Frontend as Angular Frontend
+    participant API as Spring Boot API
+    participant DB as PostgreSQL
+    
+    User->>Frontend: Enter Credentials (Login/Register)
+    Frontend->>API: POST /auth/login or /auth/register
+    API->>API: Validate Input
+    API->>DB: Query User Data
+    DB-->>API: User Data
+    API->>API: Verify Password (Bcrypt)
+    API-->>Frontend: JWT Token
+    Frontend->>Frontend: Store Token (LocalStorage)
+    Frontend-->>User: Redirect to Dashboard
+                </div>
+            </div>
+
+            <h3>Typical Module Operations Flow</h3>
+            <div class="diagram-container">
+                <div class="mermaid">
+sequenceDiagram
+    participant User
+    participant Component as Angular Component
+    participant Service as Angular Service
+    participant Backend as Spring Boot API
+    participant DB as PostgreSQL
+    
+    User->>Component: Interact (View/Add/Edit/Delete)
+    Component->>Service: Call Service Method
+    Service->>Service: Add JWT Token to Request
+    Service->>Backend: HTTP Request (GET/POST/PUT/DELETE)
+    Backend->>Backend: Validate Authorization
+    Backend->>Backend: Process Business Logic
+    Backend->>DB: Execute SQL Query
+    DB-->>Backend: Return Data
+    Backend-->>Service: JSON Response
+    Service-->>Component: Observable Data
+    Component->>Component: Update UI
+    Component-->>User: Display Results
+                </div>
+            </div>
+
+            <h3>Data Creation/Update Workflow</h3>
+            <div class="diagram-container">
+                <div class="mermaid">
+graph TD
+    A["User opens Dialog"] --> B["Form Fields Loaded"]
+    B --> C["User fills Form"]
+    C --> D["Validation Check"]
+    D -->|Invalid| E["Show Error Messages"]
+    E --> C
+    D -->|Valid| F["Submit to Backend"]
+    F --> G["Spring Boot Processes"]
+    G --> H{"Data Valid?"}
+    H -->|No| I["Return Error Response"]
+    I --> J["Display Error Toast"]
+    H -->|Yes| K["Save to PostgreSQL"]
+    K --> L["Return Success Response"]
+    L --> M["Update UI List"]
+    M --> N["Show Success Message"]
+                </div>
+            </div>
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- Section 5: Frontend Architecture -->
+        <div class="section">
+            <h2>5. Frontend Architecture (Angular 21)</h2>
+
+            <h3>Component Hierarchy</h3>
+            <div class="diagram-container">
+                <div class="mermaid">
+graph TB
+    A["AppComponent"] --> B["MainLayoutComponent"]
+    B --> C["HeaderComponent"]
+    B --> D["SidebarComponent"]
+    B --> E["Router Outlet"]
+    
+    E --> F["Dashboard"]
+    E --> G["Catering"]
+    E --> H["Coaching"]
+    E --> I["Freight"]
+    E --> J["Parcel"]
+    E --> K["Task"]
+    
+    G --> G1["Catering Table"]
+    G --> G2["Add Dialog"]
+    G1 --> G3["Action Buttons"]
+    
+    style A fill:#FF6B6B
+    style B fill:#4ECDC4
+    style C fill:#45B7D1
+    style D fill:#45B7D1
+                </div>
+            </div>
+
+            <h3>Feature: Standalone Components</h3>
+            <p class="description">
+                The application uses Angular's Standalone Components architecture (no NgModules required), which provides:
+            </p>
+            <ul>
+                <li>Simplified component structure</li>
+                <li>Easier code splitting and lazy loading</li>
+                <li>Improved tree-shaking for smaller bundle sizes</li>
+                <li>Direct routing without module declarations</li>
+            </ul>
+
+            <h3>Service Architecture</h3>
+            <div class="diagram-container">
+                <div class="mermaid">
+graph LR
+    C["Component"] --> S["Service"]
+    S --> H["HttpClient"]
+    H --> A["REST API"]
+    
+    S --> R["RxJS<br/>Observables"]
+    R --> C
+    
+    C --> C2["Component 2"]
+    C2 --> S
+                </div>
+            </div>
+
+            <h3>Routing Strategy</h3>
+            <table>
+                <tr>
+                    <th>Technique</th>
+                    <th>Description</th>
+                    <th>Benefit</th>
+                </tr>
+                <tr>
+                    <td>Lazy Loading</td>
+                    <td>Each module loads on demand</td>
+                    <td>Faster initial load time</td>
+                </tr>
+                <tr>
+                    <td>Standalone Components</td>
+                    <td>Direct import/export without modules</td>
+                    <td>Simplified architecture</td>
+                </tr>
+                <tr>
+                    <td>Preloading Strategy</td>
+                    <td>Preload non-critical routes</td>
+                    <td>Better user experience</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- Section 6: Backend Architecture -->
+        <div class="section">
+            <h2>6. Backend Architecture (Spring Boot)</h2>
+
+            <h3>API Endpoints Structure</h3>
+            <div class="diagram-container">
+                <div class="mermaid">
+graph TB
+    A["/api/v1"] --> B["/auth"]
+    A --> C["/catering"]
+    A --> D["/coaching"]
+    A --> E["/freight"]
+    A --> F["/parcel"]
+    A --> G["/task"]
+    A --> H["/ticket"]
+    
+    B --> B1["POST /login"]
+    B --> B2["POST /register"]
+    B --> B3["POST /logout"]
+    B --> B4["POST /reset-password"]
+    
+    C --> C1["GET /all"]
+    C --> C2["POST /create"]
+    C --> C3["PUT /update"]
+    C --> C4["DELETE /delete"]
+                </div>
+            </div>
+
+            <h3>Spring Boot Layered Architecture</h3>
+            <div class="diagram-container">
+                <div class="mermaid">
+graph TB
+    A["HTTP Request"] --> B["Controller Layer"]
+    B --> C["Service Layer"]
+    C --> D["Repository/DAO Layer"]
+    D --> E["Database Layer"]
+    E --> F["PostgreSQL"]
+    
+    F -->|Response| E
+    E -->|Data| D
+    D -->|Business Data| C
+    C -->|Response| B
+    B -->|HTTP Response| A
+                </div>
+            </div>
+
+            <h3>Typical Endpoint Pattern</h3>
+            <table>
+                <tr>
+                    <th>HTTP Method</th>
+                    <th>Endpoint</th>
+                    <th>Purpose</th>
+                    <th>Expected Response</th>
+                </tr>
+                <tr>
+                    <td>GET</td>
+                    <td>/api/v1/module/all</td>
+                    <td>Fetch all records</td>
+                    <td>200 + Data Array</td>
+                </tr>
+                <tr>
+                    <td>GET</td>
+                    <td>/api/v1/module/{id}</td>
+                    <td>Fetch single record</td>
+                    <td>200 + Single Object</td>
+                </tr>
+                <tr>
+                    <td>POST</td>
+                    <td>/api/v1/module/create</td>
+                    <td>Create new record</td>
+                    <td>201 + Created Object</td>
+                </tr>
+                <tr>
+                    <td>PUT</td>
+                    <td>/api/v1/module/update</td>
+                    <td>Update record</td>
+                    <td>200 + Updated Object</td>
+                </tr>
+                <tr>
+                    <td>DELETE</td>
+                    <td>/api/v1/module/delete/{id}</td>
+                    <td>Delete record</td>
+                    <td>200 + Success Message</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- Section 7: Database Schema -->
+        <div class="section">
+            <h2>7. Database Schema</h2>
+
+            <h3>Core Database Structure</h3>
+            <div class="diagram-container">
+                <div class="mermaid">
+erDiagram
+    USERS ||--o{ CATERING : manages
+    USERS ||--o{ COACHING : manages
+    USERS ||--o{ FREIGHT : manages
+    USERS ||--o{ PARCEL : manages
+    USERS ||--o{ TASK : manages
+    USERS ||--o{ TICKET : manages
+    
+    CATERING ||--o{ CATERING_ALLOCATIONS : has
+    CATERING ||--o{ CATERING_CUSTOMERS : has
+    CATERING ||--o{ CATERING_PAYMENTS : has
+    
+    COACHING ||--o{ COACHING_SESSIONS : has
+    
+    FREIGHT ||--o{ FREIGHT_SHIPMENTS : has
+    
+    PARCEL ||--o{ PARCEL_SHIPMENTS : has
+                </div>
+            </div>
+
+            <h3>Key Tables</h3>
+            <table>
+                <tr>
+                    <th>Table Name</th>
+                    <th>Purpose</th>
+                    <th>Key Fields</th>
+                </tr>
+                <tr>
+                    <td>users</td>
+                    <td>User authentication & profiles</td>
+                    <td>id, email, password_hash, role, created_at</td>
+                </tr>
+                <tr>
+                    <td>catering</td>
+                    <td>Catering records</td>
+                    <td>id, name, description, user_id, created_at</td>
+                </tr>
+                <tr>
+                    <td>coaching</td>
+                    <td>Coaching sessions</td>
+                    <td>id, title, date, user_id, created_at</td>
+                </tr>
+                <tr>
+                    <td>freight</td>
+                    <td>Freight shipments</td>
+                    <td>id, tracking_number, status, user_id, created_at</td>
+                </tr>
+                <tr>
+                    <td>parcel</td>
+                    <td>Parcel records</td>
+                    <td>id, tracking_id, destination, user_id, created_at</td>
+                </tr>
+                <tr>
+                    <td>task</td>
+                    <td>Task management</td>
+                    <td>id, title, status, priority, user_id, created_at</td>
+                </tr>
+                <tr>
+                    <td>ticket</td>
+                    <td>Support tickets</td>
+                    <td>id, ticket_number, subject, status, user_id, created_at</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- Section 8: Security Architecture -->
+        <div class="section">
+            <h2>8. Security Architecture</h2>
+
+            <h3>Authentication & Authorization Flow</h3>
+            <div class="diagram-container">
+                <div class="mermaid">
+graph TB
+    A["User"] --> B["Login Form"]
+    B --> C["Credentials Sent"]
+    C --> D["Spring Security"]
+    D --> E{"Credentials Valid?"}
+    E -->|No| F["Return 401 Unauthorized"]
+    E -->|Yes| G["Generate JWT Token"]
+    G --> H["Return Token to Client"]
+    H --> I["Store Token Locally"]
+    
+    J["Authenticated Request"] --> K["Add Token in Header"]
+    K --> L["Bearer: JWT Token"]
+    L --> M["Spring Security Filter"]
+    M --> N{"Token Valid?"}
+    N -->|No| O["Return 403 Forbidden"]
+    N -->|Yes| P["Grant Access"]
+                </div>
+            </div>
+
+            <h3>Security Features</h3>
+            <div class="feature-list">
+                <div class="feature-item">
+                    <strong>JWT Authentication</strong>
+                    <p>Stateless token-based authentication with expiration.</p>
+                </div>
+                <div class="feature-item">
+                    <strong>Password Encryption</strong>
+                    <p>Bcrypt hashing for secure password storage.</p>
+                </div>
+                <div class="feature-item">
+                    <strong>CORS Configuration</strong>
+                    <p>Cross-Origin Resource Sharing for safe API access.</p>
+                </div>
+                <div class="feature-item">
+                    <strong>Role-Based Access Control</strong>
+                    <p>User roles determine access to features and data.</p>
+                </div>
+                <div class="feature-item">
+                    <strong>HTTPS/TLS</strong>
+                    <p>Encrypted communication between client and server.</p>
+                </div>
+                <div class="feature-item">
+                    <strong>Input Validation</strong>
+                    <p>Server-side validation for all API requests.</p>
+                </div>
+            </div>
+
+            <h3>User Roles & Permissions</h3>
+            <table>
+                <tr>
+                    <th>Role</th>
+                    <th>Permissions</th>
+                    <th>Access Level</th>
+                </tr>
+                <tr>
+                    <td>Admin</td>
+                    <td>Full access to all modules & settings</td>
+                    <td>Complete</td>
+                </tr>
+                <tr>
+                    <td>Manager</td>
+                    <td>Access to assigned modules with edit rights</td>
+                    <td>Elevated</td>
+                </tr>
+                <tr>
+                    <td>User</td>
+                    <td>View & create records in accessible modules</td>
+                    <td>Standard</td>
+                </tr>
+                <tr>
+                    <td>Viewer</td>
+                    <td>Read-only access to assigned data</td>
+                    <td>Limited</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- Section 9: Deployment Architecture -->
+        <div class="section">
+            <h2>9. Deployment Architecture</h2>
+
+            <h3>Environment Setup</h3>
+            <div class="diagram-container">
+                <div class="mermaid">
+graph LR
+    A["Development"] --> B["ng serve<br/>localhost:4200"]
+    C["Production Build"] --> D["ng build<br/>dist folder"]
+    D --> E["Web Server<br/>Nginx/Apache"]
+    
+    F["Spring Boot Dev"] --> G["localhost:8080"]
+    H["Spring Boot Prod"] --> I["Application Server<br/>Docker/K8s"]
+    
+    J["PostgreSQL Dev"] --> K["Local Instance"]
+    L["PostgreSQL Prod"] --> M["Managed Database<br/>Cloud Instance"]
+                </div>
+            </div>
+
+            <h3>Build & Deployment Process</h3>
+            <div class="diagram-container">
+                <div class="mermaid">
+sequenceDiagram
+    participant Dev as Developer
+    participant Git as GitHub/Git
+    participant CI as CI/CD Pipeline
+    participant Build as Build Server
+    participant Repo as Repository
+    participant Deploy as Production
+    
+    Dev->>Git: Commit & Push Code
+    Git->>CI: Trigger Pipeline
+    CI->>Build: Build Angular & Backend
+    Build->>Build: Run Tests
+    Build->>Build: Generate Artifacts
+    Build->>Repo: Store Build Artifacts
+    Repo->>Deploy: Deploy to Production
+    Deploy->>Deploy: Run Health Checks
+    Deploy-->>Dev: Deployment Complete
+                </div>
+            </div>
+
+            <h3>Deployment Checklist</h3>
+            <ul>
+                <li>Build Angular application: `ng build --prod`</li>
+                <li>Package Spring Boot JAR</li>
+                <li>Run database migrations</li>
+                <li>Configure environment variables</li>
+                <li>Deploy frontend to web server</li>
+                <li>Deploy backend to application server</li>
+                <li>Run smoke tests</li>
+                <li>Monitor application logs</li>
+            </ul>
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- Section 10: Performance Optimization -->
+        <div class="section">
+            <h2>10. Performance Optimization Strategies</h2>
+
+            <h3>Frontend Optimizations</h3>
+            <div class="feature-list">
+                <div class="feature-item">
+                    <strong>🚀 Lazy Loading</strong>
+                    <p>Routes loaded on demand to reduce initial bundle size.</p>
+                </div>
+                <div class="feature-item">
+                    <strong>📦 Code Splitting</strong>
+                    <p>Each module compiled as separate chunk for efficient loading.</p>
+                </div>
+                <div class="feature-item">
+                    <strong>♻️ OnPush Change Detection</strong>
+                    <p>Optimized Angular change detection strategy for performance.</p>
+                </div>
+                <div class="feature-item">
+                    <strong>🎯 Virtual Scrolling</strong>
+                    <p>Large lists rendered efficiently without DOM bloat.</p>
+                </div>
+                <div class="feature-item">
+                    <strong>💾 Caching Strategies</strong>
+                    <p>HTTP response caching for repeated API calls.</p>
+                </div>
+                <div class="feature-item">
+                    <strong>🖼️ Image Optimization</strong>
+                    <p>WebP format and responsive images for faster loading.</p>
+                </div>
+            </div>
+
+            <h3>Backend Optimizations</h3>
+            <div class="feature-list">
+                <div class="feature-item">
+                    <strong>🔍 Database Indexing</strong>
+                    <p>Strategic indexes on frequently queried columns.</p>
+                </div>
+                <div class="feature-item">
+                    <strong>🗃️ Connection Pooling</strong>
+                    <p>Reuse database connections for efficiency.</p>
+                </div>
+                <div class="feature-item">
+                    <strong>📝 Query Optimization</strong>
+                    <p>Optimized JPA/Hibernate queries and statistics.</p>
+                </div>
+                <div class="feature-item">
+                    <strong>🚅 Caching Layer</strong>
+                    <p>Redis or similar for frequently accessed data.</p>
+                </div>
+                <div class="feature-item">
+                    <strong>⚖️ Load Balancing</strong>
+                    <p>Distribute traffic across multiple server instances.</p>
+                </div>
+                <div class="feature-item">
+                    <strong>📊 Async Processing</strong>
+                    <p>Background jobs for long-running operations.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- Section 11: Development Workflow -->
+        <div class="section">
+            <h2>11. Development Workflow & Best Practices</h2>
+
+            <h3>Frontend Development Workflow</h3>
+            <div class="diagram-container">
+                <div class="mermaid">
+graph TD
+    A["Start Dev Server<br/>ng serve"] --> B["Implement Component"]
+    B --> C["Write Unit Tests"]
+    C --> D["Test in Browser"]
+    D --> E{"Tests Pass?"}
+    E -->|No| F["Debug & Fix"]
+    F --> D
+    E -->|Yes| G["Commit Code"]
+    G --> H["Push to Repository"]
+                </div>
+            </div>
+
+            <h3>Git Workflow Best Practices</h3>
+            <ul>
+                <li>Create feature branches for each new feature</li>
+                <li>Use descriptive commit messages</li>
+                <li>Create pull requests for code review</li>
+                <li>Merge to main after approval</li>
+                <li>Maintain clean commit history</li>
+            </ul>
+
+            <h3>Code Quality Standards</h3>
+            <table>
+                <tr>
+                    <th>Aspect</th>
+                    <th>Standard</th>
+                </tr>
+                <tr>
+                    <td>TypeScript Strict Mode</td>
+                    <td>Enabled for type safety</td>
+                </tr>
+                <tr>
+                    <td>ESLint</td>
+                    <td>Code style & quality checks</td>
+                </tr>
+                <tr>
+                    <td>Unit Test Coverage</td>
+                    <td>Minimum 80% coverage target</td>
+                </tr>
+                <tr>
+                    <td>Code Review</td>
+                    <td>Mandatory before merge</td>
+                </tr>
+                <tr>
+                    <td>Documentation</td>
+                    <td>JSDoc for public APIs</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- Section 12: Troubleshooting & Support -->
+        <div class="section">
+            <h2>12. Troubleshooting & Support</h2>
+
+            <h3>Common Issues & Solutions</h3>
+            <table>
+                <tr>
+                    <th>Issue</th>
+                    <th>Possible Cause</th>
+                    <th>Solution</th>
+                </tr>
+                <tr>
+                    <td>401 Unauthorized</td>
+                    <td>Invalid/Expired JWT Token</td>
+                    <td>Re-login or refresh token</td>
+                </tr>
+                <tr>
+                    <td>403 Forbidden</td>
+                    <td>Insufficient Permissions</td>
+                    <td>Contact admin for role upgrade</td>
+                </tr>
+                <tr>
+                    <td>500 Server Error</td>
+                    <td>Backend Service Issue</td>
+                    <td>Check server logs</td>
+                </tr>
+                <tr>
+                    <td>CORS Error</td>
+                    <td>Cross-origin request blocked</td>
+                    <td>Verify CORS configuration</td>
+                </tr>
+                <tr>
+                    <td>Slow Performance</td>
+                    <td>Large dataset or network issues</td>
+                    <td>Implement pagination or caching</td>
+                </tr>
+            </table>
+
+            <h3>Monitoring & Health Checks</h3>
+            <div class="success-box">
+                <strong>Health Check Endpoints:</strong>
+                <ul>
+                    <li>GET /api/v1/health - Backend API status</li>
+                    <li>GET /api/v1/health/db - Database connection status</li>
+                    <li>Application logs - Monitor via logging system</li>
+                </ul>
+            </div>
+
+            <h3>Support Resources</h3>
+            <ul>
+                <li>Project Documentation - Check README.md files</li>
+                <li>API Documentation - Swagger/OpenAPI endpoints</li>
+                <li>Team Communication - Slack or internal chat</li>
+                <li>Issue Tracking - GitHub Issues or Jira</li>
+            </ul>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>📊 <strong>Indrv System Architecture & Workflow Documentation</strong></p>
+            <p>Generated for Client Presentation | Angular 21 + Spring Boot + PostgreSQL</p>
+            <p>Last Updated: April 2026 | Version 1.0</p>
+        </footer>
+    </div>
+
+    <script>
+        // Initialize Mermaid
+        mermaid.initialize({ 
+            startOnLoad: true,
+            theme: 'default',
+            securityLevel: 'loose'
+        });
+        mermaid.contentLoaded();
+    </script>
+</body>
+</html>
