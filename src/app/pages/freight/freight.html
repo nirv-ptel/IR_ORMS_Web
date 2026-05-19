@@ -88,44 +88,7 @@
         </div>
 
         <!-- Pagination Container -->
-        <div
-          class="px-8 py-3 bg-gray-900 flex items-center justify-between border-t border-white/5 text-sm tracking-widest">
-          <div class="text-secondary-200">
-            Showing <span>1</span> to <span>10</span> of <span>1,240</span> transactions
-          </div>
-          <div class="flex items-center gap-6">
-            <div class="flex items-center gap-3">
-              <span class="text-secondary-200">Records per page</span>
-              <select
-                class="bg-secondary-800 border border-secondary-700 rounded-lg px-3 py-1.5 text-secondary-300 focus:outline-none focus:border-primary-500 transition-colors">
-                <option>10</option>
-                <option>20</option>
-                <option>30</option>
-                <option>40</option>
-                <option>50</option>
-              </select>
-            </div>
-            <div class="flex items-center gap-1.5">
-              <button
-                class="w-8 h-8 bg-secondary-800 rounded-lg border border-secondary-700 text-secondary-200 cursor-not-allowed">
-                <i class="fa-regular fa-chevron-left text-sm"></i>
-              </button>
-              <button
-                class="w-8 h-8 rounded-lg bg-primary-600 text-white flex items-center justify-center shadow-lg shadow-primary-600/20">1</button>
-              <button
-                class="w-8 h-8 rounded-lg bg-secondary-800 text-secondary-400 hover:bg-secondary-700 transition-colors border border-secondary-700">2</button>
-              <button
-                class="w-8 h-8 rounded-lg bg-secondary-800 text-secondary-400 hover:bg-secondary-700 transition-colors border border-secondary-700">3</button>
-              <span class="text-secondary-200 px-1">...</span>
-              <button
-                class="w-8 h-8 rounded-lg bg-secondary-800 text-secondary-400 hover:bg-secondary-700 transition-colors border border-secondary-700">124</button>
-              <button
-                class="w-8 h-8 bg-secondary-800 rounded-lg border border-secondary-700 text-secondary-200 hover:bg-secondary-700 transition-all">
-                <i class="fa-regular fa-chevron-right text-sm"></i>
-              </button>
-            </div>
-          </div>
-        </div>
+        <app-pagination *ngIf="freightPagination" [paginationState]="freightPagination" (pageChange)="onPageChange($event)" (pageSizeChange)="onPageSizeChange($event)"></app-pagination>
       </div>
     </div>
   </div>

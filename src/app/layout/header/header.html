@@ -1,4 +1,4 @@
-<div class="flex items-center justify-between w-full h-full text-white">
+<div class="flex items-center justify-between w-full h-full" style="color: var(--text-primary)">
   <div class="flex items-center gap-6">
     <!-- sidebar toggle button -->
     <button (click)="toggleSidebar()"
@@ -9,7 +9,7 @@
     <div class="flex items-center gap-6">
       <!-- <h1 class="text-xl font-bold text-white tracking-wide">Operational Dashboard</h1> -->
       <div class="h-6 w-px bg-secondary-600"></div>
-      <p class="text-base text-white">Real-time Performance Monitoring</p>
+      <p class="text-base" style="color: var(--text-primary)">Real-time Performance Monitoring</p>
     </div>
   </div>
 
@@ -21,7 +21,7 @@
         <i class="fa-regular fa-user-circle text-primary-400 text-lg"></i>
       </div>
       <div class="flex flex-col">
-        <span class="text-sm font-semibold text-white leading-tight">Railway Admin</span>
+        <span class="text-sm font-semibold leading-tight" style="color: var(--text-primary)">Railway Admin</span>
         <span class="text-[10px] text-secondary-400 tracking-wider font-semibold">SYSTEM CONTROL</span>
       </div>
       <i class="fa-regular fa-chevron-down text-[10px] text-secondary-500 ml-1"></i>
@@ -48,6 +48,24 @@
       </button>
     </mat-menu>
 
+    <!-- Theme Toggle Button -->
+    <button
+      (click)="toggleTheme()"
+      class="relative w-10 h-10 p-1 rounded-lg transition-all duration-300 border"
+      [class.bg-secondary-800]="isDark"
+      [class.hover:bg-secondary-700]="isDark"
+      [class.border-secondary-700]="isDark"
+      [class.bg-dark-600]="!isDark"
+      [class.hover:bg-gray-900]="!isDark"
+      [class.border-gray-800]="!isDark"
+      [class.shadow-sm]="!isDark"
+      [title]="isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'">
+      <!-- Moon icon for dark mode active -->
+      <i *ngIf="isDark" class="fa-regular fa-sun text-amber-400 text-base"></i>
+      <!-- Sun icon for light mode active -->
+      <i *ngIf="!isDark" class="fa-regular fa-moon text-secondary-500 text-base"></i>
+    </button>
+
     <button
       class="relative w-10 h-10 p-1 rounded-lg bg-secondary-800 hover:bg-secondary-700 transition-colors border border-secondary-700"
       [matMenuTriggerFor]="notificationMenu">
@@ -62,7 +80,7 @@
     <mat-menu #notificationMenu="matMenu" class="custom-notification-menu shadow-lg">
       <div class="px-5 py-4 border-b border-secondary-800 flex items-center justify-between gap-4">
         <div>
-          <h3 class="text-base font-semibold text-white mb-0.5">Notifications</h3>
+          <h3 class="text-base font-semibold mb-0.5" style="color: var(--text-primary)">Notifications</h3>
           <p class="text-xs text-secondary-300 tracking-widest">Employee Alerts</p>
         </div>
         <button class="text-xs text-primary-500 uppercase hover:text-primary-600">Mark all as read</button>
@@ -88,7 +106,7 @@
             </div>
             <div class="flex-1">
               <div class="flex justify-between gap-2 mb-1">
-                <h4 class="text-sm text-white group-hover:text-primary-400 transition-colors">{{ note.title }}</h4>
+                <h4 class="text-sm group-hover:text-primary-400 transition-colors" style="color: var(--text-primary)">{{ note.title }}</h4>
                 <span class="text-xs text-gray-400 font-medium shrink-0">{{ note.time }}</span>
               </div>
               <p class="text-xs text-secondary-300 leading-relaxed">{{ note.message }}</p>
@@ -97,7 +115,7 @@
         </div>
       </div>
 
-      <div class="p-3 bg-dark-500 text-center border-t border-secondary-800">
+      <div class="p-3 text-center border-t border-secondary-800" style="background: var(--surface)">
         <button class="text-xs text-secondary-200 hover:text-white transition-colors">View All Activities</button>
       </div>
     </mat-menu>

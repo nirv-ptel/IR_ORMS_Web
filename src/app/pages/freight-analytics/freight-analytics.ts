@@ -5,13 +5,17 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatSelectModule } from '@angular/material/select';
 import { MatInputModule } from '@angular/material/input';
 import { MatOptionModule } from '@angular/material/core';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatNativeDateModule, provideNativeDateAdapter } from '@angular/material/core';
+import { DateRangeService, DateRange } from '../../services/date-range.service';
 
 declare var Highcharts: any;
 
 @Component({
   selector: 'app-freight-analytics',
   standalone: true,
-  imports: [CommonModule, FormsModule, MatFormFieldModule, MatSelectModule, MatInputModule, MatOptionModule],
+  providers: [provideNativeDateAdapter()],
+  imports: [CommonModule, FormsModule, MatFormFieldModule, MatSelectModule, MatInputModule, MatOptionModule, MatDatepickerModule, MatNativeDateModule],
   templateUrl: './freight-analytics.html',
   styleUrls: ['./freight-analytics.scss']
 })
@@ -27,7 +31,21 @@ export class FreightAnalyticsComponent implements AfterViewInit, OnDestroy {
   customer  = '';
   location  = '';
   commodity = '';
-  dateRange = '01 Jan 2024 - 31 Dec 2024';
+  startDate: Date | null = null;
+  endDate: Date | null = null;
+  selectedDateRange: DateRange | null = null;
+
+  constructor(private dateRangeService: DateRangeService) {}
+
+  onMaterialDateChange(): void {
+    if (this.startDate && this.endDate) {
+      this.selectedDateRange = { label: 'Custom', startDate: this.startDate, endDate: this.endDate };
+      setTimeout(() => this.renderCharts(), 100);
+    } else if (!this.startDate && !this.endDate) {
+      this.selectedDateRange = null;
+      setTimeout(() => this.renderCharts(), 100);
+    }
+  }
 
   metrics = [
     { label: 'REVENUE IN CR.',   value: '467.47', delta: '-6.5%', up: false },
@@ -53,8 +71,19 @@ export class FreightAnalyticsComponent implements AfterViewInit, OnDestroy {
     setTimeout(() => this.renderCharts(), 100);
   }
 
+  private getMockMultiplier(): number {
+    if (!this.selectedDateRange) return 1;
+    const days = this.dateRangeService.getDayCount(this.selectedDateRange.startDate, this.selectedDateRange.endDate);
+    if (days <= 7) return 0.25;
+    if (days <= 30) return 0.5;
+    if (days <= 90) return 0.75;
+    if (days <= 180) return 0.9;
+    return 1.1;
+  }
+
   private renderCharts(): void {
     const t = this.HC_THEME;
+    const m = this.getMockMultiplier();
 
     // 1. Multi-Year Freight Revenue – Spline
     this.charts.push(Highcharts.chart(this.freightEl.nativeElement, {
@@ -65,9 +94,9 @@ export class FreightAnalyticsComponent implements AfterViewInit, OnDestroy {
       xAxis: { ...t.xAxis, categories: this.months },
       yAxis: { ...t.yAxis, title: { text: '₹ Crore', style: { color: '#64748b' } } },
       series: [
-        { name: 'FY 2024-25', data: [320,410,380,460,520,500,640,720,680,760,820,880], color: '#2563EB', marker: { radius: 3 } },
-        { name: 'FY 2023-24', data: [280,350,340,420,480,470,580,660,620,700,760,820], color: '#10B981', marker: { radius: 3 }, dashStyle: 'ShortDash' },
-        { name: 'FY 2022-23', data: [220,290,310,380,430,420,520,600,560,640,700,760], color: '#64748B', marker: { radius: 3 }, dashStyle: 'Dot' }
+        { name: 'FY 2024-25', data: [320,410,380,460,520,500,640,720,680,760,820,880].map(v => Math.round(v * m)), color: '#2563EB', marker: { radius: 3 } },
+        { name: 'FY 2023-24', data: [280,350,340,420,480,470,580,660,620,700,760,820].map(v => Math.round(v * m)), color: '#10B981', marker: { radius: 3 }, dashStyle: 'ShortDash' },
+        { name: 'FY 2022-23', data: [220,290,310,380,430,420,520,600,560,640,700,760].map(v => Math.round(v * m)), color: '#64748B', marker: { radius: 3 }, dashStyle: 'Dot' }
       ],
       tooltip: { ...t.tooltip, valueSuffix: ' Cr.' }
     }));
@@ -81,9 +110,9 @@ export class FreightAnalyticsComponent implements AfterViewInit, OnDestroy {
       xAxis: { ...t.xAxis, categories: this.months },
       yAxis: { ...t.yAxis, title: { text: 'Wagons', style: { color: '#64748b' } } },
       series: [
-        { name: 'FY 2024-25', data: [180,210,240,260,290,310,340,320,300,280,260,250], color: '#F59E0B', marker: { radius: 3 } },
-        { name: 'FY 2023-24', data: [150,180,210,230,260,280,300,290,270,250,230,220], color: '#8B5CF6', marker: { radius: 3 }, dashStyle: 'ShortDash' },
-        { name: 'FY 2022-23', data: [120,150,180,200,230,250,270,260,240,220,200,190], color: '#64748B', marker: { radius: 3 }, dashStyle: 'Dot' }
+        { name: 'FY 2024-25', data: [180,210,240,260,290,310,340,320,300,280,260,250].map(v => Math.round(v * m)), color: '#F59E0B', marker: { radius: 3 } },
+        { name: 'FY 2023-24', data: [150,180,210,230,260,280,300,290,270,250,230,220].map(v => Math.round(v * m)), color: '#8B5CF6', marker: { radius: 3 }, dashStyle: 'ShortDash' },
+        { name: 'FY 2022-23', data: [120,150,180,200,230,250,270,260,240,220,200,190].map(v => Math.round(v * m)), color: '#64748B', marker: { radius: 3 }, dashStyle: 'Dot' }
       ],
       tooltip: { ...t.tooltip, valueSuffix: ' wagons' }
     }));

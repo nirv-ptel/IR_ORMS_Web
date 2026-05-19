@@ -34,9 +34,14 @@
       </mat-form-field>
     </div>
     <div>
-      <label class="block text-[11px] font-bold text-secondary-400 uppercase tracking-wider mb-1.5 ml-1">DATE</label>
+      <label class="block text-[11px] font-bold text-secondary-400 uppercase tracking-wider mb-1.5 ml-1">DATE RANGE</label>
       <mat-form-field appearance="fill" class="w-full">
-        <input matInput type="text" [(ngModel)]="date" placeholder="Select date">
+        <mat-date-range-input [rangePicker]="picker">
+          <input matStartDate placeholder="Start date" [(ngModel)]="startDate" (dateChange)="onMaterialDateChange()">
+          <input matEndDate placeholder="End date" [(ngModel)]="endDate" (dateChange)="onMaterialDateChange()">
+        </mat-date-range-input>
+        <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-date-range-picker #picker></mat-date-range-picker>
       </mat-form-field>
     </div>
   </div>

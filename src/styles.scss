@@ -1,312 +1,483 @@
 @use '@angular/material' as mat;
 @include mat.core();
 
-$my-dark-theme: mat.define-theme((color: (theme-type: dark,
-                primary: mat.$blue-palette,
-            ),
-            typography: (brand-family: "'Inter', sans-serif !important",
-                plain-family: "'Inter', sans-serif !important",
-            ),
-        ));
+// ── Google Fonts: Inter ───────────────────────────────────────────────────
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
 
+// ── Angular Material: Dark Theme ─────────────────────────────────────────
+$my-dark-theme: mat.define-theme((
+  color: (theme-type: dark, primary: mat.$blue-palette),
+  typography: (
+    brand-family: "'Inter', sans-serif",
+    plain-family: "'Inter', sans-serif",
+  ),
+));
+
+// ── Angular Material: Light Theme ────────────────────────────────────────
+$my-light-theme: mat.define-theme((
+  color: (theme-type: light, primary: mat.$blue-palette),
+  typography: (
+    brand-family: "'Inter', sans-serif",
+    plain-family: "'Inter', sans-serif",
+  ),
+));
+
+// Default (dark) Material theme on html
 html {
-    @include mat.all-component-themes($my-dark-theme);
+  @include mat.all-component-themes($my-dark-theme);
 }
 
+// Light Material theme when data-theme="light"
+html[data-theme="light"] {
+  @include mat.all-component-themes($my-light-theme);
+}
+
+// ── Reset ─────────────────────────────────────────────────────────────────
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-:root {
-    --dark: #0A0F1A;
-    --dark2: #0c1220;
-    --primary: #135BEC;
-    --secondary: #64748B;
-    --white: #FFFFFF;
-    --black: #000000;
+// ── CSS Design Tokens: Dark (default) ────────────────────────────────────
+:root,
+[data-theme="dark"] {
+  // Tailwind overrides (RGB format for opacity support)
+  --tw-white: 255 255 255;
+  --tw-gray-800: 31 41 55;
+  --tw-gray-900: 17 24 39;
+  
+  --tw-dark-500: 10 15 26;
+  --tw-dark-600: 8 13 23;
+  
+  --tw-secondary-100: 226 232 240;
+  --tw-secondary-200: 203 213 225;
+  --tw-secondary-300: 148 163 184;
+  --tw-secondary-400: 124 143 166;
+  --tw-secondary-500: 100 116 139;
+  --tw-secondary-700: 71 82 97;
+  --tw-secondary-800: 57 66 76;
+  --tw-secondary-900: 43 50 55;
+
+  // Backgrounds
+  --bg:             #0A0F1A;
+  --bg2:            #0C1220;
+  --surface:        #0C1220;
+  --surface2:       #1E293B;
+  --card:           #111827;
+  --modal-bg:       #0C1220;
+
+  // Text
+  --text-primary:   #FFFFFF;
+  --text-secondary: #94A3B8;
+  --text-muted:     #7C8FA6;
+  --text-faint:     #64748B;
+
+  // Borders / Dividers
+  --border:         #39424C;
+  --border-glass:   rgba(255, 255, 255, 0.08);
+  --divider:        rgba(255, 255, 255, 0.10);
+
+  // Primary (Blue)
+  --primary:        #135BEC;
+  --primary-400:    #3B7DEE;
+  --primary-hover:  #104FD0;
+  --primary-bg:     rgba(19, 91, 236, 0.12);
+
+  // Inputs
+  --input-bg:       rgba(255, 255, 255, 0.03);
+  --input-border:   rgba(255, 255, 255, 0.05);
+  --input-hover-bg: rgba(255, 255, 255, 0.05);
+  --input-hover-bd: rgba(255, 255, 255, 0.10);
+  --input-focus-bg: rgba(255, 255, 255, 0.06);
+  --input-focus-bd: rgba(59, 130, 246, 0.50);
+
+  // Scrollbar
+  --scrollbar-thumb:       rgba(255, 255, 255, 0.10);
+  --scrollbar-thumb-hover: rgba(255, 255, 255, 0.20);
+
+  // Glass
+  --glass-bg:     rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.10);
+
+  // Select Panel
+  --select-panel-bg: #1E293B;
+  --option-color:    #94A3B8;
+
+  // Menu
+  --menu-bg:         #0A0F1A;
+  --menu-item-color: #C9C9C9;
+
+  // Progress bar bg
+  --progress-bg: #1E293B;
 }
 
+// ── CSS Design Tokens: Light ─────────────────────────────────────────────
+[data-theme="light"] {
+  // Tailwind overrides for Light Mode (App Colors matched)
+  --tw-white: 15 23 42;             // #0F172A (app lightText)
+  --tw-gray-800: 226 232 240;       // #E2E8F0 (app lightBorder)
+  --tw-gray-900: 248 250 252;       // #F8FAFC (app lightCard)
+  
+  --tw-dark-500: 241 245 249;       // #F1F5F9 (app lightBg)
+  --tw-dark-600: 255 255 255;       // #FFFFFF (app lightSurface)
+  
+  --tw-secondary-100: 148 163 184;  // #94A3B8 (app lightTextFaint)
+  --tw-secondary-200: 71 85 105;    // #475569 (app lightTextSecondary)
+  --tw-secondary-300: 51 65 85;     // #334155 (darker text)
+  --tw-secondary-400: 100 116 139;  // #64748B (app lightTextMuted)
+  --tw-secondary-500: 148 163 184;  // #94A3B8 (app lightTextFaint)
+  --tw-secondary-700: 203 213 225;  // #CBD5E1 (light border darker)
+  --tw-secondary-800: 226 232 240;  // #E2E8F0 (app lightBorder)
+  --tw-secondary-900: 241 245 249;  // #F1F5F9 (app lightBg)
+
+  // Backgrounds
+  --bg:             #F1F5F9;
+  --bg2:            #E2E8F0;
+  --surface:        #FFFFFF;
+  --surface2:       #F1F5F9;
+  --card:           #F8FAFC;
+  --modal-bg:       #FFFFFF;
+
+  // Text
+  --text-primary:   #0F172A;
+  --text-secondary: #475569;
+  --text-muted:     #64748B;
+  --text-faint:     #94A3B8;
+
+  // Borders / Dividers
+  --border:         #E2E8F0;
+  --border-glass:   rgba(0, 0, 0, 0.06);
+  --divider:        rgba(0, 0, 0, 0.08);
+
+  // Primary
+  --primary:        #135BEC;
+  --primary-400:    #3B7DEE;
+  --primary-hover:  #104FD0;
+  --primary-bg:     rgba(19, 91, 236, 0.08);
+
+  // Inputs
+  --input-bg:       rgba(0, 0, 0, 0.02);
+  --input-border:   #E2E8F0;
+  --input-hover-bg: rgba(0, 0, 0, 0.03);
+  --input-hover-bd: #CBD5E1;
+  --input-focus-bg: rgba(0, 0, 0, 0.03);
+  --input-focus-bd: rgba(59, 130, 246, 0.50);
+
+  // Scrollbar
+  --scrollbar-thumb:       rgba(0, 0, 0, 0.15);
+  --scrollbar-thumb-hover: rgba(0, 0, 0, 0.25);
+
+  // Glass
+  --glass-bg:     rgba(255, 255, 255, 0.70);
+  --glass-border: rgba(0, 0, 0, 0.08);
+
+  // Select Panel
+  --select-panel-bg: #FFFFFF;
+  --option-color:    #475569;
+
+  // Menu
+  --menu-bg:         #FFFFFF;
+  --menu-item-color: #475569;
+
+  // Progress bar bg
+  --progress-bg: #E2E8F0;
+}
+
+// ── Base ──────────────────────────────────────────────────────────────────
 body {
-    background: var(--dark);
-    min-height: 100vh;
-    font-family: 'Inter', sans-serif !important;
+  background: var(--bg);
+  color: var(--text-primary);
+  min-height: 100vh;
+  font-family: 'Inter', sans-serif;
+  font-feature-settings: 'cv11', 'ss01';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background 0.3s ease, color 0.3s ease;
 }
 
-/* Custom UI Utilities */
+// ── Custom UI Utilities ────────────────────────────────────────────────────
 .glass-card {
-    background: rgba(255, 255, 255, 0.05);
-    backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
 }
 
 .input-accent {
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    transition: all 0.3s ease;
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  transition: all 0.3s ease;
 }
 
 .input-accent:focus {
-    background: rgba(255, 255, 255, 0.08);
-    border-color: rgba(59, 130, 246, 0.5);
-    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+  background: var(--input-focus-bg);
+  border-color: var(--input-focus-bd);
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
 }
 
 .text-gradient-blue {
-    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .btn-glow {
-    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
-    box-shadow: 0 0 20px rgba(59, 130, 246, 0.4);
-    transition: all 0.3s ease;
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.4);
+  transition: all 0.3s ease;
 }
 
 .btn-glow:hover {
-    box-shadow: 0 0 30px rgba(59, 130, 246, 0.6);
-    transform: translateY(-1px);
+  box-shadow: 0 0 30px rgba(59, 130, 246, 0.6);
+  transform: translateY(-1px);
 }
 
 .divider {
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--divider), transparent);
 }
 
 .profile-img-glow {
-    box-shadow: 0 0 15px rgba(59, 130, 246, 0.3);
+  box-shadow: 0 0 15px rgba(59, 130, 246, 0.3);
 }
 
-/* Global Material UI Overrides (The "Perfect" UI) */
-
+// ── Angular Material Overrides ─────────────────────────────────────────────
 .mat-mdc-form-field {
-    width: 100%;
-    margin-top: 4px;
-    outline: none !important;
+  width: 100%;
+  margin-top: 4px;
+  outline: none !important;
 }
 
-/* Unified input box styling */
 .mdc-text-field--filled:not(.mdc-text-field--disabled) {
-    background-color: rgba(255, 255, 255, 0.03) !important;
-    border: 1px solid rgba(255, 255, 255, 0.05);
-    border-radius: 12px !important;
-    transition: all 0.3s ease;
+  background-color: var(--input-bg) !important;
+  border: 1px solid var(--input-border);
+  border-radius: 12px !important;
+  transition: all 0.3s ease;
 
-    &:hover {
-        background-color: rgba(255, 255, 255, 0.05) !important;
-        border-color: rgba(255, 255, 255, 0.1);
-    }
+  &:hover {
+    background-color: var(--input-hover-bg) !important;
+    border-color: var(--input-hover-bd);
+  }
 
-    &.mdc-text-field--focused {
-        border-color: rgba(59, 130, 246, 0.5) !important;
-        background-color: rgba(255, 255, 255, 0.06) !important;
-    }
+  &.mdc-text-field--focused {
+    border-color: var(--input-focus-bd) !important;
+    background-color: var(--input-focus-bg) !important;
+  }
 }
 
-/* Remove default material underline ripples */
 .mdc-text-field--filled .mdc-line-ripple::before,
 .mdc-text-field--filled .mdc-line-ripple::after {
-    display: none !important;
+  display: none !important;
 }
 
-/* Cleanup extra material paddings/overlays */
 .mat-mdc-form-field-focus-overlay {
-    display: none !important;
+  display: none !important;
 }
 
 .mat-mdc-form-field-flex {
-    padding-top: 0 !important;
-    padding-bottom: 0 !important;
-    display: flex !important;
-    align-items: center !important;
-    height: 46px !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  height: 46px !important;
 }
 
 .mat-mdc-form-field-subscript-wrapper {
-    display: none !important;
+  display: none !important;
 }
 
-/* Select value styling */
 .mat-mdc-select-value {
-    color: #fff !important;
-    font-size: 13px !important;
-    font-weight: 500 !important;
+  color: var(--text-primary) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
 }
 
 .mat-mdc-select-placeholder {
-    color: #64748b !important;
-    font-size: 13px !important;
-    font-weight: 500 !important;
-    font-style: italic !important;
+  color: var(--text-faint) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  font-style: italic !important;
 }
 
-/* Checkbox specific override */
 .mat-mdc-checkbox .mdc-checkbox .mdc-checkbox__native-control:enabled:not(:checked):not(:indeterminate):not([data-indeterminate=true])~.mdc-checkbox__background {
-    border-color: rgba(255, 255, 255, 0.3);
+  border-color: var(--border-glass);
 }
 
-/* Global Select Panel styling */
 .mat-mdc-select-panel {
-    background-color: #1e293b !important;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4) !important;
-    border-radius: 12px !important;
-    margin-top: 8px !important;
+  background-color: var(--select-panel-bg) !important;
+  border: 1px solid var(--border-glass);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4) !important;
+  border-radius: 12px !important;
+  margin-top: 8px !important;
 
-    .mat-mdc-option {
-        color: #94a3b8 !important;
-        font-size: 13px !important;
-        font-weight: 600 !important;
+  .mat-mdc-option {
+    color: var(--option-color) !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
 
-        &:hover {
-            background-color: rgba(255, 255, 255, 0.05) !important;
-            color: #fff !important;
-        }
-
-        &.mat-mdc-option-active {
-            color: #3b82f6 !important;
-            background-color: rgba(59, 130, 246, 0.1) !important;
-        }
+    &:hover {
+      background-color: var(--primary-bg) !important;
+      color: var(--text-primary) !important;
     }
+
+    &.mat-mdc-option-active {
+      color: var(--primary-400) !important;
+      background-color: var(--primary-bg) !important;
+    }
+  }
 }
 
-/* Dialog & Backdrop Styles */
+// Dialog
 .custom-backdrop {
-    background: rgba(15, 23, 42, 0.9) !important;
-    backdrop-filter: blur(8px) !important;
+  background: rgba(15, 23, 42, 0.9) !important;
+  backdrop-filter: blur(8px) !important;
+}
+
+[data-theme="light"] .custom-backdrop {
+  background: rgba(100, 116, 139, 0.5) !important;
 }
 
 .mat-mdc-dialog-container {
-    .mdc-dialog__surface {
-        background-color: transparent !important;
-    }
+  .mdc-dialog__surface {
+    background-color: transparent !important;
+  }
 }
 
 .custom-dialog-container,
 .custom-dialog-container {
-    .mat-mdc-dialog-container {
-        padding: 0 !important;
-        background: transparent !important;
-        box-shadow: none !important;
-    }
+  .mat-mdc-dialog-container {
+    padding: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
 }
 
-/* Custom Profile Menu Styles */
+// Profile Menu
 .custom-profile-menu.mat-mdc-menu-panel {
-    background-color: var(--dark) !important; // slate-900
-    border: 1px solid rgba(255, 255, 255, 0.1) !important;
-    border-radius: 16px !important;
-    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 10px 10px -5px rgba(0, 0, 0, 0.4) !important;
-    min-width: 220px !important;
-    margin-top: 8px !important;
+  background-color: var(--menu-bg) !important;
+  border: 1px solid var(--border-glass) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2) !important;
+  min-width: 220px !important;
+  margin-top: 8px !important;
 
-    .mat-mdc-menu-content {
-        padding: 4px !important;
+  .mat-mdc-menu-content {
+    padding: 4px !important;
+  }
+
+  .mat-mdc-menu-item {
+    border-radius: 12px !important;
+    min-height: 44px !important;
+    color: var(--menu-item-color) !important;
+    display: flex !important;
+    align-items: center !important;
+
+    &:hover:not([disabled]) {
+      background-color: var(--primary-bg) !important;
+      color: var(--text-primary) !important;
     }
 
-    .mat-mdc-menu-item {
-        border-radius: 12px !important;
-        min-height: 44px !important;
-        color: #C9C9C9 !important; // text-secondary-400
-        display: flex !important;
-        align-items: center !important;
-
-        &:hover:not([disabled]) {
-            background-color: rgba(255, 255, 255, 0.05) !important;
-            color: var(--white) !important;
-        }
-
-        .mat-mdc-menu-item-text {
-            font-size: 14px !important;
-            // font-weight: 600 !important;
-        }
-
-        i {
-            font-size: 16px;
-            width: 20px;
-            text-align: center;
-        }
-
-        &.logout-item:hover {
-            background-color: rgba(255, 0, 0, 0.2) !important;
-
-            .mat-mdc-menu-item-text,
-            span,
-            i {
-                color: #ef4444 !important;
-            }
-        }
+    .mat-mdc-menu-item-text {
+      font-size: 14px !important;
     }
 
+    i {
+      font-size: 16px;
+      width: 20px;
+      text-align: center;
+    }
+
+    &.logout-item:hover {
+      background-color: rgba(255, 0, 0, 0.15) !important;
+
+      .mat-mdc-menu-item-text,
+      span,
+      i {
+        color: #ef4444 !important;
+      }
+    }
+  }
 }
 
-/* Custom Notification Menu Styles */
+// Notification Menu
 .custom-notification-menu.mat-mdc-menu-panel {
-    background-color: var(--dark) !important; // slate-900
-    border: 1px solid rgba(255, 255, 255, 0.1) !important;
-    border-radius: 20px !important;
-    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7) !important;
-    min-width: 360px !important;
-    max-width: 360px !important;
-    margin-top: 12px !important;
+  background-color: var(--menu-bg) !important;
+  border: 1px solid var(--border-glass) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4) !important;
+  min-width: 360px !important;
+  max-width: 360px !important;
+  margin-top: 12px !important;
 
-    .mat-mdc-menu-content {
-        padding: 0 !important;
-    }
+  .mat-mdc-menu-content {
+    padding: 0 !important;
+  }
 }
 
-// setting-tabs
+// Setting / Ticket tabs
 .ticket-management,
 .setting-tabs {
-    &.mat-mdc-tab-group.mat-mdc-tab-group-stretch-tabs>.mat-mdc-tab-header .mat-mdc-tab {
-        flex-grow: 0 !important;
-    }
+  &.mat-mdc-tab-group.mat-mdc-tab-group-stretch-tabs>.mat-mdc-tab-header .mat-mdc-tab {
+    flex-grow: 0 !important;
+  }
 
-    .mat-mdc-tab-header {
-        margin-bottom: 1.5rem;
-    }
+  .mat-mdc-tab-header {
+    margin-bottom: 1.5rem;
+  }
 }
 
-/* Scrollbar Styling */
+// ── Scrollbar ──────────────────────────────────────────────────────────────
 *::-webkit-scrollbar {
-    width: 8px;
-    scrollbar-color: rgba(255, 255, 255, 0.1) transparent;
+  width: 8px;
 }
 
 *::-webkit-scrollbar-track {
-    background: transparent;
+  background: transparent;
 }
 
 *::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 10px;
+  background: var(--scrollbar-thumb);
+  border-radius: 10px;
 }
 
 *::-webkit-scrollbar-thumb:hover {
-    background: rgba(255, 255, 255, 0.2);
+  background: var(--scrollbar-thumb-hover);
 }
 
 .scrollbar-thin {
-    scrollbar-width: thin;
-    scrollbar-color: rgba(255, 255, 255, 0.1) transparent;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
 
-    &::-webkit-scrollbar {
-        width: 6px;
-    }
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
 
-    &::-webkit-scrollbar-track {
-        background: transparent;
-    }
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
 
-    &::-webkit-scrollbar-thumb {
-        background: rgba(255, 255, 255, 0.1);
-        border-radius: 10px;
-    }
+  &::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 10px;
+  }
 
-    &::-webkit-scrollbar-thumb:hover {
-        background: rgba(255, 255, 255, 0.2);
-    }
+  &::-webkit-scrollbar-thumb:hover {
+    background: var(--scrollbar-thumb-hover);
+  }
+}
+
+// ── Theme Transition ───────────────────────────────────────────────────────
+// Smooth theme switching for all elements
+*,
+*::before,
+*::after {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+// But not for animations/transforms
+*[class*="animate"],
+*[class*="transition"] {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease,
+              transform 0.3s ease, opacity 0.3s ease !important;
 }

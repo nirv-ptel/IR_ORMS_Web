@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -7,41 +7,93 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { AddCoachingDialogComponent } from './add-coaching-dialog/add-coaching-dialog';
 
+import { MockDataService } from '../../services/mock-data.service';
+import { CrudService } from '../../services/crud.service';
+import { PaginationService, PaginationState } from '../../services/pagination.service';
+import { PaginationComponent } from '../../components/pagination/pagination.component';
+import { CoachingData } from '../../models/coaching.model';
+
 @Component({
   selector: 'app-coaching',
   standalone: true,
-  imports: [CommonModule, FormsModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatDialogModule],
+  imports: [
+    CommonModule,
+    FormsModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatSelectModule,
+    MatDialogModule,
+    PaginationComponent
+  ],
   templateUrl: './coaching.html',
-  styles: [`      
-    .coaching-grid { grid-template-columns: 20% 12% 10% 10% 10% 12% 11% 15%; }
+  styles: [`
+    .coaching-grid { grid-template-columns: 2fr 1.5fr 1fr 1fr 1fr 1fr 1.5fr 150px; }
     @media screen and (max-width: 1280px) {
       .coaching-grid { grid-template-columns: 250px 200px 150px 150px 150px 150px 150px 150px; }
     }
   `],
 })
-export class CoachingComponent {
+export class CoachingComponent implements OnInit {
 
-  coachingData = [
-    { name: 'Rajdhani Exp 12423', station: 'NDLS - GHY', date: '2023-10-24', unresPass: '0',    unresEarn: '₹0',       resPass: '1240', resEarn: '₹4,50,000' },
-    { name: 'Jan Shatabdi 12051', station: 'CSMT - MAO', date: '2023-10-23', unresPass: '650',  unresEarn: '₹1,20,000', resPass: '420',  resEarn: '₹2,80,000' },
-    { name: 'Garib Rath 12204',   station: 'ASR - SHC',  date: '2023-10-23', unresPass: '0',    unresEarn: '₹0',       resPass: '890',  resEarn: '₹1,15,000' },
-    { name: 'Duronto Exp 12214',  station: 'YPR - DEE',  date: '2023-10-22', unresPass: '0',    unresEarn: '₹0',       resPass: '720',  resEarn: '₹3,95,000' },
-    { name: 'Shatabdi Exp 12001', station: 'NDLS - BPL', date: '2023-10-21', unresPass: '200',  unresEarn: '₹45,000',  resPass: '560',  resEarn: '₹2,20,000' },
-  ];
+  coachingData: CoachingData[] = [];
+  coachingPagination: PaginationState | null = null;
 
   private readonly DIALOG_CONFIG = { width: '600px', panelClass: 'task-dialog-container', backdropClass: 'custom-backdrop' };
 
-  constructor(private dialog: MatDialog) {}
+  private coachingCrud = new CrudService<CoachingData>();
+  private coachingPagination$ = new PaginationService<CoachingData>();
+
+  constructor(
+    private dialog: MatDialog,
+    private mockDataService: MockDataService
+  ) {}
+
+  ngOnInit(): void {
+    this.initializeData();
+  }
+
+  private initializeData(): void {
+    const mockCoachingData = this.mockDataService.getCoachingData();
+
+    this.coachingCrud.initializeData(mockCoachingData);
+    this.coachingPagination$.initialize(mockCoachingData, 10);
+
+    this.coachingCrud.getData$().subscribe(data => {
+      this.coachingPagination$.updateData(data);
+    });
+
+    this.coachingPagination$.getPaginatedData$().subscribe(result => {
+      this.coachingData = result.data;
+      this.coachingPagination = result.pagination;
+    });
+  }
 
   openModal() {
     this.dialog.open(AddCoachingDialogComponent, this.DIALOG_CONFIG)
-      .afterClosed().subscribe(r => { if (r) this.coachingData.push(r); });
+      .afterClosed().subscribe((r: CoachingData) => { if (r) this.coachingCrud.add(r); });
   }
 
-  editCoaching(item: any, i: number) {
+  editCoaching(item: CoachingData, pageIndex: number) {
+    const actualIndex = this.getActualIndex(pageIndex);
     this.dialog.open(AddCoachingDialogComponent, { ...this.DIALOG_CONFIG, data: { ...item } })
-      .afterClosed().subscribe(r => { if (r) this.coachingData[i] = r; });
+      .afterClosed().subscribe((r: CoachingData) => { if (r) this.coachingCrud.updateByIndex(actualIndex, r); });
   }
 
-  deleteCoaching(i: number) { this.coachingData.splice(i, 1); }
+  deleteCoaching(pageIndex: number) {
+    const actualIndex = this.getActualIndex(pageIndex);
+    this.coachingCrud.deleteByIndex(actualIndex);
+  }
+
+  onPageChange(page: number) {
+    this.coachingPagination$.goToPage(page);
+  }
+
+  onPageSizeChange(size: number) {
+    this.coachingPagination$.setPageSize(size);
+  }
+
+  private getActualIndex(pageIndex: number): number {
+    if (!this.coachingPagination) return pageIndex;
+    return (this.coachingPagination.currentPage - 1) * this.coachingPagination.pageSize + pageIndex;
+  }
 }

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
@@ -7,39 +7,74 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 
+import { MockDataService } from '../../services/mock-data.service';
+import { CrudService } from '../../services/crud.service';
+import { PaginationService, PaginationState } from '../../services/pagination.service';
+import { PaginationComponent } from '../../components/pagination/pagination.component';
+import { ParcelData } from '../../models/parcel.model';
+
 @Component({
   selector: 'app-parcel',
   standalone: true,
-  imports: [CommonModule, FormsModule, MatDialogModule, MatFormFieldModule, MatInputModule, MatSelectModule],
+  imports: [
+    CommonModule,
+    FormsModule,
+    MatDialogModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatSelectModule,
+    PaginationComponent
+  ],
   templateUrl: './parcel.html',
-  styles: [`      
-    .parcel-grid { grid-template-columns: 18% 18% 12% 11% 12% 14% 15%; }
+  styles: [`
+    .parcel-grid { grid-template-columns: 2fr 1.5fr 1fr 1fr 1fr 1.5fr 150px; }
     @media screen and (max-width: 1280px) {
       .parcel-grid { grid-template-columns: 280px 250px 180px 160px 180px 180px 180px; }
     }
   `],
 })
-export class ParcelComponent {
+export class ParcelComponent implements OnInit {
 
-  parcelData = [
-    { id: '#PRL-88219', name: 'Electronics Consignment', station: 'Mumbai Central (BCT)', revenue: '₹2,45,000', weight: '1.2 Tonnes', pkgCount: '150 Units', date: 'Oct 24, 2023',  items: 'Non-Perish' },
-    { id: '#PRL-88220', name: 'Agricultural Goods',      station: 'Nagpur (NGP)',          revenue: '₹82,400',  weight: '4.5 Tonnes', pkgCount: '80 Bags',   date: 'Oct 23, 2023',  items: 'Perish'     },
-    { id: '#PRL-88221', name: 'Auto Spare Parts',        station: 'Chennai Central (MAS)', revenue: '₹1,56,000',weight: '0.8 Tonnes', pkgCount: '220 Pkts',  date: 'Oct 22, 2023',  items: 'Non-Perish' },
-    { id: '#PRL-88222', name: 'Textile Shipment',        station: 'Surat (ST)',            revenue: '₹3,12,700',weight: '2.2 Tonnes', pkgCount: '400 Bales', date: 'Oct 21, 2023',  items: 'Luggage'    },
-    { id: '#PRL-88223', name: 'Pharmaceutical Goods',    station: 'Ahmedabad (ADI)',        revenue: '₹4,80,000',weight: '0.5 Tonnes', pkgCount: '600 Boxes', date: 'Oct 20, 2023',  items: 'Perish'     },
-    { id: '#PRL-88224', name: 'Industrial Equipment',    station: 'Vadodara (BRC)',         revenue: '₹7,25,000',weight: '3.8 Tonnes', pkgCount: '12 Units',  date: 'Oct 19, 2023',  items: 'RMT'        },
-  ];
+  parcelData: ParcelData[] = [];
+  parcelPagination: PaginationState | null = null;
   private nextId = 88225;
 
   private readonly DIALOG_CONFIG = { width: '600px', panelClass: 'task-dialog-container', backdropClass: 'custom-backdrop' };
 
-  constructor(private dialog: MatDialog) {}
+  private parcelCrud = new CrudService<ParcelData>();
+  private parcelPagination$ = new PaginationService<ParcelData>();
+
+  constructor(
+    private dialog: MatDialog,
+    private mockDataService: MockDataService
+  ) {}
+
+  ngOnInit(): void {
+    this.initializeData();
+  }
+
+  private initializeData(): void {
+    const mockParcelData = this.mockDataService.getParcelData();
+    this.nextId = Math.max(...mockParcelData.map(p => parseInt(p.id.replace('#PRL-', '')))) + 1;
+
+    this.parcelCrud.initializeData(mockParcelData);
+    this.parcelPagination$.initialize(mockParcelData, 10);
+
+    this.parcelCrud.getData$().subscribe(data => {
+      this.parcelPagination$.updateData(data);
+    });
+
+    this.parcelPagination$.getPaginatedData$().subscribe(result => {
+      this.parcelData = result.data;
+      this.parcelPagination = result.pagination;
+    });
+  }
 
   openModal() {
     this.dialog.open(AddParcelDialogComponent, this.DIALOG_CONFIG)
-      .afterClosed().subscribe(r => {
+      .afterClosed().subscribe((r: any) => {
         if (r) {
-          this.parcelData.push({
+          const newParcel: ParcelData = {
             id: '#PRL-' + this.nextId++,
             name: r.name || 'New Parcel',
             station: r.station || '',
@@ -47,16 +82,38 @@ export class ParcelComponent {
             weight: r.weight ? r.weight + ' Tonnes' : '0 Tonnes',
             pkgCount: r.package ? r.package + ' Units' : '0 Units',
             date: r.date || new Date().toLocaleDateString('en-IN', { day:'2-digit', month:'short', year:'numeric' }),
-            items: r.items || ''
-          });
+            items: r.items || 'Non-Perish'
+          };
+          this.parcelCrud.add(newParcel);
         }
       });
   }
 
-  editParcel(item: any, i: number) {
+  editParcel(item: ParcelData, pageIndex: number) {
+    const actualIndex = this.getActualIndex(pageIndex);
     this.dialog.open(AddParcelDialogComponent, { ...this.DIALOG_CONFIG, data: { ...item } })
-      .afterClosed().subscribe(r => { if (r) this.parcelData[i] = { ...this.parcelData[i], ...r }; });
+      .afterClosed().subscribe((r: any) => {
+        if (r) {
+          this.parcelCrud.updateByIndex(actualIndex, { ...item, ...r });
+        }
+      });
   }
 
-  deleteParcel(i: number) { this.parcelData.splice(i, 1); }
+  deleteParcel(pageIndex: number) {
+    const actualIndex = this.getActualIndex(pageIndex);
+    this.parcelCrud.deleteByIndex(actualIndex);
+  }
+
+  onPageChange(page: number) {
+    this.parcelPagination$.goToPage(page);
+  }
+
+  onPageSizeChange(size: number) {
+    this.parcelPagination$.setPageSize(size);
+  }
+
+  private getActualIndex(pageIndex: number): number {
+    if (!this.parcelPagination) return pageIndex;
+    return (this.parcelPagination.currentPage - 1) * this.parcelPagination.pageSize + pageIndex;
+  }
 }

@@ -8,6 +8,8 @@ import { MatOptionModule, provideNativeDateAdapter } from '@angular/material/cor
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
 
+import { DateRangeService, DateRange } from '../../services/date-range.service';
+
 declare var Highcharts: any;
 
 @Component({
@@ -15,9 +17,14 @@ declare var Highcharts: any;
   standalone: true,
   providers: [provideNativeDateAdapter()],
   imports: [
-    CommonModule, FormsModule,
-    MatFormFieldModule, MatSelectModule, MatInputModule,
-    MatOptionModule, MatDatepickerModule, MatNativeDateModule
+    CommonModule,
+    FormsModule,
+    MatFormFieldModule,
+    MatSelectModule,
+    MatInputModule,
+    MatOptionModule,
+    MatDatepickerModule,
+    MatNativeDateModule
   ],
   templateUrl: './parcel-analytics.html',
   styleUrls: ['./parcel-analytics.scss']
@@ -33,7 +40,21 @@ export class ParcelAnalyticsComponent implements AfterViewInit, OnDestroy {
 
   items         = '';
   stationFilter = '';
-  date          = '';
+  startDate: Date | null = null;
+  endDate: Date | null = null;
+  selectedDateRange: DateRange | null = null;
+
+  constructor(private dateRangeService: DateRangeService) {}
+
+  onMaterialDateChange(): void {
+    if (this.startDate && this.endDate) {
+      this.selectedDateRange = { label: 'Custom', startDate: this.startDate, endDate: this.endDate };
+      setTimeout(() => this.renderCharts(), 100);
+    } else if (!this.startDate && !this.endDate) {
+      this.selectedDateRange = null;
+      setTimeout(() => this.renderCharts(), 100);
+    }
+  }
 
   summary = [
     { label: 'TOTAL REVENUE (CR.)', value: '394.44', delta: '+6.2%',  up: true,  sub: 'YoY growth' },
@@ -58,8 +79,19 @@ export class ParcelAnalyticsComponent implements AfterViewInit, OnDestroy {
     setTimeout(() => this.renderCharts(), 100);
   }
 
+  private getMockMultiplier(): number {
+    if (!this.selectedDateRange) return 1;
+    const days = this.dateRangeService.getDayCount(this.selectedDateRange.startDate, this.selectedDateRange.endDate);
+    if (days <= 7) return 0.25;
+    if (days <= 30) return 0.5;
+    if (days <= 90) return 0.75;
+    if (days <= 180) return 0.9;
+    return 1.1;
+  }
+
   private renderCharts(): void {
     const t = this.HC_THEME;
+    const m = this.getMockMultiplier();
 
     // 1. Month-wise Revenue – Areaspline
     this.charts.push(Highcharts.chart(this.revenueEl.nativeElement, {
@@ -78,7 +110,7 @@ export class ParcelAnalyticsComponent implements AfterViewInit, OnDestroy {
       },
       series: [{
         name: 'Revenue (Cr.)',
-        data: [2800, 3800, 3000, 5200, 2600, 5800],
+        data: [2800, 3800, 3000, 5200, 2600, 5800].map(v => Math.round(v * m)),
         color: '#2563EB'
       }],
       tooltip: { ...t.tooltip, valueSuffix: ' Cr.' }
@@ -93,8 +125,8 @@ export class ParcelAnalyticsComponent implements AfterViewInit, OnDestroy {
       xAxis: { ...t.xAxis, categories: this.biMonths },
       yAxis: { ...t.yAxis, title: { text: 'Weight (MT)', style: { color: '#64748b' } } },
       series: [
-        { name: 'FY 2024-25', data: [2500, 3800, 4500, 5200, 3000, 3000], color: '#10B981', marker: { radius: 4 } },
-        { name: 'FY 2023-24', data: [5200, 5500, 4500, 3500, 3200, 2500], color: '#64748B', dashStyle: 'ShortDash', marker: { radius: 4 } }
+        { name: 'FY 2024-25', data: [2500, 3800, 4500, 5200, 3000, 3000].map(v => Math.round(v * m)), color: '#10B981', marker: { radius: 4 } },
+        { name: 'FY 2023-24', data: [5200, 5500, 4500, 3500, 3200, 2500].map(v => Math.round(v * m)), color: '#64748B', dashStyle: 'ShortDash', marker: { radius: 4 } }
       ],
       tooltip: { ...t.tooltip, valueSuffix: ' MT' }
     }));
@@ -130,8 +162,8 @@ export class ParcelAnalyticsComponent implements AfterViewInit, OnDestroy {
       yAxis: { ...t.yAxis, title: { text: 'Value', style: { color: '#64748b' } } },
       plotOptions: { column: { grouping: true, borderWidth: 0, borderRadius: 3 } },
       series: [
-        { name: 'Revenue (Cr.)', data: [145.43, 102.52, 133.33, 12.06, 1.10], color: '#2563EB' },
-        { name: 'Weight (MT)',   data: [134.43,   4.42,   2.71, 10.29, 1.00], color: '#F59E0B' }
+        { name: 'Revenue (Cr.)', data: [145.43, 102.52, 133.33, 12.06, 1.10].map(v => Number((v * m).toFixed(2))), color: '#2563EB' },
+        { name: 'Weight (MT)',   data: [134.43,   4.42,   2.71, 10.29, 1.00].map(v => Number((v * m).toFixed(2))), color: '#F59E0B' }
       ],
       tooltip: { ...t.tooltip }
     }));

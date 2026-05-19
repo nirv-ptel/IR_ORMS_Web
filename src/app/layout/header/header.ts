@@ -1,19 +1,32 @@
-import { CommonModule, NgClass, NgFor, AsyncPipe } from '@angular/common';
+import { CommonModule, NgClass, NgFor, NgIf } from '@angular/common';
 import { Component } from '@angular/core';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatButtonModule } from '@angular/material/button';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { LayoutService } from '../../services/layout.service';
+import { ThemeService } from '../../services/theme.service';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [CommonModule, NgClass, NgFor, MatMenuModule, MatButtonModule, MatSlideToggleModule],
+  imports: [CommonModule, NgClass, NgFor, NgIf, MatMenuModule, MatButtonModule, MatSlideToggleModule, RouterLink],
   templateUrl: './header.html',
   styleUrls: ['./header.scss']
 })
 export class HeaderComponent {
-  constructor(private layoutService: LayoutService) {}
+  constructor(
+    private layoutService: LayoutService,
+    public themeService: ThemeService
+  ) {}
+
+  get isDark(): boolean {
+    return this.themeService.isDark;
+  }
+
+  toggleTheme(): void {
+    this.themeService.toggleTheme();
+  }
 
   toggleSidebar() {
     this.layoutService.toggleSidebar();

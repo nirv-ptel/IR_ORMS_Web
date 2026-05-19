@@ -5,13 +5,26 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatSelectModule } from '@angular/material/select';
 import { MatInputModule } from '@angular/material/input';
 import { MatOptionModule } from '@angular/material/core';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatNativeDateModule, provideNativeDateAdapter } from '@angular/material/core';
+import { DateRangeService, DateRange } from '../../services/date-range.service';
 
 declare var Highcharts: any;
 
 @Component({
   selector: 'app-catering-analytics',
   standalone: true,
-  imports: [CommonModule, FormsModule, MatFormFieldModule, MatSelectModule, MatInputModule, MatOptionModule],
+  providers: [provideNativeDateAdapter()],
+  imports: [
+    CommonModule,
+    FormsModule,
+    MatFormFieldModule,
+    MatSelectModule,
+    MatInputModule,
+    MatOptionModule,
+    MatDatepickerModule,
+    MatNativeDateModule
+  ],
   templateUrl: './catering-analytics.html',
   styleUrls: ['./catering-analytics.scss']
 })
@@ -27,7 +40,9 @@ export class CateringAnalyticsComponent implements AfterViewInit, OnDestroy {
   category  = '';
   station   = '';
   unitType  = '';
-  dateRange = '';
+  startDate: Date | null = null;
+  endDate: Date | null = null;
+  selectedDateRange: DateRange | null = null;
 
   summary = [
     { label: 'TOTAL REVENUE (CR.)', value: '142.80', delta: '+4.2%', up: true,  sub: 'YoY growth' },
@@ -46,12 +61,35 @@ export class CateringAnalyticsComponent implements AfterViewInit, OnDestroy {
     credits: { enabled: false }
   };
 
+  constructor(private dateRangeService: DateRangeService) {}
+
   ngAfterViewInit(): void {
     setTimeout(() => this.renderCharts(), 100);
   }
 
+  onMaterialDateChange(): void {
+    if (this.startDate && this.endDate) {
+      this.selectedDateRange = { label: 'Custom', startDate: this.startDate, endDate: this.endDate };
+      setTimeout(() => this.renderCharts(), 100);
+    } else if (!this.startDate && !this.endDate) {
+      this.selectedDateRange = null;
+      setTimeout(() => this.renderCharts(), 100);
+    }
+  }
+
+  private getMockMultiplier(): number {
+    if (!this.selectedDateRange) return 1;
+    const days = this.dateRangeService.getDayCount(this.selectedDateRange.startDate, this.selectedDateRange.endDate);
+    if (days <= 7) return 0.25;
+    if (days <= 30) return 0.5;
+    if (days <= 90) return 0.75;
+    if (days <= 180) return 0.9;
+    return 1.1;
+  }
+
   private renderCharts(): void {
     const t = this.HC_THEME;
+    const m = this.getMockMultiplier();
 
     // 1. Unit-wise Revenue – Donut
     this.charts.push(Highcharts.chart(this.unitDonutEl.nativeElement, {
@@ -122,7 +160,7 @@ export class CateringAnalyticsComponent implements AfterViewInit, OnDestroy {
       },
       series: [{
         name: 'Revenue (Cr.)',
-        data: [9.8, 10.4, 11.2, 12.6, 12.1, 11.9, 13.2, 14.1, 13.7, 12.4, 11.8, 12.9],
+        data: [9.8, 10.4, 11.2, 12.6, 12.1, 11.9, 13.2, 14.1, 13.7, 12.4, 11.8, 12.9].map(v => Number((v * m).toFixed(1))),
         color: {
           linearGradient: { x1: 0, y1: 0, x2: 0, y2: 1 },
           stops: [[0, '#2563EB'], [1, '#1e3a8a']]
@@ -148,7 +186,7 @@ export class CateringAnalyticsComponent implements AfterViewInit, OnDestroy {
       series: [
         {
           name: 'Occupancy %',
-          data: [84, 85, 87, 89, 88, 86, 90, 91, 88, 85, 84, 87],
+          data: [84, 85, 87, 89, 88, 86, 90, 91, 88, 85, 84, 87].map(v => Math.min(100, Math.round(v * m))),
           color: '#10B981', marker: { fillColor: '#10B981', radius: 4 }
         }
       ],

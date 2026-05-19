@@ -28,14 +28,19 @@ module.exports = {
 
     extend: {
       colors: {
+        white: 'rgb(var(--tw-white) / <alpha-value>)',
+        gray: {
+          800: 'rgb(var(--tw-gray-800) / <alpha-value>)',
+          900: 'rgb(var(--tw-gray-900) / <alpha-value>)',
+        },
         dark: {
           50: '#E6E8EB',
           100: '#BFC5CF',
           200: '#99A3B3',
           300: '#667085',
           400: '#334155',
-          500: '#0A0F1A',
-          600: '#080D17',
+          500: 'rgb(var(--tw-dark-500) / <alpha-value>)',
+          600: 'rgb(var(--tw-dark-600) / <alpha-value>)',
           700: '#060A12',
           800: '#04070D',
           900: '#020406',
@@ -55,15 +60,15 @@ module.exports = {
         },
         secondary: {
           50: '#F1F5F9',
-          100: '#E2E8F0',
-          200: '#CBD5E1',
-          300: '#94A3B8',
-          400: '#7C8FA6',
-          500: '#64748B',
+          100: 'rgb(var(--tw-secondary-100) / <alpha-value>)',
+          200: 'rgb(var(--tw-secondary-200) / <alpha-value>)',
+          300: 'rgb(var(--tw-secondary-300) / <alpha-value>)',
+          400: 'rgb(var(--tw-secondary-400) / <alpha-value>)',
+          500: 'rgb(var(--tw-secondary-500) / <alpha-value>)',
           600: '#556276',
-          700: '#475261',
-          800: '#39424C',
-          900: '#2B3237',
+          700: 'rgb(var(--tw-secondary-700) / <alpha-value>)',
+          800: 'rgb(var(--tw-secondary-800) / <alpha-value>)',
+          900: 'rgb(var(--tw-secondary-900) / <alpha-value>)',
         },
         secondary2: '#94A3B8',
       }

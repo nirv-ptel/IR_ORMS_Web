@@ -5,13 +5,26 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatSelectModule } from '@angular/material/select';
 import { MatInputModule } from '@angular/material/input';
 import { MatOptionModule } from '@angular/material/core';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatNativeDateModule, provideNativeDateAdapter } from '@angular/material/core';
+import { DateRangeService, DateRange } from '../../services/date-range.service';
 
 declare var Highcharts: any;
 
 @Component({
   selector: 'app-coaching-analytics',
   standalone: true,
-  imports: [CommonModule, FormsModule, MatFormFieldModule, MatSelectModule, MatInputModule, MatOptionModule],
+  providers: [provideNativeDateAdapter()],
+  imports: [
+    CommonModule,
+    FormsModule,
+    MatFormFieldModule,
+    MatSelectModule,
+    MatInputModule,
+    MatOptionModule,
+    MatDatepickerModule,
+    MatNativeDateModule
+  ],
   templateUrl: './coaching-analytics.html',
   styleUrls: ['./coaching-analytics.scss']
 })
@@ -26,7 +39,9 @@ export class CoachingAnalyticsComponent implements AfterViewInit, OnDestroy {
 
   station   = '';
   month     = '';
-  dateRange = '01 Oct - 31 Oct 2023';
+  startDate: Date | null = null;
+  endDate: Date | null = null;
+  selectedDateRange: DateRange | null = null;
 
   summary = [
     { label: 'TOTAL PASSENGERS (LAKH)', value: '245',    delta: '+8.4%',  up: true,  sub: 'vs last year' },
@@ -45,13 +60,36 @@ export class CoachingAnalyticsComponent implements AfterViewInit, OnDestroy {
     credits: { enabled: false }
   };
 
+  constructor(private dateRangeService: DateRangeService) {}
+
   ngAfterViewInit(): void {
     setTimeout(() => this.renderCharts(), 100);
+  }
+
+  onMaterialDateChange(): void {
+    if (this.startDate && this.endDate) {
+      this.selectedDateRange = { label: 'Custom', startDate: this.startDate, endDate: this.endDate };
+      setTimeout(() => this.renderCharts(), 100);
+    } else if (!this.startDate && !this.endDate) {
+      this.selectedDateRange = null;
+      setTimeout(() => this.renderCharts(), 100);
+    }
+  }
+
+  private getMockMultiplier(): number {
+    if (!this.selectedDateRange) return 1;
+    const days = this.dateRangeService.getDayCount(this.selectedDateRange.startDate, this.selectedDateRange.endDate);
+    if (days <= 7) return 0.25;
+    if (days <= 30) return 0.5;
+    if (days <= 90) return 0.75;
+    if (days <= 180) return 0.9;
+    return 1.1; // Slightly random to show change for full year
   }
 
   private renderCharts(): void {
     const t = this.HC_THEME;
     const months5 = ['JAN', 'FEB', 'MAR', 'APR', 'MAY'];
+    const m = this.getMockMultiplier();
 
     // 1. Reserved vs Unreserved Passengers – Grouped Column
     this.charts.push(Highcharts.chart(this.passengerEl.nativeElement, {
@@ -63,8 +101,8 @@ export class CoachingAnalyticsComponent implements AfterViewInit, OnDestroy {
       yAxis: { ...t.yAxis, title: { text: 'Passengers (Lakh)', style: { color: '#64748b' } } },
       plotOptions: { column: { grouping: true, borderWidth: 0, borderRadius: 3 } },
       series: [
-        { name: 'Reserved',   data: [55, 35, 45, 65, 50], color: '#2563EB' },
-        { name: 'Unreserved', data: [30, 20, 25, 35, 30], color: '#1E40AF' }
+        { name: 'Reserved',   data: [55, 35, 45, 65, 50].map(v => Math.round(v * m)), color: '#2563EB' },
+        { name: 'Unreserved', data: [30, 20, 25, 35, 30].map(v => Math.round(v * m)), color: '#1E40AF' }
       ],
       tooltip: { ...t.tooltip, valueSuffix: ' L' }
     }));
@@ -79,8 +117,8 @@ export class CoachingAnalyticsComponent implements AfterViewInit, OnDestroy {
       yAxis: { ...t.yAxis, title: { text: '₹ Crore', style: { color: '#64748b' } } },
       plotOptions: { column: { grouping: true, borderWidth: 0, borderRadius: 3 } },
       series: [
-        { name: 'Reserved',   data: [50, 70, 60, 80, 55], color: '#10B981' },
-        { name: 'Unreserved', data: [25, 40, 30, 45, 30], color: '#047857' }
+        { name: 'Reserved',   data: [50, 70, 60, 80, 55].map(v => Math.round(v * m)), color: '#10B981' },
+        { name: 'Unreserved', data: [25, 40, 30, 45, 30].map(v => Math.round(v * m)), color: '#047857' }
       ],
       tooltip: { ...t.tooltip, valueSuffix: ' Cr.' }
     }));
@@ -94,8 +132,8 @@ export class CoachingAnalyticsComponent implements AfterViewInit, OnDestroy {
       xAxis: { ...t.xAxis, categories: ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN'] },
       yAxis: { ...t.yAxis, title: { text: 'Passengers (Lakh)', style: { color: '#64748b' } } },
       series: [
-        { name: 'FY 2024-25', data: [20, 35, 30, 50, 65, 85], color: '#2563EB', marker: { radius: 4 } },
-        { name: 'FY 2023-24', data: [15, 18, 22, 28, 35, 45], color: '#64748B', dashStyle: 'ShortDash', marker: { radius: 4 } }
+        { name: 'FY 2024-25', data: [20, 35, 30, 50, 65, 85].map(v => Math.round(v * m)), color: '#2563EB', marker: { radius: 4 } },
+        { name: 'FY 2023-24', data: [15, 18, 22, 28, 35, 45].map(v => Math.round(v * m)), color: '#64748B', dashStyle: 'ShortDash', marker: { radius: 4 } }
       ],
       tooltip: { ...t.tooltip, valueSuffix: ' L' }
     }));
