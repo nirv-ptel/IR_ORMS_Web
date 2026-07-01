@@ -1,6 +1,6 @@
-<div class="flex flex-col bg-dark-500 text-white overflow-hidden border border-gray-800 shadow-2xl rounded-[30px]">
+<div class="flex flex-col bg-dark-500 text-white overflow-hidden border border-gray-800 shadow-2xl shadow-black/40 rounded-[28px] ring-1 ring-white/[0.04]">
     <!-- Modal Header -->
-    <div class="px-6 py-3 bg-gray-900 border-b border-gray-800 flex items-center justify-between">
+    <div class="px-6 py-4 bg-gray-900 border-b border-white/5 flex items-center justify-between">
         <h3 class="text-xl font-bold text-white">{{isEdit ? 'Edit Catering Unit' : 'Add New Catering Unit'}}</h3>
         <button (click)="close()" class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-red-500/10 text-secondary-200 hover:text-red-500 transition-all">
             <i class="fa-regular fa-times text-lg"></i>
@@ -12,17 +12,17 @@
         <div class="grid grid-cols-2 gap-6 mb-2">
             <!-- Unit TAG/ID -->
             <div>
-                <label class="text-sm text-secondary-200 tracking-widest pl-1">Unit TAG/ID <span class="text-red-500">*</span></label>
+                <label class="form-label">Unit TAG/ID <span class="text-red-500">*</span></label>
                 <mat-form-field appearance="fill" class="w-full" color="primary">
-                    <input matInput type="text" [(ngModel)]="newUnit.unitTagId" placeholder="e.g., CU-0812 | Milk Stall" class="text-white">
+                    <input matInput type="text" [(ngModel)]="newUnit.unitTagId" placeholder="e.g., CU-0812 | Milk Stall">
                 </mat-form-field>
             </div>
 
             <!-- Category 1 -->
             <div>
-                <label class="text-sm text-secondary-200 tracking-widest pl-1">Category 1 <span class="text-red-500">*</span></label>
+                <label class="form-label">Category 1 <span class="text-red-500">*</span></label>
                 <mat-form-field appearance="fill" class="w-full" color="primary">
-                    <mat-select [(ngModel)]="newUnit.category1" placeholder="Select category" class="text-white">
+                    <mat-select [(ngModel)]="newUnit.category1" placeholder="Select category">
                         <mat-option value="a">Category A</mat-option>
                         <mat-option value="b">Category B</mat-option>
                     </mat-select>
@@ -31,9 +31,9 @@
 
             <!-- Category 2 -->
             <div>
-                <label class="text-sm text-secondary-200 tracking-widest pl-1">Category 2 <span class="text-red-500">*</span></label>
+                <label class="form-label">Category 2 <span class="text-red-500">*</span></label>
                 <mat-form-field appearance="fill" class="w-full" color="primary">
-                    <mat-select [(ngModel)]="newUnit.category2" placeholder="Select category" class="text-white">
+                    <mat-select [(ngModel)]="newUnit.category2" placeholder="Select category">
                         <mat-option value="a">Category A</mat-option>
                         <mat-option value="b">Category B</mat-option>
                     </mat-select>
@@ -42,9 +42,9 @@
 
             <!-- Unit Type -->
             <div>
-                <label class="text-sm text-secondary-200 tracking-widest pl-1">Unit Type <span class="text-red-500">*</span></label>
+                <label class="form-label">Unit Type <span class="text-red-500">*</span></label>
                 <mat-form-field appearance="fill" class="w-full" color="primary">
-                    <mat-select [(ngModel)]="newUnit.unitType" placeholder="Select category" class="text-white">
+                    <mat-select [(ngModel)]="newUnit.unitType" placeholder="Select category">
                         <mat-option value="milk">Milk Stall</mat-option>
                         <mat-option value="food">Food Plaza</mat-option>
                         <mat-option value="refreshment">Refreshment Room</mat-option>
@@ -54,36 +54,36 @@
 
             <!-- Station Name -->
             <div class="col-span-2">
-                <label class="text-sm text-secondary-200 tracking-widest pl-1">Station Name <span class="text-red-500">*</span></label>
+                <label class="form-label">Station Name <span class="text-red-500">*</span></label>
                 <mat-form-field appearance="fill" class="w-full" color="primary">
-                    <input matInput type="text" [(ngModel)]="newUnit.stationName" placeholder="e.g., Mumbai Central (BCT)" class="text-white">
+                    <input matInput type="text" [(ngModel)]="newUnit.stationName" placeholder="e.g., Mumbai Central (BCT)">
                 </mat-form-field>
             </div>
 
             <!-- Platform Number -->
             <div>
-                <label class="text-sm text-secondary-200 tracking-widest pl-1">Platform Number</label>
+                <label class="form-label">Platform Number</label>
                 <mat-form-field appearance="fill" class="w-full" color="primary">
-                    <input matInput type="text" [(ngModel)]="newUnit.platformNumber" placeholder="e.g., 1.4" class="text-white">
+                    <input matInput type="text" [(ngModel)]="newUnit.platformNumber" placeholder="e.g., 1.4">
                 </mat-form-field>
             </div>
 
             <!-- Annual Fee -->
             <div>
-                <label class="text-sm text-secondary-200 tracking-widest pl-1">Annual Fee (Rs) <span class="text-red-500">*</span></label>
+                <label class="form-label">Annual Fee (Rs) <span class="text-red-500">*</span></label>
                 <mat-form-field appearance="fill" class="w-full" color="primary">
-                    <input matInput type="number" [(ngModel)]="newUnit.annualFee" placeholder="0.00" class="text-white">
+                    <input matInput type="number" [(ngModel)]="newUnit.annualFee" placeholder="0.00">
                 </mat-form-field>
             </div>
         </div>
     </div>
 
     <!-- Modal Footer -->
-    <div class="px-6 py-3 text-sm bg-gray-900 border-t border-gray-800 flex items-center gap-4">
-        <button (click)="close()" class="w-1/2 py-3 bg-gray-800 hover:bg-gray-800/70 text-white rounded-xl font-semibold tracking-widest transition-all">
+    <div class="px-6 py-4 text-sm bg-gray-900 border-t border-white/5 flex items-center gap-4">
+        <button (click)="close()" class="w-1/2 py-3 bg-gray-800 hover:bg-gray-800/70 text-white rounded-xl font-semibold tracking-widest transition-all border border-white/5">
             Cancel
         </button>
-        <button (click)="save()" class="w-1/2 py-3 bg-primary-500 hover:bg-primary-600 text-white rounded-xl font-semibold tracking-widest shadow-[0_0_20px_rgba(37,99,235,0.4)] transition-all uppercase">
+        <button (click)="save()" class="w-1/2 py-3 btn-brand rounded-xl font-semibold tracking-widest transition-all uppercase">
             {{isEdit ? 'Update Unit' : 'Add Unit'}}
         </button>
     </div>

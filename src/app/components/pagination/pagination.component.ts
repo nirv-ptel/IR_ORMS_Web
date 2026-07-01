@@ -38,7 +38,7 @@ import { PaginationState } from '../../services/pagination.service';
           <ng-container *ngFor="let page of getPageNumbers()">
             <button *ngIf="page !== -1" (click)="onPageChange(page)"
               class="w-8 h-8 rounded-lg flex items-center justify-center transition-colors border"
-              [ngClass]="page === paginationState.currentPage ? 'bg-primary-600 text-white shadow-lg shadow-primary-600/20 border-primary-600 font-bold' : 'bg-secondary-800 text-secondary-400 hover:bg-secondary-700 border-secondary-700'">
+              [ngClass]="page === paginationState.currentPage ? 'bg-brand-gradient text-white shadow-glow-primary border-transparent font-bold' : 'bg-secondary-800 text-secondary-400 hover:bg-secondary-700 border-secondary-700'">
               {{ page }}
             </button>
             <span *ngIf="page === -1" class="text-secondary-200 px-1 font-bold">...</span>

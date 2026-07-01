@@ -1,0 +1,98 @@
+<div>
+  <!-- Page Header -->
+  <div class="flex items-center justify-between mb-6">
+    <div class="space-y-1">
+      <h2 class="text-3xl font-bold tracking-tight" style="color: var(--text-primary)">Pay &amp; Park Management</h2>
+      <p class="text-secondary-400 text-sm font-medium">Manage parking licensee contracts, capacity and revenue across stations.</p>
+    </div>
+    <div class="flex items-center justify-end gap-4">
+      <button
+        class="flex items-center gap-2 px-4 py-2 bg-secondary-900 hover:bg-secondary-800 text-white rounded-xl font-semibold transition-all">
+        <i class="fa-regular fa-upload"></i>
+        <span>Bulk Upload</span>
+      </button>
+      <button (click)="openAddDialog()"
+        class="flex items-center gap-2 px-5 py-2.5 btn-brand rounded-xl font-semibold transition-all">
+        <i class="fa-regular fa-plus"></i>
+        <span>Add New Record</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Summary Cards -->
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
+    <div class="card-vibrant p-5">
+      <div class="w-10 h-10 rounded-xl bg-accent-500/10 flex items-center justify-center mb-3">
+        <span class="text-accent-400 font-extrabold text-base italic">P</span>
+      </div>
+      <div class="text-secondary-300 text-xs uppercase tracking-widest font-bold">Active Contracts</div>
+      <div class="text-white text-2xl font-bold mt-1">{{ payParkPagination?.totalItems || 0 }}</div>
+    </div>
+    <div class="card-vibrant p-5">
+      <div class="w-10 h-10 rounded-xl bg-primary-500/10 flex items-center justify-center mb-3">
+        <i class="fa-regular fa-square-parking text-primary-400"></i>
+      </div>
+      <div class="text-secondary-300 text-xs uppercase tracking-widest font-bold">Total Vehicle Capacity</div>
+      <div class="text-white text-2xl font-bold mt-1">1,240</div>
+    </div>
+    <div class="card-vibrant p-5">
+      <div class="w-10 h-10 rounded-xl bg-emerald-500/10 flex items-center justify-center mb-3">
+        <i class="fa-regular fa-sack-dollar text-emerald-400"></i>
+      </div>
+      <div class="text-secondary-300 text-xs uppercase tracking-widest font-bold">Annual License Revenue</div>
+      <div class="text-white text-2xl font-bold mt-1">₹54.2L</div>
+    </div>
+    <div class="card-vibrant p-5">
+      <div class="w-10 h-10 rounded-xl bg-amber-500/10 flex items-center justify-center mb-3">
+        <i class="fa-regular fa-hourglass-half text-amber-400"></i>
+      </div>
+      <div class="text-secondary-300 text-xs uppercase tracking-widest font-bold">Up for Renewal</div>
+      <div class="text-white text-2xl font-bold mt-1">05</div>
+    </div>
+  </div>
+
+  <!-- Table Container -->
+  <div class="bg-dark-600 border border-secondary-800/60 rounded-2xl overflow-hidden shadow-xl shadow-black/20 backdrop-blur-xl ring-1 ring-white/[0.03]">
+    <div class="w-full text-left overflow-auto scrollbar-thin relative h-[calc(100vh_-_360px)]">
+      <div class="min-w-max">
+        <div
+          class="pay-park-grid grid z-10 sticky top-0 bg-gradient-to-r from-primary-900/30 via-gray-900 to-gray-900 text-[11px] font-bold uppercase tracking-wider text-secondary-200 border-b border-white/5">
+          <div class="px-6 py-4">Licensee</div>
+          <div class="px-6 py-4">Station</div>
+          <div class="px-6 py-4">Location / Zone</div>
+          <div class="px-6 py-4">Capacity</div>
+          <div class="px-6 py-4">Contract Period</div>
+          <div class="px-6 py-4">Annual Fee</div>
+          <div class="px-6 py-4">Status</div>
+          <div class="px-6 py-4">Actions</div>
+        </div>
+        <div class="divide-y divide-white/5">
+          <div *ngFor="let item of payParkData; let i = index" class="pay-park-grid grid hover:bg-primary-500/[0.05] transition-colors group items-center">
+            <div class="px-6 py-3 text-sm font-semibold text-white">{{item.licenseeName}}</div>
+            <div class="px-6 py-3 text-sm text-secondary-200">{{item.station}}</div>
+            <div class="px-6 py-3 text-sm text-secondary-200">{{item.location}}</div>
+            <div class="px-6 py-3 text-sm text-secondary-200">{{item.vehicleCapacity}}</div>
+            <div class="px-6 py-3 text-xs text-secondary-400">{{item.contractStart}} → {{item.contractEnd}}</div>
+            <div class="px-6 py-3 text-sm text-emerald-400 font-semibold">₹{{item.annualLicenseFee | number}}</div>
+            <div class="px-6 py-3">
+              <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase border" [ngClass]="statusClass(item.status)">{{item.status}}</span>
+            </div>
+            <div class="px-6 py-3 text-right">
+              <div class="flex items-center gap-2">
+                <button (click)="editRecord(item, i)" class="w-8 h-8 flex items-center justify-center rounded-lg bg-secondary-900 text-secondary-400 hover:text-primary-400 hover:bg-primary-500/10 transition-all">
+                  <i class="fa-regular fa-pencil"></i>
+                </button>
+                <button (click)="deleteRecord(i)" class="w-8 h-8 flex items-center justify-center rounded-lg bg-secondary-900 text-secondary-400 hover:text-red-400 hover:bg-red-500/10 transition-all">
+                  <i class="fa-regular fa-trash"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pagination Container -->
+    <app-pagination *ngIf="payParkPagination" [paginationState]="payParkPagination" (pageChange)="onPageChange($event)" (pageSizeChange)="onPageSizeChange($event)"></app-pagination>
+  </div>
+</div>

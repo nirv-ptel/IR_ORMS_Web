@@ -71,7 +71,31 @@ module.exports = {
           900: 'rgb(var(--tw-secondary-900) / <alpha-value>)',
         },
         secondary2: '#94A3B8',
-      }
+        accent: {
+          50:  '#FFF4E5',
+          100: '#FFE3BF',
+          200: '#FFCC85',
+          300: '#FFB04D',
+          400: '#FF9933',
+          500: '#FF7A1A',
+          600: '#F2620A',
+          700: '#C94F08',
+          800: '#9E3E08',
+          900: '#7A310A',
+        },
+        rail: {
+          green: '#0F9D58',
+          navy: '#0A1F44',
+        },
+      },
+      backgroundImage: {
+        'brand-gradient': 'linear-gradient(135deg, #135BEC 0%, #3B7DEE 45%, #FF7A1A 100%)',
+        'brand-gradient-soft': 'linear-gradient(135deg, rgba(19,91,236,0.15) 0%, rgba(255,122,26,0.12) 100%)',
+      },
+      boxShadow: {
+        'glow-primary': '0 0 24px rgba(19, 91, 236, 0.35)',
+        'glow-accent': '0 0 24px rgba(255, 122, 26, 0.35)',
+      },
     },
   },
   plugins: [],

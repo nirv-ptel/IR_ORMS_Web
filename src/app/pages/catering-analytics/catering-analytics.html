@@ -2,14 +2,14 @@
 
   <!-- Header -->
   <div class="mb-6">
-    <h2 class="text-3xl font-semibold text-white">Catering Analytics</h2>
+    <h2 class="text-3xl font-bold tracking-tight" style="color: var(--text-primary)">Catering Analytics</h2>
     <p class="text-secondary-400 text-sm font-medium">In-depth analysis of catering revenue and unit performance.</p>
   </div>
 
   <!-- Filters -->
   <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
     <div>
-      <label class="block text-[11px] font-bold text-secondary-400 uppercase tracking-wider mb-1.5 ml-1">CATEGORY</label>
+      <label class="form-label">CATEGORY</label>
       <mat-form-field appearance="fill" class="w-full">
         <mat-select [(ngModel)]="category" placeholder="All Categories">
           <mat-option value="">All Categories</mat-option>
@@ -21,7 +21,7 @@
       </mat-form-field>
     </div>
     <div>
-      <label class="block text-[11px] font-bold text-secondary-400 uppercase tracking-wider mb-1.5 ml-1">STATION</label>
+      <label class="form-label">STATION</label>
       <mat-form-field appearance="fill" class="w-full">
         <mat-select [(ngModel)]="station" placeholder="All Stations">
           <mat-option value="">All Stations</mat-option>
@@ -32,7 +32,7 @@
       </mat-form-field>
     </div>
     <div>
-      <label class="block text-[11px] font-bold text-secondary-400 uppercase tracking-wider mb-1.5 ml-1">UNIT TYPE</label>
+      <label class="form-label">UNIT TYPE</label>
       <mat-form-field appearance="fill" class="w-full">
         <mat-select [(ngModel)]="unitType" placeholder="All Unit Types">
           <mat-option value="">All Unit Types</mat-option>
@@ -44,7 +44,7 @@
       </mat-form-field>
     </div>
     <div>
-      <label class="block text-[11px] font-bold text-secondary-400 uppercase tracking-wider mb-1.5 ml-1">DATE RANGE</label>
+      <label class="form-label">DATE RANGE</label>
       <mat-form-field appearance="fill" class="w-full">
         <mat-date-range-input [rangePicker]="picker">
           <input matStartDate placeholder="Start date" [(ngModel)]="startDate" (dateChange)="onMaterialDateChange()">
@@ -58,7 +58,7 @@
 
   <!-- Summary Cards -->
   <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
-    <div *ngFor="let s of summary" class="glass-card rounded-xl p-6 text-center">
+    <div *ngFor="let s of summary" class="glass-card rounded-2xl p-6 text-center hover:border-accent-500/30 transition-all">
       <div class="text-secondary-400 text-[11px] font-bold tracking-widest uppercase mb-3">{{s.label}}</div>
       <div class="text-white text-4xl font-bold mb-2">{{s.value}}</div>
       <div class="flex items-center justify-center gap-2">
@@ -72,20 +72,20 @@
 
   <!-- Row 1: Donut Charts -->
   <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
-    <div class="glass-card rounded-xl p-4">
+    <div class="glass-card rounded-2xl p-4 hover:border-primary-500/20 transition-all">
       <div #unitDonut></div>
     </div>
-    <div class="glass-card rounded-xl p-4">
+    <div class="glass-card rounded-2xl p-4 hover:border-primary-500/20 transition-all">
       <div #categoryDonut></div>
     </div>
   </div>
 
   <!-- Row 2: Monthly Revenue Column + Occupancy Spline -->
   <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
-    <div class="glass-card rounded-xl p-4">
+    <div class="glass-card rounded-2xl p-4 hover:border-primary-500/20 transition-all">
       <div #monthlyBar></div>
     </div>
-    <div class="glass-card rounded-xl p-4">
+    <div class="glass-card rounded-2xl p-4 hover:border-primary-500/20 transition-all">
       <div #occupancyLine></div>
     </div>
   </div>

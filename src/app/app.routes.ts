@@ -47,6 +47,16 @@ export const routes: Routes = [
           import('./pages/parcel/parcel').then(m => m.ParcelComponent)
       },
       {
+        path: 'pay-park',
+        loadComponent: () =>
+          import('./pages/pay-park/pay-park').then(m => m.PayParkComponent)
+      },
+      {
+        path: 'nfr',
+        loadComponent: () =>
+          import('./pages/nfr/nfr').then(m => m.NfrComponent)
+      },
+      {
         path: 'ticket-management',
         loadComponent: () =>
           import('./pages/ticket-management/ticket-management').then(m => m.TicketManagementComponent)

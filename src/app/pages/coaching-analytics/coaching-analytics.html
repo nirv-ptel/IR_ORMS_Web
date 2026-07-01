@@ -2,14 +2,14 @@
 
   <!-- Header -->
   <div class="mb-6">
-    <h2 class="text-3xl font-semibold text-white">Coaching Analytics</h2>
+    <h2 class="text-3xl font-bold tracking-tight" style="color: var(--text-primary)">Coaching Analytics</h2>
     <p class="text-secondary-400 text-sm font-medium">In-depth analysis of passenger volume and revenue trends.</p>
   </div>
 
   <!-- Filters -->
   <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
     <div>
-      <label class="block text-[11px] font-bold text-secondary-400 uppercase tracking-wider mb-1.5 ml-1">STATION</label>
+      <label class="form-label">STATION</label>
       <mat-form-field appearance="fill" class="w-full">
         <mat-select [(ngModel)]="station" placeholder="All Stations">
           <mat-option value="">All Stations</mat-option>
@@ -20,7 +20,7 @@
       </mat-form-field>
     </div>
     <div>
-      <label class="block text-[11px] font-bold text-secondary-400 uppercase tracking-wider mb-1.5 ml-1">MONTH</label>
+      <label class="form-label">MONTH</label>
       <mat-form-field appearance="fill" class="w-full">
         <mat-select [(ngModel)]="month" placeholder="Select Month">
           <mat-option value="">All Months</mat-option>
@@ -31,7 +31,7 @@
       </mat-form-field>
     </div>
     <div>
-      <label class="block text-[11px] font-bold text-secondary-400 uppercase tracking-wider mb-1.5 ml-1">DATE RANGE</label>
+      <label class="form-label">DATE RANGE</label>
       <mat-form-field appearance="fill" class="w-full">
         <mat-date-range-input [rangePicker]="picker">
           <input matStartDate placeholder="Start date" [(ngModel)]="startDate" (dateChange)="onMaterialDateChange()">
@@ -45,7 +45,7 @@
 
   <!-- Summary Cards -->
   <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
-    <div *ngFor="let s of summary" class="glass-card rounded-xl p-6 text-center">
+    <div *ngFor="let s of summary" class="glass-card rounded-2xl p-6 text-center hover:border-accent-500/30 transition-all">
       <div class="text-secondary-400 text-[11px] font-bold tracking-widest uppercase mb-3">{{s.label}}</div>
       <div class="text-white text-4xl font-bold mb-2">{{s.value}}</div>
       <div class="flex items-center justify-center gap-2">
@@ -59,20 +59,20 @@
 
   <!-- Row 1: Grouped Column Charts -->
   <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
-    <div class="glass-card rounded-xl p-4">
+    <div class="glass-card rounded-2xl p-4 hover:border-primary-500/20 transition-all">
       <div #passengerChart></div>
     </div>
-    <div class="glass-card rounded-xl p-4">
+    <div class="glass-card rounded-2xl p-4 hover:border-primary-500/20 transition-all">
       <div #revenueChart></div>
     </div>
   </div>
 
   <!-- Row 2: Growth Spline + Class Donut -->
   <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
-    <div class="glass-card rounded-xl p-4">
+    <div class="glass-card rounded-2xl p-4 hover:border-primary-500/20 transition-all">
       <div #growthChart></div>
     </div>
-    <div class="glass-card rounded-xl p-4">
+    <div class="glass-card rounded-2xl p-4 hover:border-primary-500/20 transition-all">
       <div #classDonut></div>
     </div>
   </div>

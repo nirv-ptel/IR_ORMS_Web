@@ -31,12 +31,15 @@
       opacity: 1;
 
       .mdc-tab__text-label {
-        color: #3b82f6 !important;
+        background: var(--brand-gradient);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
       }
     }
 
     .mdc-tab__text-label {
-      color: #ffffff !important;
+      color: var(--text-primary) !important;
       font-size: 13px;
       font-weight: 700;
       letter-spacing: 0.025em;
@@ -44,8 +47,9 @@
     }
 
     .mdc-tab-indicator__content--underline {
-      border-color: #3b82f6 !important;
-      border-top-width: 2px !important;
+      border-image: var(--brand-gradient) 1;
+      border-color: var(--accent) !important;
+      border-top-width: 3px !important;
       border-radius: 4px 4px 0 0;
     }
   }

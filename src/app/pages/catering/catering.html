@@ -2,10 +2,10 @@
   <!-- Page Header -->
   <!-- <div class="flex items-center justify-between mb-6">
     <div class="space-y-1">
-      <h2 class="text-3xl font-semibold text-white">Customer Master</h2>
+      <h2 class="text-3xl font-bold tracking-tight" style="color: var(--text-primary)">Customer Master</h2>
       <p class="text-secondary-400 text-sm font-medium">Manage and view all registered catering client accounts</p>
     </div>
-    <button (click)="openAddCustomerDialog()" class="flex items-center gap-2 px-4 py-2 bg-primary-500 hover:bg-primary-600 text-white rounded-xl font-semibold transition-all">
+    <button (click)="openAddCustomerDialog()" class="flex items-center gap-2 px-5 py-2.5 btn-brand rounded-xl font-semibold transition-all">
       <i class="fa-regular fa-plus"></i>
       <span>Add New Customer</span>
     </button>
@@ -18,12 +18,12 @@
         <!-- Page Header -->
         <div class="flex items-center justify-between mb-20">
           <div class="space-y-1">
-            <h2 class="text-3xl font-semibold text-white">Customer Master</h2>
+            <h2 class="text-3xl font-bold tracking-tight" style="color: var(--text-primary)">Customer Master</h2>
             <p class="text-secondary-400 text-sm font-medium">Manage and view all registered catering client accounts
             </p>
           </div>
           <button (click)="openAddCustomerDialog()"
-            class="flex items-center gap-2 px-4 py-2 bg-primary-500 hover:bg-primary-600 text-white rounded-xl font-semibold transition-all">
+            class="flex items-center gap-2 px-5 py-2.5 btn-brand rounded-xl font-semibold transition-all">
             <i class="fa-regular fa-plus"></i>
             <span>Add New Customer</span>
           </button>
@@ -32,11 +32,11 @@
         <!-- tab 1 contain -->
         <div class="pt-4">
           <!-- Table Container -->
-          <div class="bg-dark-600 border border-secondary-800 rounded-xl overflow-hidden shadow-2xl backdrop-blur-xl">
+          <div class="bg-dark-600 border border-secondary-800/60 rounded-2xl overflow-hidden shadow-xl shadow-black/20 backdrop-blur-xl ring-1 ring-white/[0.03]">
             <div class="w-full text-left overflow-auto scrollbar-thin relative h-[calc(100vh_-_230px)]">
               <div class="min-w-max">
                 <div
-                  class="customer-grid grid z-10 sticky top-0 bg-gray-900 text-sm font-semibold text-secondary-100 border-b border-white/5">
+                  class="customer-grid grid z-10 sticky top-0 bg-gradient-to-r from-primary-900/30 via-gray-900 to-gray-900 text-[11px] font-bold uppercase tracking-wider text-secondary-200 border-b border-white/5">
                   <div class="px-6 py-4">Customer Name</div>
                   <div class="px-6 py-4">Firm Type</div>
                   <div class="px-6 py-4">Contact Number</div>
@@ -45,7 +45,7 @@
                   <div class="px-6 py-4">Actions</div>
                 </div>
                 <div class="divide-y divide-white/5 ">
-              <div *ngFor="let c of customers; let i = index" class="customer-grid grid hover:bg-white/5 transition-colors group items-center">
+              <div *ngFor="let c of customers; let i = index" class="customer-grid grid hover:bg-primary-500/[0.05] transition-colors group items-center">
                     <div class="px-6 py-3 flex items-center gap-4">
                       <div class="w-10 h-10 rounded-xl bg-primary-500/20 flex items-center justify-center text-primary-400 font-bold text-xs border border-primary-500/30">
                         {{initials(c.name)}}</div>
@@ -62,10 +62,10 @@
                     <div class="px-6 py-3 text-sm text-secondary-200 tracking-wider">{{c.gstNumber}}</div>
                     <div class="px-6 py-3 text-right">
                       <div class="flex items-center gap-2">
-                        <button (click)="editCustomer(c, i)" class="w-8 h-8 flex items-center justify-center rounded-lg bg-secondary-900 text-secondary-400 hover:text-primary-400 transition-all">
+                        <button (click)="editCustomer(c, i)" class="w-8 h-8 flex items-center justify-center rounded-lg bg-secondary-900 text-secondary-400 hover:text-primary-400 hover:bg-primary-500/10 transition-all">
                           <i class="fa-regular fa-pencil"></i>
                         </button>
-                        <button (click)="deleteCustomer(i)" class="w-8 h-8 flex items-center justify-center rounded-lg bg-secondary-900 text-secondary-400 hover:text-red-400 transition-all">
+                        <button (click)="deleteCustomer(i)" class="w-8 h-8 flex items-center justify-center rounded-lg bg-secondary-900 text-secondary-400 hover:text-red-400 hover:bg-red-500/10 transition-all">
                           <i class="fa-regular fa-trash"></i>
                         </button>
                       </div>
@@ -86,14 +86,14 @@
         <!-- Page Header -->
         <div class="flex items-center justify-between mb-20">
           <div class="space-y-1">
-            <h2 class="text-3xl font-semibold text-white">Catering Unit</h2>
+            <h2 class="text-3xl font-bold tracking-tight" style="color: var(--text-primary)">Catering Unit</h2>
             <p class="text-secondary-400 text-sm font-medium">Manage and monitor all catering service units across
               stations.</p>
           </div>
           <div class="flex items-center justify-end gap-4">
-            <div class="bg-secondary-800 rounded-xl px-4 py-2 h-full text-white font-semibold">120 Units</div>
+            <div class="bg-accent-500/10 border border-accent-500/20 rounded-xl px-4 py-2 h-full text-accent-400 font-bold">120 Units</div>
             <button (click)="openAddUnitDialog()"
-              class="flex items-center gap-2 px-4 py-2 bg-primary-500 hover:bg-primary-600 text-white rounded-xl font-semibold transition-all">
+              class="flex items-center gap-2 px-5 py-2.5 btn-brand rounded-xl font-semibold transition-all">
               <i class="fa-regular fa-plus"></i>
               <span>Add New Unit</span>
             </button>
@@ -103,11 +103,11 @@
         <!-- tab 2 contain -->
         <div class="pt-4">
           <!-- Table Container -->
-          <div class="bg-dark-600 border border-secondary-800 rounded-xl overflow-hidden shadow-2xl backdrop-blur-xl">
+          <div class="bg-dark-600 border border-secondary-800/60 rounded-2xl overflow-hidden shadow-xl shadow-black/20 backdrop-blur-xl ring-1 ring-white/[0.03]">
             <div class="w-full text-left overflow-auto scrollbar-thin relative h-[calc(100vh_-_230px)]">
               <div class="min-w-max">
                 <div
-                  class="unit-grid grid z-10 sticky top-0 bg-gray-900 text-sm font-semibold text-secondary-100 border-b border-white/5">
+                  class="unit-grid grid z-10 sticky top-0 bg-gradient-to-r from-primary-900/30 via-gray-900 to-gray-900 text-[11px] font-bold uppercase tracking-wider text-secondary-200 border-b border-white/5">
                   <div class="px-6 py-4">Unit ID</div>
                   <div class="px-6 py-4">Category</div>
                   <div class="px-6 py-4">Station</div>
@@ -118,7 +118,7 @@
                   <div class="px-6 py-4">Actions</div>
                 </div>
                 <div class="divide-y divide-white/5 ">
-              <div *ngFor="let u of units; let i = index" class="unit-grid grid hover:bg-white/5 transition-colors group items-center">
+              <div *ngFor="let u of units; let i = index" class="unit-grid grid hover:bg-primary-500/[0.05] transition-colors group items-center">
                     <div class="px-6 py-3 text-sm text-primary-400 font-semibold tracking-wider">{{u.unitTagId}}</div>
                     <div class="px-6 py-3 text-sm text-secondary-200">{{u.category1 | uppercase}}</div>
                     <div class="px-6 py-3 text-sm text-secondary-200">{{u.category2 | uppercase}}</div>
@@ -128,10 +128,10 @@
                     <div class="px-6 py-3 text-sm text-emerald-400 font-semibold">₹{{u.annualFee | number}}</div>
                     <div class="px-6 py-3 text-right">
                       <div class="flex items-center gap-2">
-                        <button (click)="editUnit(u, i)" class="w-8 h-8 flex items-center justify-center rounded-lg bg-secondary-900 text-secondary-400 hover:text-primary-400 transition-all">
+                        <button (click)="editUnit(u, i)" class="w-8 h-8 flex items-center justify-center rounded-lg bg-secondary-900 text-secondary-400 hover:text-primary-400 hover:bg-primary-500/10 transition-all">
                           <i class="fa-regular fa-pencil"></i>
                         </button>
-                        <button (click)="deleteUnit(i)" class="w-8 h-8 flex items-center justify-center rounded-lg bg-secondary-900 text-secondary-400 hover:text-red-400 transition-all">
+                        <button (click)="deleteUnit(i)" class="w-8 h-8 flex items-center justify-center rounded-lg bg-secondary-900 text-secondary-400 hover:text-red-400 hover:bg-red-500/10 transition-all">
                           <i class="fa-regular fa-trash"></i>
                         </button>
                       </div>
@@ -152,12 +152,12 @@
         <!-- Page Header -->
         <div class="flex items-center justify-between mb-20">
           <div class="space-y-1">
-            <h2 class="text-3xl font-semibold text-white">Stall Allocation</h2>
+            <h2 class="text-3xl font-bold tracking-tight" style="color: var(--text-primary)">Stall Allocation</h2>
             <p class="text-secondary-400 text-sm font-medium">Manage and monitor all catering service units across
               stations.</p>
           </div>
           <button (click)="openAddAllocationDialog()"
-            class="flex items-center gap-2 px-4 py-2 bg-primary-500 hover:bg-primary-600 text-white rounded-xl font-semibold transition-all">
+            class="flex items-center gap-2 px-5 py-2.5 btn-brand rounded-xl font-semibold transition-all">
             <i class="fa-regular fa-plus"></i>
             <span>Add New Allocation</span>
           </button>
@@ -166,26 +166,26 @@
         <!-- tab 2 contain -->
         <div class="pt-4">
           <div class="grid grid-cols-3 gap-4">
-            <div class="bg-dark-600 p-4 border border-secondary-800 rounded-xl">
+            <div class="bg-dark-600 p-5 border border-secondary-800/60 rounded-2xl hover:border-primary-500/30 transition-all">
               <div class="text-secondary-300 text-sm uppercase">Total Allocation</div>
               <div class="text-white text-3xl font-bold">1,284</div>
             </div>
-            <div class="bg-dark-600 p-4 border border-secondary-800 rounded-xl">
+            <div class="bg-dark-600 p-5 border border-secondary-800/60 rounded-2xl hover:border-primary-500/30 transition-all">
               <div class="text-secondary-300 text-sm uppercase">Pending Renewals</div>
               <div class="text-orange-500 text-3xl font-bold">42</div>
             </div>
-            <div class="bg-dark-600 p-4 border border-secondary-800 rounded-xl">
+            <div class="bg-dark-600 p-5 border border-secondary-800/60 rounded-2xl hover:border-primary-500/30 transition-all">
               <div class="text-secondary-300 text-sm uppercase">Available Units</div>
               <div class="text-green-500 text-3xl font-bold">156</div>
             </div>
           </div>
           <!-- Table Container -->
           <div
-            class="bg-dark-600 border border-secondary-800 rounded-xl overflow-hidden shadow-2xl backdrop-blur-xl mt-4">
+            class="bg-dark-600 border border-secondary-800/60 rounded-2xl overflow-hidden shadow-xl shadow-black/20 backdrop-blur-xl ring-1 ring-white/[0.03] mt-4">
             <div class="w-full text-left overflow-auto scrollbar-thin relative h-[calc(100vh_-_160px)]">
               <div class="min-w-max">
                 <div
-                  class="stall-grid grid z-10 sticky top-0 bg-gray-900 text-sm font-semibold text-secondary-100 border-b border-white/5">
+                  class="stall-grid grid z-10 sticky top-0 bg-gradient-to-r from-primary-900/30 via-gray-900 to-gray-900 text-[11px] font-bold uppercase tracking-wider text-secondary-200 border-b border-white/5">
                   <div class="px-6 py-4">Customer Name</div>
                   <div class="px-6 py-4">Stall Unit ID</div>
                   <div class="px-6 py-4">Allocation Date</div>
@@ -193,17 +193,17 @@
                   <div class="px-6 py-4">Actions</div>
                 </div>
                 <div class="divide-y divide-white/5 ">
-              <div *ngFor="let a of allocations; let i = index" class="stall-grid grid hover:bg-white/5 transition-colors group items-center">
+              <div *ngFor="let a of allocations; let i = index" class="stall-grid grid hover:bg-primary-500/[0.05] transition-colors group items-center">
                     <div class="px-6 py-3 text-sm text-secondary-200">{{a.customerId}}</div>
                     <div class="px-6 py-3 text-sm text-primary-400 font-semibold">{{a.unitId}}</div>
                     <div class="px-6 py-3 text-sm text-secondary-200">{{a.allocationDate}}</div>
                     <div class="px-6 py-3 text-sm text-secondary-200">{{a.commencementDate}}</div>
                     <div class="px-6 py-3 text-right">
                       <div class="flex items-center gap-2">
-                        <button (click)="editAllocation(a, i)" class="w-8 h-8 flex items-center justify-center rounded-lg bg-secondary-900 text-secondary-400 hover:text-primary-400 transition-all">
+                        <button (click)="editAllocation(a, i)" class="w-8 h-8 flex items-center justify-center rounded-lg bg-secondary-900 text-secondary-400 hover:text-primary-400 hover:bg-primary-500/10 transition-all">
                           <i class="fa-regular fa-pencil"></i>
                         </button>
-                        <button (click)="deleteAllocation(i)" class="w-8 h-8 flex items-center justify-center rounded-lg bg-secondary-900 text-secondary-400 hover:text-red-400 transition-all">
+                        <button (click)="deleteAllocation(i)" class="w-8 h-8 flex items-center justify-center rounded-lg bg-secondary-900 text-secondary-400 hover:text-red-400 hover:bg-red-500/10 transition-all">
                           <i class="fa-regular fa-trash"></i>
                         </button>
                       </div>
@@ -224,12 +224,12 @@
         <!-- Page Header -->
         <div class="flex items-center justify-between mb-20">
           <div class="space-y-1">
-            <h2 class="text-3xl font-semibold text-white">Payment Collection</h2>
+            <h2 class="text-3xl font-bold tracking-tight" style="color: var(--text-primary)">Payment Collection</h2>
             <p class="text-secondary-400 text-sm font-medium">Manage and track payments for the current fiscal period.
             </p>
           </div>
           <button (click)="openAddPaymentDialog()"
-            class="flex items-center gap-2 px-4 py-2 bg-primary-500 hover:bg-primary-600 text-white rounded-xl font-semibold transition-all">
+            class="flex items-center gap-2 px-5 py-2.5 btn-brand rounded-xl font-semibold transition-all">
             <i class="fa-regular fa-plus"></i>
             <span>Record Payment</span>
           </button>
@@ -238,11 +238,11 @@
         <!-- tab 1 contain -->
         <div class="pt-4">
           <!-- Table Container -->
-          <div class="bg-dark-600 border border-secondary-800 rounded-xl overflow-hidden shadow-2xl backdrop-blur-xl">
+          <div class="bg-dark-600 border border-secondary-800/60 rounded-2xl overflow-hidden shadow-xl shadow-black/20 backdrop-blur-xl ring-1 ring-white/[0.03]">
             <div class="w-full text-left overflow-auto scrollbar-thin relative h-[calc(100vh_-_230px)]">
               <div class="min-w-max">
                 <div
-                  class="payment-grid grid z-10 sticky top-0 bg-gray-900 text-sm font-semibold text-secondary-100 border-b border-white/5">
+                  class="payment-grid grid z-10 sticky top-0 bg-gradient-to-r from-primary-900/30 via-gray-900 to-gray-900 text-[11px] font-bold uppercase tracking-wider text-secondary-200 border-b border-white/5">
                   <div class="px-6 py-4">Customer Name</div>
                   <div class="px-6 py-4">Date</div>
                   <div class="px-6 py-4">Quarter</div>
@@ -251,7 +251,7 @@
                   <div class="px-6 py-4">Actions</div>
                 </div>
                 <div class="divide-y divide-white/5 ">
-              <div *ngFor="let p of payments; let i = index" class="payment-grid grid hover:bg-white/5 transition-colors group items-center">
+              <div *ngFor="let p of payments; let i = index" class="payment-grid grid hover:bg-primary-500/[0.05] transition-colors group items-center">
                     <div class="px-6 py-3 text-sm text-secondary-200">{{p.customerId}}</div>
                     <div class="px-6 py-3 text-sm text-secondary-200">{{p.paymentDate}}</div>
                     <div class="px-6 py-3 text-sm text-secondary-200">Q{{p.quarter}}</div>
@@ -259,10 +259,10 @@
                     <div class="px-6 py-3 text-sm text-secondary-200">{{p.comment}}</div>
                     <div class="px-6 py-3 text-right">
                       <div class="flex items-center gap-2">
-                        <button (click)="editPayment(p, i)" class="w-8 h-8 flex items-center justify-center rounded-lg bg-secondary-900 text-secondary-400 hover:text-primary-400 transition-all">
+                        <button (click)="editPayment(p, i)" class="w-8 h-8 flex items-center justify-center rounded-lg bg-secondary-900 text-secondary-400 hover:text-primary-400 hover:bg-primary-500/10 transition-all">
                           <i class="fa-regular fa-pencil"></i>
                         </button>
-                        <button (click)="deletePayment(i)" class="w-8 h-8 flex items-center justify-center rounded-lg bg-secondary-900 text-secondary-400 hover:text-red-400 transition-all">
+                        <button (click)="deletePayment(i)" class="w-8 h-8 flex items-center justify-center rounded-lg bg-secondary-900 text-secondary-400 hover:text-red-400 hover:bg-red-500/10 transition-all">
                           <i class="fa-regular fa-trash"></i>
                         </button>
                       </div>

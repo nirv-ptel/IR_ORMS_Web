@@ -1,14 +1,32 @@
 <div class="space-y-6 pb-10">
-  <!-- Header section -->
-  <div class="space-y-1 mb-6">
-    <h3 class="text-3xl font-semibold text-white">Overview Metrics</h3>
-    <p class="text-secondary-400 text-sm font-medium">Comprehensive summary of financial performance and operational tasks across various railway sectors.</p>
+  <!-- Welcome Banner -->
+  <div class="relative overflow-hidden rounded-2xl p-6 md:p-8 bg-brand-gradient-soft border border-white/5">
+    <div class="pointer-events-none absolute -top-10 -right-10 w-56 h-56 rounded-full bg-accent-500/20 blur-3xl"></div>
+    <div class="pointer-events-none absolute -bottom-16 left-1/3 w-56 h-56 rounded-full bg-primary-500/20 blur-3xl"></div>
+    <div class="relative z-10 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+      <div class="space-y-2">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full badge-accent text-[10px] font-bold uppercase tracking-widest">
+          <i class="fa-regular fa-train"></i> Ahmedabad Commercial Department
+        </span>
+        <h3 class="text-3xl font-extrabold tracking-tight" style="color: var(--text-primary)">Overview Metrics</h3>
+        <p class="text-secondary-400 text-sm font-medium max-w-xl">Comprehensive summary of financial performance and operational tasks across various railway sectors.</p>
+      </div>
+      <div class="flex items-center gap-3 px-4 py-3 rounded-xl bg-white/5 border border-white/10 backdrop-blur-xl">
+        <div class="h-9 w-9 rounded-lg bg-brand-gradient flex items-center justify-center shadow-glow-primary">
+          <i class="fa-regular fa-chart-line text-white text-sm"></i>
+        </div>
+        <div>
+          <p class="text-[10px] uppercase tracking-widest text-secondary-400 font-bold">Overall Growth</p>
+          <p class="text-lg font-bold text-emerald-400">+6.8% MoM</p>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- Metrics Grid -->
   <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
     <!-- Overall Revenue -->
-    <div class="bg-gray-900 border border-secondary-800 rounded-2xl p-6 hover:border-primary-500/30 transition-all group">
+    <div class="card-vibrant p-6 group">
       <div class="flex items-start justify-between mb-6">
         <div class="w-10 h-10 rounded-xl bg-primary-500/10 flex items-center justify-center">
           <i class="fa-regular fa-wallet text-primary-400"></i>
@@ -21,13 +39,13 @@
         <div class="flex flex-col"><span class="text-secondary-300 uppercase tracking-tighter">Actual</span> <span class="font-semibold text-secondary-200 text-sm">₹127.2Cr</span></div>
         <div class="flex flex-col text-right"><span class="text-secondary-300 uppercase tracking-tighter">Target</span> <span class="font-semibold text-secondary-200 text-sm">₹119.0Cr</span></div>
       </div>
-      <div class="w-full h-1 bg-secondary-800 rounded-full mt-4 overflow-hidden">
-        <div class="h-full bg-primary-500 rounded-full w-[85%]"></div>
+      <div class="w-full h-1.5 bg-secondary-800 rounded-full mt-4 overflow-hidden">
+        <div class="h-full bg-brand-gradient rounded-full w-[85%]"></div>
       </div>
     </div>
 
     <!-- Parcel -->
-    <div class="bg-gray-900 border border-secondary-800 rounded-2xl p-6 hover:border-purple-500/30 transition-all group">
+    <div class="card-vibrant p-6 group">
       <div class="flex items-start justify-between mb-6">
         <div class="w-10 h-10 rounded-xl bg-purple-500/10 flex items-center justify-center">
           <i class="fa-regular fa-cube text-purple-400"></i>
@@ -40,32 +58,32 @@
         <div class="flex flex-col"><span class="text-secondary-300 uppercase tracking-tighter">Actual</span> <span class="font-semibold text-secondary-200 text-sm">₹12.8Cr</span></div>
         <div class="flex flex-col text-right"><span class="text-secondary-300 uppercase tracking-tighter">Target</span> <span class="font-semibold text-secondary-200 text-sm">₹14.5Cr</span></div>
       </div>
-      <div class="w-full h-1 bg-secondary-800 rounded-full mt-4 overflow-hidden">
+      <div class="w-full h-1.5 bg-secondary-800 rounded-full mt-4 overflow-hidden">
         <div class="h-full bg-purple-500 rounded-full w-[65%]"></div>
       </div>
     </div>
 
     <!-- Pay & Park -->
-    <div class="bg-gray-900 border border-secondary-800 rounded-2xl p-6 hover:border-amber-500/30 transition-all group">
+    <div class="card-vibrant p-6 group">
       <div class="flex items-start justify-between mb-6">
-        <div class="w-10 h-10 rounded-xl bg-amber-500/10 flex items-center justify-center">
-          <span class="text-amber-400 font-extrabold text-lg italic">P</span>
+        <div class="w-10 h-10 rounded-xl bg-accent-500/10 flex items-center justify-center">
+          <span class="text-accent-400 font-extrabold text-lg italic">P</span>
         </div>
         <span class="text-xs font-bold text-emerald-400 bg-emerald-500/10 px-2 py-1 rounded-full">+8.1%</span>
       </div>
-      <p class="text-xs uppercase font-bold text-secondary-300 tracking-widest mb-1">Pay & Park</p>
+      <p class="text-xs uppercase font-bold text-secondary-300 tracking-widest mb-1">Pay &amp; Park</p>
       <p class="text-2xl font-bold text-white mb-4">₹5.4Cr</p>
       <div class="flex items-center justify-between text-xs text-secondary-500">
         <div class="flex flex-col"><span class="text-secondary-300 uppercase tracking-tighter">Actual</span> <span class="font-semibold text-secondary-200 text-sm">₹5.4Cr</span></div>
         <div class="flex flex-col text-right"><span class="text-secondary-300 uppercase tracking-tighter">Target</span> <span class="font-semibold text-secondary-200 text-sm">₹5.0Cr</span></div>
       </div>
-      <div class="w-full h-1 bg-secondary-800 rounded-full mt-4 overflow-hidden">
-        <div class="h-full bg-amber-500 rounded-full w-[90%]"></div>
+      <div class="w-full h-1.5 bg-secondary-800 rounded-full mt-4 overflow-hidden">
+        <div class="h-full bg-accent-500 rounded-full w-[90%]"></div>
       </div>
     </div>
 
     <!-- Catering -->
-    <div class="bg-gray-900 border border-secondary-800 rounded-2xl p-6 hover:border-orange-500/30 transition-all group">
+    <div class="card-vibrant p-6 group">
       <div class="flex items-start justify-between mb-6">
         <div class="w-10 h-10 rounded-xl bg-orange-500/10 flex items-center justify-center">
           <i class="fa-regular fa-cutlery text-orange-400"></i>
@@ -78,13 +96,13 @@
         <div class="flex flex-col"><span class="text-secondary-300 uppercase tracking-tighter">Actual</span> <span class="font-semibold text-secondary-200 text-sm">₹8.9Cr</span></div>
         <div class="flex flex-col text-right"><span class="text-secondary-300 uppercase tracking-tighter">Target</span> <span class="font-semibold text-secondary-200 text-sm">₹8.5Cr</span></div>
       </div>
-      <div class="w-full h-1 bg-secondary-800 rounded-full mt-4 overflow-hidden">
+      <div class="w-full h-1.5 bg-secondary-800 rounded-full mt-4 overflow-hidden">
         <div class="h-full bg-orange-500 rounded-full w-[80%]"></div>
       </div>
     </div>
 
     <!-- Coaching -->
-    <div class="bg-gray-900 border border-secondary-800 rounded-2xl p-6 hover:border-cyan-500/30 transition-all group">
+    <div class="card-vibrant p-6 group">
       <div class="flex items-start justify-between mb-6">
         <div class="w-10 h-10 rounded-xl bg-cyan-500/10 flex items-center justify-center">
           <i class="fa-regular fa-users text-cyan-400"></i>
@@ -97,14 +115,14 @@
         <div class="flex flex-col"><span class="text-secondary-300 uppercase tracking-tighter">Actual</span> <span class="font-semibold text-secondary-200 text-sm">₹32.1Cr</span></div>
         <div class="flex flex-col text-right"><span class="text-secondary-300 uppercase tracking-tighter">Target</span> <span class="font-semibold text-secondary-200 text-sm">₹33.0Cr</span></div>
       </div>
-      <div class="w-full h-1 bg-secondary-800 rounded-full mt-4 overflow-hidden">
+      <div class="w-full h-1.5 bg-secondary-800 rounded-full mt-4 overflow-hidden">
         <div class="h-full bg-cyan-500 rounded-full w-[70%]"></div>
       </div>
     </div>
 
     <!-- Second Row -->
     <!-- EXP Contract -->
-    <div class="bg-gray-900 border border-secondary-800 rounded-2xl p-6 hover:border-indigo-500/30 transition-all group">
+    <div class="card-vibrant p-6 group">
       <div class="flex items-start justify-between mb-6">
         <div class="w-10 h-10 rounded-xl bg-indigo-500/10 flex items-center justify-center">
           <i class="fa-regular fa-file-text text-indigo-400"></i>
@@ -117,37 +135,37 @@
         <div class="flex flex-col"><span class="text-secondary-300 uppercase tracking-tighter">Actual</span> <span class="font-semibold text-secondary-200 text-sm">₹7.2Cr</span></div>
         <div class="flex flex-col text-right"><span class="text-secondary-300 uppercase tracking-tighter">Target</span> <span class="font-semibold text-secondary-200 text-sm">₹6.8Cr</span></div>
       </div>
-      <div class="w-full h-1 bg-secondary-800 rounded-full mt-4 overflow-hidden">
+      <div class="w-full h-1.5 bg-secondary-800 rounded-full mt-4 overflow-hidden">
         <div class="h-full bg-indigo-500 rounded-full w-[92%]"></div>
       </div>
     </div>
 
     <!-- Task Manager (Active) -->
-    <div class="bg-primary-600/5 border border-primary-500 rounded-2xl p-6 shadow-[0_0_30px_rgba(37,99,235,0.1)] relative overflow-hidden group">
-      <div class="absolute inset-0 bg-gradient-to-b from-primary-500/5 to-transparent"></div>
+    <div class="bg-brand-gradient-soft border border-accent-500/30 rounded-2xl p-6 shadow-glow-accent relative overflow-hidden group">
+      <div class="absolute inset-0 bg-gradient-to-b from-white/[0.03] to-transparent"></div>
       <div class="relative z-10">
         <div class="flex items-start justify-between mb-6">
-          <div class="w-10 h-10 rounded-xl bg-primary-600 flex items-center justify-center shadow-[0_0_15px_rgba(37,99,235,0.5)]">
+          <div class="w-10 h-10 rounded-xl bg-brand-gradient flex items-center justify-center shadow-glow-primary">
             <i class="fa-regular fa-check text-white"></i>
           </div>
-          <span class="text-[8px] font-bold text-primary-400 border border-primary-400/30 px-2 py-1 rounded uppercase tracking-widest">Live Status</span>
+          <span class="text-[10px] font-bold text-accent-400 border border-accent-400/30 px-2 py-1 rounded uppercase tracking-wide">Live Status</span>
         </div>
-        <p class="text-xs uppercase font-extrabold text-secondary-500 tracking-widest mb-4">Task Manager</p>
+        <p class="text-xs uppercase font-extrabold text-secondary-300 tracking-widest mb-4">Task Manager</p>
         <div class="grid grid-cols-2 gap-4">
           <div class="p-4 rounded-2xl bg-[#0f1422]/60 border border-secondary-700/50 text-center">
             <p class="text-xl font-bold text-amber-500">24</p>
-            <p class="text-[8px] uppercase text-secondary-500 font-bold tracking-widest mt-1">Pending</p>
+            <p class="text-[10px] uppercase text-secondary-500 font-bold tracking-wide mt-1">Pending</p>
           </div>
           <div class="p-4 rounded-2xl bg-[#0f1422]/60 border border-secondary-700/50 text-center">
             <p class="text-xl font-bold text-emerald-500">156</p>
-            <p class="text-[8px] uppercase text-secondary-500 font-bold tracking-widest mt-1">Completed</p>
+            <p class="text-[10px] uppercase text-secondary-500 font-bold tracking-wide mt-1">Completed</p>
           </div>
         </div>
       </div>
     </div>
 
     <!-- Non Fare Revenue -->
-    <div class="bg-gray-900 border border-secondary-800 rounded-2xl p-6 hover:border-red-500/30 transition-all group">
+    <div class="card-vibrant p-6 group">
       <div class="flex items-start justify-between mb-6">
         <div class="w-10 h-10 rounded-xl bg-red-500/10 flex items-center justify-center">
           <i class="fa-regular fa-bullhorn text-red-400"></i>
@@ -160,13 +178,13 @@
         <div class="flex flex-col"><span class="text-secondary-300 uppercase tracking-tighter">Actual</span> <span class="font-semibold text-secondary-200 text-sm">₹15.6Cr</span></div>
         <div class="flex flex-col text-right"><span class="text-secondary-300 uppercase tracking-tighter">Target</span> <span class="font-semibold text-secondary-200 text-sm">₹14.1Cr</span></div>
       </div>
-      <div class="w-full h-1 bg-secondary-800 rounded-full mt-4 overflow-hidden">
+      <div class="w-full h-1.5 bg-secondary-800 rounded-full mt-4 overflow-hidden">
         <div class="h-full bg-red-500 rounded-full w-[88%]"></div>
       </div>
     </div>
 
     <!-- Freight Revenue -->
-    <div class="bg-gray-900 border border-secondary-800 rounded-2xl p-6 hover:border-primary-500/30 transition-all group">
+    <div class="card-vibrant p-6 group">
       <div class="flex items-start justify-between mb-6">
         <div class="w-10 h-10 rounded-xl bg-primary-500/10 flex items-center justify-center">
           <i class="fa-regular fa-truck text-primary-400"></i>
@@ -179,13 +197,13 @@
         <div class="flex flex-col"><span class="text-secondary-300 uppercase tracking-tighter">Actual</span> <span class="font-semibold text-secondary-200 text-sm">₹45.2Cr</span></div>
         <div class="flex flex-col text-right"><span class="text-secondary-300 uppercase tracking-tighter">Target</span> <span class="font-semibold text-secondary-200 text-sm">₹42.0Cr</span></div>
       </div>
-      <div class="w-full h-1 bg-secondary-800 rounded-full mt-4 overflow-hidden">
+      <div class="w-full h-1.5 bg-secondary-800 rounded-full mt-4 overflow-hidden">
         <div class="h-full bg-primary-500 rounded-full w-[95%]"></div>
       </div>
     </div>
 
     <!-- Ticket Checking -->
-    <div class="bg-gray-900 border border-secondary-800 rounded-2xl p-6 hover:border-amber-500/30 transition-all group">
+    <div class="card-vibrant p-6 group">
       <div class="flex items-start justify-between mb-6">
         <div class="w-10 h-10 rounded-xl bg-amber-500/10 flex items-center justify-center">
           <i class="fa-regular fa-ticket text-amber-400"></i>
@@ -198,7 +216,7 @@
         <div class="flex flex-col"><span class="text-secondary-300 uppercase tracking-tighter">Actual</span> <span class="font-semibold text-secondary-200 text-sm">₹6.3Cr</span></div>
         <div class="flex flex-col text-right"><span class="text-secondary-300 uppercase tracking-tighter">Target</span> <span class="font-semibold text-secondary-200 text-sm">₹6.0Cr</span></div>
       </div>
-      <div class="w-full h-1 bg-secondary-800 rounded-full mt-4 overflow-hidden">
+      <div class="w-full h-1.5 bg-secondary-800 rounded-full mt-4 overflow-hidden">
         <div class="h-full bg-amber-500 rounded-full w-[82%]"></div>
       </div>
     </div>
@@ -207,13 +225,13 @@
   <!-- Charts Section -->
   <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
     <!-- Revenue Trends -->
-    <div class="lg:col-span-8 bg-gray-900 border border-secondary-800 rounded-2xl p-6">
+    <div class="lg:col-span-8 card-vibrant p-6">
       <div class="flex items-center justify-between mb-10">
         <div>
           <h4 class="text-lg font-bold text-white uppercase">Revenue Distribution Trends</h4>
           <p class="text-xs text-secondary-500">Monthly growth metrics across major categories</p>
         </div>
-        <div class="px-4 py-2 bg-secondary-900 border border-secondary-700/50 rounded-xl text-xs font-bold text-secondary-400 uppercase tracking-widest cursor-pointer hover:bg-secondary-800">
+        <div class="px-4 py-2 bg-secondary-900 border border-secondary-700/50 rounded-xl text-xs font-bold text-secondary-400 uppercase tracking-widest cursor-pointer hover:bg-secondary-800 hover:text-accent-400 transition-colors">
           Monthly
         </div>
       </div>
@@ -234,8 +252,8 @@
         <div class="flex-1 bg-secondary-800/40 rounded-t-lg h-[45%] hover:bg-secondary-700 transition-all cursor-pointer"></div>
         <div class="flex-1 bg-secondary-800/40 rounded-t-lg h-[65%] hover:bg-secondary-700 transition-all cursor-pointer"></div>
         <div class="flex-1 bg-secondary-800/40 rounded-t-lg h-[75%] hover:bg-secondary-700 transition-all cursor-pointer"></div>
-        <div class="flex-1 bg-primary-600 rounded-t-lg h-[95%] shadow-[0_0_20px_rgba(37,99,235,0.4)] relative">
-          <div class="absolute -top-12 left-1/2 -translate-x-1/2 px-2 py-1 bg-primary-600 text-white rounded text-xs font-bold">₹42.5Cr</div>
+        <div class="flex-1 bg-brand-gradient rounded-t-lg h-[95%] shadow-glow-accent relative">
+          <div class="absolute -top-12 left-1/2 -translate-x-1/2 px-2 py-1 bg-brand-gradient text-white rounded text-xs font-bold whitespace-nowrap">₹42.5Cr</div>
         </div>
         <div class="flex-1 bg-secondary-800/40 rounded-t-lg h-[60%] hover:bg-secondary-700 transition-all cursor-pointer"></div>
         <div class="flex-1 bg-secondary-800/40 rounded-t-lg h-[50%] hover:bg-secondary-700 transition-all cursor-pointer"></div>
@@ -244,17 +262,17 @@
         <div class="flex-1 bg-secondary-800/40 rounded-t-lg h-[85%] hover:bg-secondary-700 transition-all cursor-pointer"></div>
         <div class="flex-1 bg-secondary-800/40 rounded-t-lg h-[90%] hover:bg-secondary-700 transition-all cursor-pointer"></div>
       </div>
-      
-      <div class="flex justify-between mt-4 px-2 text-[9px] font-extrabold text-secondary-500 tracking-tighter">
-        <span>JAN</span><span>FEB</span><span>MAR</span><span>APR</span><span>MAY</span><span class="text-primary-500">JUN</span><span>JUL</span><span>AUG</span><span>SEP</span><span>OCT</span><span>NOV</span><span>DEC</span>
+
+      <div class="flex justify-between mt-4 px-2 text-[10px] font-extrabold text-secondary-500 tracking-wide">
+        <span>JAN</span><span>FEB</span><span>MAR</span><span>APR</span><span>MAY</span><span class="text-accent-400">JUN</span><span>JUL</span><span>AUG</span><span>SEP</span><span>OCT</span><span>NOV</span><span>DEC</span>
       </div>
     </div>
 
     <!-- Revenue Mix -->
-    <div class="lg:col-span-4 bg-gray-900 border border-secondary-800 rounded-2xl p-6 flex flex-col justify-between">
+    <div class="lg:col-span-4 card-vibrant p-6 flex flex-col justify-between">
       <div>
         <h4 class="text-lg font-bold text-white uppercase mb-8">Revenue Mix</h4>
-        
+
         <div class="space-y-6">
           <div>
             <div class="flex justify-between text-xs mb-2">
@@ -265,30 +283,30 @@
               <div class="bg-primary-600 h-full rounded-full" style="width: 64%"></div>
             </div>
           </div>
-          
+
           <div>
             <div class="flex justify-between text-xs mb-2">
-              <span class="text-secondary-400 font-medium">Freight & Logistics</span>
+              <span class="text-secondary-400 font-medium">Freight &amp; Logistics</span>
               <span class="text-white font-bold">28%</span>
             </div>
             <div class="w-full bg-secondary-900 h-2 rounded-full overflow-hidden">
               <div class="bg-emerald-500 h-full rounded-full" style="width: 28%"></div>
             </div>
           </div>
-          
+
           <div>
             <div class="flex justify-between text-xs mb-2">
               <span class="text-secondary-400 font-medium">Sundry Revenue</span>
               <span class="text-white font-bold">8%</span>
             </div>
             <div class="w-full bg-secondary-900 h-2 rounded-full overflow-hidden">
-              <div class="bg-amber-500 h-full rounded-full" style="width: 8%"></div>
+              <div class="bg-accent-500 h-full rounded-full" style="width: 8%"></div>
             </div>
           </div>
         </div>
       </div>
 
-      <button class="w-full py-4 mt-10 bg-secondary-800/50 hover:bg-secondary-800 text-white rounded-2xl text-[11px] font-bold uppercase tracking-widest border border-secondary-700/50 transition-all">
+      <button class="w-full py-4 mt-10 btn-brand rounded-2xl text-[11px] font-bold uppercase tracking-widest transition-all">
         Generate Revenue Report
       </button>
     </div>

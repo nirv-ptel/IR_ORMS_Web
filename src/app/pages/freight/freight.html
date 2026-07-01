@@ -2,7 +2,7 @@
   <!-- Page Header -->
   <div class="flex items-center justify-between mb-6">
     <div class="space-y-1">
-      <h2 class="text-3xl font-semibold text-white">Freight</h2>
+      <h2 class="text-3xl font-bold tracking-tight" style="color: var(--text-primary)">Freight</h2>
       <p class="text-secondary-400 text-sm font-medium">Manage and monitor freight records across divisions and
         stations.</p>
     </div>
@@ -13,7 +13,7 @@
         <span>Bulk Upload</span>
       </button>
       <button (click)="openAddFreightDialog()"
-        class="flex items-center gap-2 px-4 py-2 bg-primary-500 hover:bg-primary-600 text-white rounded-xl font-semibold transition-all">
+        class="flex items-center gap-2 px-5 py-2.5 btn-brand rounded-xl font-semibold transition-all">
         <i class="fa-regular fa-plus"></i>
         <span>Add Single Entry</span>
       </button>
@@ -42,7 +42,7 @@
         </div>
       </div>
       <!-- Table Container -->
-      <div class="bg-dark-600 border border-secondary-800 rounded-xl overflow-hidden shadow-2xl backdrop-blur-xl mt-6">
+      <div class="bg-dark-600 border border-secondary-800/60 rounded-2xl overflow-hidden shadow-xl shadow-black/20 backdrop-blur-xl ring-1 ring-white/[0.03] mt-6">
         <div class="flex items-center justify-between px-6 py-3">
           <div class="text-lg text-white font-semibold">Recent Freight Entries</div>
           <div class="flex items-center justify-end gap-6">
@@ -53,7 +53,7 @@
         <div class="w-full text-left overflow-auto scrollbar-thin relative h-[calc(100vh_-_220px)]">
           <div class="min-w-max">
             <div
-              class="freight-grid grid z-10 sticky top-0 bg-gray-900 text-sm font-semibold text-secondary-100 border-b border-white/5">
+              class="freight-grid grid z-10 sticky top-0 bg-gradient-to-r from-primary-900/30 via-gray-900 to-gray-900 text-[11px] font-bold uppercase tracking-wider text-secondary-200 border-b border-white/5">
               <div class="px-6 py-4">Div</div>
               <div class="px-6 py-4">Station Form</div>
               <div class="px-6 py-4">Station To</div>
@@ -64,7 +64,7 @@
               <div class="px-6 py-4">Actions</div>
             </div>
             <div class="divide-y divide-white/5 ">
-              <div *ngFor="let item of freightData; let i = index" class="freight-grid grid hover:bg-white/5 transition-colors group items-center">
+              <div *ngFor="let item of freightData; let i = index" class="freight-grid grid hover:bg-primary-500/[0.05] transition-colors group items-center">
                 <div class="px-6 py-3 text-sm text-secondary-200 tracking-wider">{{item.div}}</div>
                 <div class="px-6 py-3 text-sm text-secondary-200 tracking-wider">{{item.stationFrom}}</div>
                 <div class="px-6 py-3 text-sm text-secondary-200 tracking-wider">{{item.stationTo}}</div>
@@ -74,10 +74,10 @@
                 <div class="px-6 py-3 text-sm text-emerald-400 tracking-wider font-semibold">₹{{item.totalFreight | number}}</div>
                 <div class="px-6 py-3 text-right">
                   <div class="flex items-center gap-2">
-                    <button (click)="editFreight(item, i)" class="w-8 h-8 flex items-center justify-center rounded-lg bg-secondary-900 text-secondary-400 hover:text-primary-400 transition-all">
+                    <button (click)="editFreight(item, i)" class="w-8 h-8 flex items-center justify-center rounded-lg bg-secondary-900 text-secondary-400 hover:text-primary-400 hover:bg-primary-500/10 transition-all">
                       <i class="fa-regular fa-pencil"></i>
                     </button>
-                    <button (click)="deleteFreight(i)" class="w-8 h-8 flex items-center justify-center rounded-lg bg-secondary-900 text-secondary-400 hover:text-red-400 transition-all">
+                    <button (click)="deleteFreight(i)" class="w-8 h-8 flex items-center justify-center rounded-lg bg-secondary-900 text-secondary-400 hover:text-red-400 hover:bg-red-500/10 transition-all">
                       <i class="fa-regular fa-trash"></i>
                     </button>
                   </div>

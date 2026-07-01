@@ -107,7 +107,7 @@ export class CateringAnalyticsComponent implements AfterViewInit, OnDestroy {
       series: [{
         name: 'Revenue %',
         data: [
-          { name: 'Food Plaza',   y: 32, color: '#2563EB' },
+          { name: 'Food Plaza',   y: 32, color: '#135BEC' },
           { name: 'Jan Ahaar',    y: 24, color: '#10B981' },
           { name: 'Refresh Room', y: 18, color: '#F59E0B' },
           { name: 'Book Stall',   y: 12, color: '#8B5CF6' },
@@ -133,7 +133,7 @@ export class CateringAnalyticsComponent implements AfterViewInit, OnDestroy {
       series: [{
         name: 'Revenue %',
         data: [
-          { name: 'Veg Meals',   y: 36, color: '#2563EB' },
+          { name: 'Veg Meals',   y: 36, color: '#135BEC' },
           { name: 'Non-Veg',     y: 22, color: '#10B981' },
           { name: 'Beverages',   y: 18, color: '#F59E0B' },
           { name: 'Snacks',      y: 14, color: '#8B5CF6' },
@@ -163,7 +163,7 @@ export class CateringAnalyticsComponent implements AfterViewInit, OnDestroy {
         data: [9.8, 10.4, 11.2, 12.6, 12.1, 11.9, 13.2, 14.1, 13.7, 12.4, 11.8, 12.9].map(v => Number((v * m).toFixed(1))),
         color: {
           linearGradient: { x1: 0, y1: 0, x2: 0, y2: 1 },
-          stops: [[0, '#2563EB'], [1, '#1e3a8a']]
+          stops: [[0, '#135BEC'], [1, '#1e3a8a']]
         }
       }],
       tooltip: { ...t.tooltip, valueSuffix: ' Cr.' }

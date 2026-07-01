@@ -1,0 +1,114 @@
+<div class="flex flex-col bg-dark-500 text-white overflow-hidden border border-gray-800 shadow-2xl shadow-black/40 rounded-[28px] ring-1 ring-white/[0.04]">
+    <!-- Modal Header -->
+    <div class="px-6 py-4 bg-gray-900 border-b border-white/5 flex items-center justify-between">
+        <div>
+            <h3 class="text-xl font-bold text-white">{{isEdit ? 'Edit Pay & Park Record' : 'New Pay & Park Record'}}</h3>
+            <p class="text-sm text-secondary-200">Manage parking licensee contracts and revenue.</p>
+        </div>
+        <button (click)="close()" class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-red-500/10 text-secondary-200 hover:text-red-500 transition-all">
+            <i class="fa-regular fa-times text-lg"></i>
+        </button>
+    </div>
+
+    <!-- Modal Content -->
+    <div class="px-6 py-4 space-y-6 max-h-[70vh] overflow-y-auto custom-scrollbar">
+        <div class="grid grid-cols-2 gap-6 mb-2">
+
+            <!-- Licensee Name -->
+            <div class="col-span-2">
+                <label class="form-label">Licensee Name <span class="text-red-500">*</span></label>
+                <mat-form-field appearance="fill" class="w-full" color="primary">
+                    <input matInput type="text" [(ngModel)]="newRecord.licenseeName" placeholder="e.g. Ahmedabad Parking Solutions">
+                </mat-form-field>
+            </div>
+
+            <!-- Station -->
+            <div>
+                <label class="form-label">Station <span class="text-red-500">*</span></label>
+                <mat-form-field appearance="fill" class="w-full" color="primary">
+                    <mat-select [(ngModel)]="newRecord.station" placeholder="Select Station">
+                        <mat-option value="Ahmedabad (ADI)">Ahmedabad (ADI)</mat-option>
+                        <mat-option value="Vadodara (BRC)">Vadodara (BRC)</mat-option>
+                        <mat-option value="Surat (ST)">Surat (ST)</mat-option>
+                        <mat-option value="Rajkot (RJT)">Rajkot (RJT)</mat-option>
+                        <mat-option value="Anand (ANND)">Anand (ANND)</mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </div>
+
+            <!-- Location / Zone -->
+            <div>
+                <label class="form-label">Location / Zone</label>
+                <mat-form-field appearance="fill" class="w-full" color="primary">
+                    <input matInput type="text" [(ngModel)]="newRecord.location" placeholder="e.g. Circulating Area - Gate 1">
+                </mat-form-field>
+            </div>
+
+            <!-- Vehicle Capacity -->
+            <div>
+                <label class="form-label">Vehicle Capacity</label>
+                <mat-form-field appearance="fill" class="w-full" color="primary">
+                    <input matInput type="number" [(ngModel)]="newRecord.vehicleCapacity" placeholder="0">
+                </mat-form-field>
+            </div>
+
+            <!-- Status -->
+            <div>
+                <label class="form-label">Status</label>
+                <mat-form-field appearance="fill" class="w-full" color="primary">
+                    <mat-select [(ngModel)]="newRecord.status" placeholder="Select Status">
+                        <mat-option value="Active">Active</mat-option>
+                        <mat-option value="Under Renewal">Under Renewal</mat-option>
+                        <mat-option value="Expired">Expired</mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </div>
+
+            <!-- Contract Start -->
+            <div>
+                <label class="form-label">Contract Start</label>
+                <mat-form-field appearance="fill" class="w-full" color="primary">
+                    <input matInput [matDatepicker]="startPicker" [(ngModel)]="newRecord.contractStart" placeholder="Choose a date">
+                    <mat-datepicker-toggle matIconSuffix [for]="startPicker"></mat-datepicker-toggle>
+                    <mat-datepicker #startPicker></mat-datepicker>
+                </mat-form-field>
+            </div>
+
+            <!-- Contract End -->
+            <div>
+                <label class="form-label">Contract End</label>
+                <mat-form-field appearance="fill" class="w-full" color="primary">
+                    <input matInput [matDatepicker]="endPicker" [(ngModel)]="newRecord.contractEnd" placeholder="Choose a date">
+                    <mat-datepicker-toggle matIconSuffix [for]="endPicker"></mat-datepicker-toggle>
+                    <mat-datepicker #endPicker></mat-datepicker>
+                </mat-form-field>
+            </div>
+
+            <!-- Annual License Fee -->
+            <div>
+                <label class="form-label">Annual License Fee (₹) <span class="text-red-500">*</span></label>
+                <mat-form-field appearance="fill" class="w-full" color="primary">
+                    <input matInput type="number" [(ngModel)]="newRecord.annualLicenseFee" placeholder="0">
+                </mat-form-field>
+            </div>
+
+            <!-- Amount Received -->
+            <div>
+                <label class="form-label">Amount Received (₹)</label>
+                <mat-form-field appearance="fill" class="w-full" color="primary">
+                    <input matInput type="number" [(ngModel)]="newRecord.amountReceived" placeholder="0">
+                </mat-form-field>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Footer -->
+    <div class="px-6 py-4 text-sm bg-gray-900 border-t border-white/5 flex items-center gap-4">
+        <button (click)="close()" class="w-1/2 py-3 bg-gray-800 hover:bg-gray-800/70 text-white rounded-xl font-semibold tracking-widest transition-all border border-white/5">
+            Cancel
+        </button>
+        <button (click)="save()" class="w-1/2 py-3 btn-brand rounded-xl font-semibold tracking-widest transition-all uppercase">
+            <i class="fa-regular fa-floppy-disk mr-1"></i> {{isEdit ? 'Update Record' : 'Save Record'}}
+        </button>
+    </div>
+</div>

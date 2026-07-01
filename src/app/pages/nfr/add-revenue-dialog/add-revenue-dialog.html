@@ -1,0 +1,92 @@
+<div class="flex flex-col bg-dark-500 text-white overflow-hidden border border-gray-800 shadow-2xl shadow-black/40 rounded-[28px] ring-1 ring-white/[0.04]">
+    <!-- Modal Header -->
+    <div class="px-6 py-4 bg-gray-900 border-b border-white/5 flex items-center justify-between">
+        <h3 class="text-xl font-bold text-white">{{isEdit ? 'Edit MCR Revenue Entry' : 'New MCR Revenue Entry'}}</h3>
+        <button (click)="close()" class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-red-500/10 text-secondary-200 hover:text-red-500 transition-all">
+            <i class="fa-regular fa-times text-lg"></i>
+        </button>
+    </div>
+
+    <!-- Modal Content -->
+    <div class="px-6 py-4 space-y-6 max-h-[70vh] overflow-y-auto custom-scrollbar">
+        <div class="grid grid-cols-2 gap-6 mb-2">
+
+            <div>
+                <label class="form-label">Licensee (Customer) <span class="text-red-500">*</span></label>
+                <mat-form-field appearance="fill" class="w-full" color="primary">
+                    <mat-select [(ngModel)]="newRevenue.licenseeName" placeholder="Select Licensee (Cust...)">
+                        <mat-option value="OOH Advertising Pvt Ltd">OOH Advertising Pvt Ltd</mat-option>
+                        <mat-option value="Skyline Media Solutions">Skyline Media Solutions</mat-option>
+                        <mat-option value="Western Kiosk Enterprises">Western Kiosk Enterprises</mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </div>
+
+            <div>
+                <label class="form-label">Tender Detail</label>
+                <mat-form-field appearance="fill" class="w-full" color="primary">
+                    <input matInput type="text" [(ngModel)]="newRevenue.tenderDetail" placeholder="e.g. Advt Board">
+                </mat-form-field>
+            </div>
+
+            <div>
+                <label class="form-label">Revenue Amount (₹) <span class="text-red-500">*</span></label>
+                <mat-form-field appearance="fill" class="w-full" color="primary">
+                    <input matInput type="number" [(ngModel)]="newRevenue.revenueAmount" placeholder="0">
+                </mat-form-field>
+            </div>
+
+            <div>
+                <label class="form-label">Transaction Number <span class="text-red-500">*</span></label>
+                <mat-form-field appearance="fill" class="w-full" color="primary">
+                    <input matInput type="text" [(ngModel)]="newRevenue.transactionNumber" placeholder="e.g. ES25F...">
+                </mat-form-field>
+            </div>
+
+            <div>
+                <label class="form-label">Payment Date <span class="text-red-500">*</span></label>
+                <mat-form-field appearance="fill" class="w-full" color="primary">
+                    <input matInput [matDatepicker]="paymentDatePicker" [(ngModel)]="newRevenue.paymentDate" placeholder="dd mm yyyy">
+                    <mat-datepicker-toggle matIconSuffix [for]="paymentDatePicker"></mat-datepicker-toggle>
+                    <mat-datepicker #paymentDatePicker></mat-datepicker>
+                </mat-form-field>
+            </div>
+
+            <div>
+                <label class="form-label">Revenue Month <span class="text-red-500">*</span></label>
+                <mat-form-field appearance="fill" class="w-full" color="primary">
+                    <input matInput type="text" [(ngModel)]="newRevenue.revenueMonth" placeholder="e.g. July, 2026">
+                </mat-form-field>
+            </div>
+
+            <div>
+                <label class="form-label">Payment Mode</label>
+                <mat-form-field appearance="fill" class="w-full" color="primary">
+                    <mat-select [(ngModel)]="newRevenue.paymentMode" placeholder="Select Payment Mode">
+                        <mat-option value="IREPS">IREPS</mat-option>
+                        <mat-option value="NEFT">NEFT</mat-option>
+                        <mat-option value="Cheque">Cheque</mat-option>
+                        <mat-option value="Cash">Cash</mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </div>
+
+            <div>
+                <label class="form-label">Account Allocation</label>
+                <mat-form-field appearance="fill" class="w-full" color="primary">
+                    <input matInput type="text" [(ngModel)]="newRevenue.accountAllocation" placeholder="e.g. Z- 613-OOH">
+                </mat-form-field>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Footer -->
+    <div class="px-6 py-4 text-sm bg-gray-900 border-t border-white/5 flex items-center justify-end gap-4">
+        <button (click)="close()" class="px-6 py-3 bg-gray-800 hover:bg-gray-800/70 text-white rounded-xl font-semibold tracking-widest transition-all border border-white/5">
+            Cancel
+        </button>
+        <button (click)="save()" class="px-6 py-3 btn-brand rounded-xl font-semibold tracking-widest transition-all uppercase flex items-center gap-2">
+            <i class="fa-regular fa-floppy-disk"></i> {{isEdit ? 'Update Record' : 'Save Record'}}
+        </button>
+    </div>
+</div>

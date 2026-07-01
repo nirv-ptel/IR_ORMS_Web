@@ -1,0 +1,88 @@
+<div class="flex flex-col bg-dark-500 text-white overflow-hidden border border-gray-800 shadow-2xl shadow-black/40 rounded-[28px] ring-1 ring-white/[0.04]">
+    <!-- Modal Header -->
+    <div class="px-6 py-4 bg-gray-900 border-b border-white/5 flex items-center justify-between">
+        <h3 class="text-xl font-bold text-white">{{isEdit ? 'Edit Customer' : 'New Customer'}}</h3>
+        <button (click)="close()" class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-red-500/10 text-secondary-200 hover:text-red-500 transition-all">
+            <i class="fa-regular fa-times text-lg"></i>
+        </button>
+    </div>
+
+    <!-- Modal Content -->
+    <div class="px-6 py-4 space-y-6 max-h-[70vh] overflow-y-auto custom-scrollbar">
+        <div class="grid grid-cols-2 gap-6">
+            <div>
+                <label class="form-label">Customer Name <span class="text-red-500">*</span></label>
+                <mat-form-field appearance="fill" class="w-full" color="primary">
+                    <input matInput type="text" [(ngModel)]="newCustomer.name" placeholder="e.g. ADANI WILMAR LTD">
+                </mat-form-field>
+            </div>
+            <div>
+                <label class="form-label">GSTIN</label>
+                <mat-form-field appearance="fill" class="w-full" color="primary">
+                    <input matInput type="text" [(ngModel)]="newCustomer.gstin" placeholder="e.g. 24AAB...">
+                </mat-form-field>
+            </div>
+        </div>
+
+        <div>
+            <label class="form-label">Address</label>
+            <mat-form-field appearance="fill" class="w-full" color="primary">
+                <input matInput type="text" [(ngModel)]="newCustomer.address" placeholder="Full address">
+            </mat-form-field>
+        </div>
+
+        <div class="h-px bg-white/5"></div>
+
+        <!-- Contact Details -->
+        <div class="flex items-center justify-between">
+            <span class="section-label text-[11px] font-bold uppercase tracking-widest text-secondary-300">Contact Details</span>
+            <button (click)="addContact()" type="button"
+                class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary-500/10 hover:bg-primary-500/20 text-primary-400 text-xs font-bold uppercase tracking-wide transition-all">
+                <i class="fa-regular fa-plus"></i> Add Contact
+            </button>
+        </div>
+
+        <div class="space-y-4">
+            <div *ngFor="let contact of newCustomer.contacts; let i = index"
+                class="p-4 rounded-2xl bg-secondary-900/40 border border-white/5 relative">
+                <div class="flex items-center justify-between mb-3">
+                    <span class="text-[11px] font-bold uppercase tracking-widest text-primary-400">Contact #{{i + 1}}</span>
+                    <button *ngIf="newCustomer.contacts.length > 1" (click)="removeContact(i)" type="button"
+                        class="w-6 h-6 flex items-center justify-center rounded-md text-secondary-500 hover:text-red-400 hover:bg-red-500/10 transition-all">
+                        <i class="fa-regular fa-trash text-xs"></i>
+                    </button>
+                </div>
+                <div class="grid grid-cols-3 gap-4">
+                    <div>
+                        <label class="form-label">Contact Person</label>
+                        <mat-form-field appearance="fill" class="w-full" color="primary">
+                            <input matInput type="text" [(ngModel)]="contact.contactPerson" placeholder="Name">
+                        </mat-form-field>
+                    </div>
+                    <div>
+                        <label class="form-label">Mobile</label>
+                        <mat-form-field appearance="fill" class="w-full" color="primary">
+                            <input matInput type="text" [(ngModel)]="contact.mobile" placeholder="Number">
+                        </mat-form-field>
+                    </div>
+                    <div>
+                        <label class="form-label">Email</label>
+                        <mat-form-field appearance="fill" class="w-full" color="primary">
+                            <input matInput type="email" [(ngModel)]="contact.email" placeholder="email@example.com">
+                        </mat-form-field>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Footer -->
+    <div class="px-6 py-4 text-sm bg-gray-900 border-t border-white/5 flex items-center justify-end gap-4">
+        <button (click)="close()" class="px-6 py-3 bg-gray-800 hover:bg-gray-800/70 text-white rounded-xl font-semibold tracking-widest transition-all border border-white/5">
+            Cancel
+        </button>
+        <button (click)="save()" class="px-6 py-3 btn-brand rounded-xl font-semibold tracking-widest transition-all uppercase flex items-center gap-2">
+            <i class="fa-regular fa-floppy-disk"></i> {{isEdit ? 'Update Customer' : 'Save Customer'}}
+        </button>
+    </div>
+</div>

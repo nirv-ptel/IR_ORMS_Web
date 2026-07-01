@@ -1,6 +1,6 @@
-<div class="flex flex-col bg-dark-500 text-white overflow-hidden border border-gray-800 shadow-2xl rounded-[30px]">
+<div class="flex flex-col bg-dark-500 text-white overflow-hidden border border-gray-800 shadow-2xl shadow-black/40 rounded-[28px] ring-1 ring-white/[0.04]">
   <!-- Modal Header -->
-  <div class="px-6 py-3 bg-gray-900 border-b border-gray-800 flex items-center justify-between">
+  <div class="px-6 py-4 bg-gray-900 border-b border-white/5 flex items-center justify-between">
     <div>
       <h3 class="text-xl font-bold text-white">{{isEdit ? 'Edit Parcel Entry' : 'Create New Parcel Entry'}}</h3>
       <p class="text-sm text-secondary-200">Record a new parcel shipment record.</p>
@@ -16,16 +16,16 @@
     <div class="grid grid-cols-2 gap-x-6 gap-y-2">
       <!-- Name -->
       <div class="col-span-2">
-        <label class="text-sm text-secondary-200 tracking-widest pl-1 font-medium italic">Parcel Name / Consignment
+        <label class="form-label">Parcel Name / Consignment
           <span class="text-red-500">*</span></label>
         <mat-form-field appearance="fill" class="w-full" color="primary">
-          <input matInput type="text" [(ngModel)]="newParcel.name" placeholder="Enter parcel name" class="text-white">
+          <input matInput type="text" [(ngModel)]="newParcel.name" placeholder="Enter parcel name">
         </mat-form-field>
       </div>
 
       <!-- Revenue -->
       <div>
-        <label class="text-sm text-secondary-200 tracking-widest pl-1 font-medium italic">Revenue (In Cr.) <span
+        <label class="form-label">Revenue (In Cr.) <span
             class="text-red-500">*</span></label>
         <mat-form-field appearance="fill" class="w-full" color="primary">
           <span matPrefix class="text-secondary-400 mr-1">₹</span>
@@ -35,7 +35,7 @@
 
       <!-- Weight -->
       <div>
-        <label class="text-sm text-secondary-200 tracking-widest pl-1 font-medium italic">Weight (In Tonnes) <span
+        <label class="form-label">Weight (In Tonnes) <span
             class="text-red-500">*</span></label>
         <mat-form-field appearance="fill" class="w-full" color="primary">
           <input matInput type="number" [(ngModel)]="newParcel.weight" placeholder="0.00" class="text-white font-bold">
@@ -44,7 +44,7 @@
 
       <!-- Package Count -->
       <div>
-        <label class="text-sm text-secondary-200 tracking-widest pl-1 font-medium italic">Package (In Lakh) <span
+        <label class="form-label">Package (In Lakh) <span
             class="text-red-500">*</span></label>
         <mat-form-field appearance="fill" class="w-full" color="primary">
           <input matInput type="number" [(ngModel)]="newParcel.package" placeholder="0.00" class="text-white font-bold">
@@ -53,10 +53,10 @@
 
       <!-- Select Date -->
       <div>
-        <label class="text-sm text-secondary-200 tracking-widest pl-1 font-medium italic">Select Date <span
+        <label class="form-label">Select Date <span
             class="text-red-500">*</span></label>
         <mat-form-field appearance="fill" class="w-full" color="primary">
-          <input matInput [matDatepicker]="picker" [(ngModel)]="newParcel.date" placeholder="Choose a date" class="text-white">
+          <input matInput [matDatepicker]="picker" [(ngModel)]="newParcel.date" placeholder="Choose a date">
           <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
           <mat-datepicker #picker></mat-datepicker>
         </mat-form-field>
@@ -64,7 +64,7 @@
 
       <!-- Item Type -->
       <div>
-        <label class="text-sm text-secondary-200 tracking-widest pl-1 font-medium italic">Item Type <span
+        <label class="form-label">Item Type <span
             class="text-red-500">*</span></label>
         <mat-form-field appearance="fill" class="w-full" color="primary">
           <mat-select [(ngModel)]="newParcel.items" placeholder="Select Item Type">
@@ -78,7 +78,7 @@
 
       <!-- Station -->
       <div>
-        <label class="text-sm text-secondary-200 tracking-widest pl-1 font-medium italic">Station <span
+        <label class="form-label">Station <span
             class="text-red-500">*</span></label>
         <mat-form-field appearance="fill" class="w-full" color="primary">
           <mat-select [(ngModel)]="newParcel.station" placeholder="Select Station">
@@ -95,11 +95,11 @@
   <!-- Modal Footer -->
   <div class="px-6 py-3 bg-gray-900 border-t border-gray-800 flex items-center gap-4">
     <button (click)="close()"
-      class="w-1/2 py-3 bg-gray-800 hover:bg-gray-800/70 text-white rounded-xl font-semibold tracking-widest transition-all">
+      class="w-1/2 py-3 bg-gray-800 hover:bg-gray-800/70 text-white rounded-xl font-semibold tracking-widest transition-all border border-white/5">
       Cancel
     </button>
     <button (click)="save()"
-      class="w-1/2 py-3 bg-primary-500 hover:bg-primary-600 text-white rounded-xl font-semibold tracking-widest shadow-[0_0_20px_rgba(37,99,235,0.4)] transition-all uppercase">
+      class="w-1/2 py-3 btn-brand rounded-xl font-semibold tracking-widest transition-all uppercase">
       Create Entry
     </button>
   </div>

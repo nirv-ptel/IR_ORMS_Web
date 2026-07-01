@@ -1,0 +1,190 @@
+<div>
+  <!-- Tabs Navigation -->
+  <div class="relative">
+    <mat-tab-group class="custom-tabs relative" animationDuration="0ms">
+
+      <!-- ═══════════════ Bidding Position Tab ═══════════════ -->
+      <mat-tab class="grow-0" label="Bidding Position">
+        <div class="flex items-center justify-between mb-20">
+          <div class="space-y-1">
+            <h2 class="text-3xl font-bold tracking-tight" style="color: var(--text-primary)">Bidding Position</h2>
+            <p class="text-secondary-400 text-sm font-medium">Non-Fare Revenue licensee bidding &amp; contract positions.</p>
+          </div>
+          <div class="flex items-center justify-end gap-4">
+            <button class="flex items-center gap-2 px-4 py-2 bg-secondary-900 hover:bg-secondary-800 text-white rounded-xl font-semibold transition-all">
+              <i class="fa-regular fa-upload"></i>
+              <span>Bulk Upload</span>
+            </button>
+            <button (click)="openAddBiddingDialog()"
+              class="flex items-center gap-2 px-5 py-2.5 btn-brand rounded-xl font-semibold transition-all">
+              <i class="fa-regular fa-plus"></i>
+              <span>New Bidding Position</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="pt-4">
+          <div class="bg-dark-600 border border-secondary-800/60 rounded-2xl overflow-hidden shadow-xl shadow-black/20 backdrop-blur-xl ring-1 ring-white/[0.03]">
+            <div class="w-full text-left overflow-auto scrollbar-thin relative h-[calc(100vh_-_230px)]">
+              <div class="min-w-max">
+                <div class="bidding-grid grid z-10 sticky top-0 bg-gradient-to-r from-primary-900/30 via-gray-900 to-gray-900 text-[11px] font-bold uppercase tracking-wider text-secondary-200 border-b border-white/5">
+                  <div class="px-6 py-4">Licensee</div>
+                  <div class="px-6 py-4">Work Name</div>
+                  <div class="px-6 py-4">Station</div>
+                  <div class="px-6 py-4">Status</div>
+                  <div class="px-6 py-4">Yearly License Fee</div>
+                  <div class="px-6 py-4">Expiry Date</div>
+                  <div class="px-6 py-4">Actions</div>
+                </div>
+                <div class="divide-y divide-white/5">
+                  <div *ngFor="let b of biddingPositions; let i = index" class="bidding-grid grid hover:bg-primary-500/[0.05] transition-colors group items-center">
+                    <div class="px-6 py-3 text-sm font-semibold text-white">{{b.licenseeName}}</div>
+                    <div class="px-6 py-3 text-sm text-secondary-200">{{b.workName}}</div>
+                    <div class="px-6 py-3 text-sm text-secondary-200">{{b.station}}</div>
+                    <div class="px-6 py-3">
+                      <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase border" [ngClass]="statusClass(b.status)">{{b.status}}</span>
+                    </div>
+                    <div class="px-6 py-3 text-sm text-emerald-400 font-semibold">₹{{b.yearlyLicenseFee | number}}</div>
+                    <div class="px-6 py-3 text-sm text-secondary-200">{{b.expiryDate}}</div>
+                    <div class="px-6 py-3 text-right">
+                      <div class="flex items-center gap-2">
+                        <button (click)="editBidding(b, i)" class="w-8 h-8 flex items-center justify-center rounded-lg bg-secondary-900 text-secondary-400 hover:text-primary-400 hover:bg-primary-500/10 transition-all">
+                          <i class="fa-regular fa-pencil"></i>
+                        </button>
+                        <button (click)="deleteBidding(i)" class="w-8 h-8 flex items-center justify-center rounded-lg bg-secondary-900 text-secondary-400 hover:text-red-400 hover:bg-red-500/10 transition-all">
+                          <i class="fa-regular fa-trash"></i>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <app-pagination *ngIf="biddingPagination" [paginationState]="biddingPagination" (pageChange)="onBiddingPageChange($event)" (pageSizeChange)="onBiddingPageSizeChange($event)"></app-pagination>
+          </div>
+        </div>
+      </mat-tab>
+
+      <!-- ═══════════════ Revenue Tab ═══════════════ -->
+      <mat-tab class="grow-0" label="Revenue">
+        <div class="flex items-center justify-between mb-20">
+          <div class="space-y-1">
+            <h2 class="text-3xl font-bold tracking-tight" style="color: var(--text-primary)">MCR Revenue Entries</h2>
+            <p class="text-secondary-400 text-sm font-medium">Track non-fare revenue collections and payment transactions.</p>
+          </div>
+          <div class="flex items-center justify-end gap-4">
+            <button class="flex items-center gap-2 px-4 py-2 bg-secondary-900 hover:bg-secondary-800 text-white rounded-xl font-semibold transition-all">
+              <i class="fa-regular fa-upload"></i>
+              <span>Bulk Upload</span>
+            </button>
+            <button (click)="openAddRevenueDialog()"
+              class="flex items-center gap-2 px-5 py-2.5 btn-brand rounded-xl font-semibold transition-all">
+              <i class="fa-regular fa-plus"></i>
+              <span>New Revenue Entry</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="pt-4">
+          <div class="bg-dark-600 border border-secondary-800/60 rounded-2xl overflow-hidden shadow-xl shadow-black/20 backdrop-blur-xl ring-1 ring-white/[0.03]">
+            <div class="w-full text-left overflow-auto scrollbar-thin relative h-[calc(100vh_-_230px)]">
+              <div class="min-w-max">
+                <div class="revenue-grid grid z-10 sticky top-0 bg-gradient-to-r from-primary-900/30 via-gray-900 to-gray-900 text-[11px] font-bold uppercase tracking-wider text-secondary-200 border-b border-white/5">
+                  <div class="px-6 py-4">Licensee</div>
+                  <div class="px-6 py-4">Transaction Number</div>
+                  <div class="px-6 py-4">Revenue Amount</div>
+                  <div class="px-6 py-4">Payment Date</div>
+                  <div class="px-6 py-4">Revenue Month</div>
+                  <div class="px-6 py-4">Payment Mode</div>
+                  <div class="px-6 py-4">Actions</div>
+                </div>
+                <div class="divide-y divide-white/5">
+                  <div *ngFor="let r of revenueEntries; let i = index" class="revenue-grid grid hover:bg-primary-500/[0.05] transition-colors group items-center">
+                    <div class="px-6 py-3 text-sm font-semibold text-white">{{r.licenseeName}}</div>
+                    <div class="px-6 py-3 text-sm text-primary-400 font-semibold tracking-wider">{{r.transactionNumber}}</div>
+                    <div class="px-6 py-3 text-sm text-emerald-400 font-semibold">₹{{r.revenueAmount | number}}</div>
+                    <div class="px-6 py-3 text-sm text-secondary-200">{{r.paymentDate}}</div>
+                    <div class="px-6 py-3 text-sm text-secondary-200">{{r.revenueMonth}}</div>
+                    <div class="px-6 py-3">
+                      <span class="px-2.5 py-1 rounded bg-secondary-900 text-xs text-secondary-300 uppercase tracking-widest border border-white/5">{{r.paymentMode}}</span>
+                    </div>
+                    <div class="px-6 py-3 text-right">
+                      <div class="flex items-center gap-2">
+                        <button (click)="editRevenue(r, i)" class="w-8 h-8 flex items-center justify-center rounded-lg bg-secondary-900 text-secondary-400 hover:text-primary-400 hover:bg-primary-500/10 transition-all">
+                          <i class="fa-regular fa-pencil"></i>
+                        </button>
+                        <button (click)="deleteRevenue(i)" class="w-8 h-8 flex items-center justify-center rounded-lg bg-secondary-900 text-secondary-400 hover:text-red-400 hover:bg-red-500/10 transition-all">
+                          <i class="fa-regular fa-trash"></i>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <app-pagination *ngIf="revenuePagination" [paginationState]="revenuePagination" (pageChange)="onRevenuePageChange($event)" (pageSizeChange)="onRevenuePageSizeChange($event)"></app-pagination>
+          </div>
+        </div>
+      </mat-tab>
+
+      <!-- ═══════════════ Customers Tab ═══════════════ -->
+      <mat-tab class="grow-0" label="Customers">
+        <div class="flex items-center justify-between mb-20">
+          <div class="space-y-1">
+            <h2 class="text-3xl font-bold tracking-tight" style="color: var(--text-primary)">NFR Customers</h2>
+            <p class="text-secondary-400 text-sm font-medium">Manage and view all registered non-fare revenue licensee accounts.</p>
+          </div>
+          <div class="flex items-center justify-end gap-4">
+            <button class="flex items-center gap-2 px-4 py-2 bg-secondary-900 hover:bg-secondary-800 text-white rounded-xl font-semibold transition-all">
+              <i class="fa-regular fa-upload"></i>
+              <span>Bulk Upload</span>
+            </button>
+            <button (click)="openAddCustomerDialog()"
+              class="flex items-center gap-2 px-5 py-2.5 btn-brand rounded-xl font-semibold transition-all">
+              <i class="fa-regular fa-plus"></i>
+              <span>New Customer</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="pt-4">
+          <div class="bg-dark-600 border border-secondary-800/60 rounded-2xl overflow-hidden shadow-xl shadow-black/20 backdrop-blur-xl ring-1 ring-white/[0.03]">
+            <div class="w-full text-left overflow-auto scrollbar-thin relative h-[calc(100vh_-_230px)]">
+              <div class="min-w-max">
+                <div class="nfr-customer-grid grid z-10 sticky top-0 bg-gradient-to-r from-primary-900/30 via-gray-900 to-gray-900 text-[11px] font-bold uppercase tracking-wider text-secondary-200 border-b border-white/5">
+                  <div class="px-6 py-4">Customer Name</div>
+                  <div class="px-6 py-4">GSTIN</div>
+                  <div class="px-6 py-4">Address</div>
+                  <div class="px-6 py-4">Contact Person</div>
+                  <div class="px-6 py-4">Mobile</div>
+                  <div class="px-6 py-4">Actions</div>
+                </div>
+                <div class="divide-y divide-white/5">
+                  <div *ngFor="let c of customers; let i = index" class="nfr-customer-grid grid hover:bg-primary-500/[0.05] transition-colors group items-center">
+                    <div class="px-6 py-3 text-sm font-semibold text-white">{{c.name}}</div>
+                    <div class="px-6 py-3 text-sm text-secondary-200 tracking-wider uppercase">{{c.gstin}}</div>
+                    <div class="px-6 py-3 text-sm text-secondary-200">{{c.address}}</div>
+                    <div class="px-6 py-3 text-sm text-secondary-200">{{primaryContact(c).contactPerson}}</div>
+                    <div class="px-6 py-3 text-sm text-secondary-200">{{primaryContact(c).mobile}}</div>
+                    <div class="px-6 py-3 text-right">
+                      <div class="flex items-center gap-2">
+                        <button (click)="editCustomer(c, i)" class="w-8 h-8 flex items-center justify-center rounded-lg bg-secondary-900 text-secondary-400 hover:text-primary-400 hover:bg-primary-500/10 transition-all">
+                          <i class="fa-regular fa-pencil"></i>
+                        </button>
+                        <button (click)="deleteCustomer(i)" class="w-8 h-8 flex items-center justify-center rounded-lg bg-secondary-900 text-secondary-400 hover:text-red-400 hover:bg-red-500/10 transition-all">
+                          <i class="fa-regular fa-trash"></i>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <app-pagination *ngIf="customerPagination" [paginationState]="customerPagination" (pageChange)="onCustomerPageChange($event)" (pageSizeChange)="onCustomerPageSizeChange($event)"></app-pagination>
+          </div>
+        </div>
+      </mat-tab>
+
+    </mat-tab-group>
+  </div>
+</div>

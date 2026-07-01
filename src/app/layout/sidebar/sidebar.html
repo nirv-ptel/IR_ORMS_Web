@@ -1,70 +1,95 @@
-<div class="flex flex-col h-full overflow-hidden">
-  <div class="p-6 pb-2">
+<div class="flex flex-col h-full overflow-hidden relative">
+  <!-- Ambient brand glow -->
+  <div class="pointer-events-none absolute -top-24 -left-20 w-56 h-56 rounded-full bg-primary-500/10 blur-3xl"></div>
+  <div class="pointer-events-none absolute top-1/2 -right-16 w-40 h-40 rounded-full bg-accent-500/10 blur-3xl"></div>
+
+  <!-- Brand -->
+  <div class="p-6 pb-4 relative z-10">
     <div class="flex items-center gap-3">
-      <div class="bg-primary-600 rounded p-1.5 flex flex-shrink-0 items-center justify-center">
-        <i class="fa-regular fa-train text-white"></i>
+      <div class="bg-brand-gradient rounded-xl p-2 flex flex-shrink-0 items-center justify-center shadow-glow-primary">
+        <i class="fa-regular fa-train text-white text-base"></i>
       </div>
-      <div *ngIf="!(isCollapsed$ | async)" class="animate-in fade-in duration-300">
-        <h1 class="font-bold text-lg leading-tight" style="color: var(--text-primary)">IR-ORMS</h1>
-        <p class="text-xs text-secondary-400">Operations Portal</p>
+      <div *ngIf="!(isCollapsed$ | async)" class="animate-in fade-in duration-300 min-w-0">
+        <h1 class="font-extrabold text-lg leading-tight tracking-tight text-gradient-brand truncate">IR-ORMS</h1>
+        <p class="text-[11px] font-semibold tracking-widest uppercase text-secondary-400 truncate">Ahmedabad Commercial Dept</p>
       </div>
     </div>
   </div>
 
-  <nav class="flex-1 px-4 py-6 space-y-1 overflow-y-auto scrollbar-none">
-    <a routerLink="/dashboard" routerLinkActive="bg-primary-600 !text-white" [routerLinkActiveOptions]="{exact: true}"
-      class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all duration-300 cursor-pointer group"
+  <div class="h-px mx-4 bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+
+  <nav class="flex-1 px-4 py-5 space-y-1 overflow-y-auto scrollbar-none relative z-10">
+    <a routerLink="/dashboard" routerLinkActive="nav-active" [routerLinkActiveOptions]="{exact: true}"
+      class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-300 cursor-pointer group relative"
       style="color: var(--text-secondary)">
       <i class="fa-regular fa-th-large w-5 flex-shrink-0 text-center group-hover:text-primary-400"></i>
       <span *ngIf="!(isCollapsed$ | async)"
         class="text-sm font-medium group-hover:text-primary-400 truncate animate-in slide-in-from-left-2 duration-300">Dashboard</span>
     </a>
 
-    <a routerLink="/catering" routerLinkActive="bg-primary-600 !text-white"
-      class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all duration-300 cursor-pointer group"
+    <a routerLink="/catering" routerLinkActive="nav-active"
+      class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-300 cursor-pointer group relative"
       style="color: var(--text-secondary)">
       <i class="fa-regular fa-cutlery w-5 flex-shrink-0 text-center group-hover:text-primary-400"></i>
       <span *ngIf="!(isCollapsed$ | async)"
         class="text-sm font-medium group-hover:text-primary-400 truncate animate-in slide-in-from-left-2 duration-300">Catering</span>
     </a>
 
-    <a routerLink="/task" routerLinkActive="bg-primary-600 !text-white"
-      class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all duration-300 cursor-pointer group"
+    <a routerLink="/task" routerLinkActive="nav-active"
+      class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-300 cursor-pointer group relative"
       style="color: var(--text-secondary)">
       <i class="fa-regular fa-tasks w-5 flex-shrink-0 text-center group-hover:text-primary-400"></i>
       <span *ngIf="!(isCollapsed$ | async)"
         class="text-sm font-medium group-hover:text-primary-400 truncate animate-in slide-in-from-left-2 duration-300">Task</span>
     </a>
 
-    <a routerLink="/freight" routerLinkActive="bg-primary-600 !text-white"
-      class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all duration-300 cursor-pointer group"
+    <a routerLink="/freight" routerLinkActive="nav-active"
+      class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-300 cursor-pointer group relative"
       style="color: var(--text-secondary)">
       <i class="fa-regular fa-truck w-5 flex-shrink-0 text-center group-hover:text-primary-400"></i>
       <span *ngIf="!(isCollapsed$ | async)"
         class="text-sm font-medium group-hover:text-primary-400 truncate animate-in slide-in-from-left-2 duration-300">Freight</span>
     </a>
 
-    <a routerLink="/coaching" routerLinkActive="bg-primary-600 !text-white"
-      class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all duration-300 cursor-pointer group"
+    <a routerLink="/coaching" routerLinkActive="nav-active"
+      class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-300 cursor-pointer group relative"
       style="color: var(--text-secondary)">
       <i class="fa-regular fa-users w-5 flex-shrink-0 text-center group-hover:text-primary-400"></i>
       <span *ngIf="!(isCollapsed$ | async)"
         class="text-sm font-medium group-hover:text-primary-400 truncate animate-in slide-in-from-left-2 duration-300">Coaching</span>
     </a>
 
-    <a routerLink="/parcel" routerLinkActive="bg-primary-600 !text-white"
-      class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all duration-300 cursor-pointer group"
+    <a routerLink="/parcel" routerLinkActive="nav-active"
+      class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-300 cursor-pointer group relative"
       style="color: var(--text-secondary)">
       <i class="fa-regular fa-box w-5 flex-shrink-0 text-center group-hover:text-primary-400"></i>
       <span *ngIf="!(isCollapsed$ | async)"
         class="text-sm font-medium group-hover:text-primary-400 truncate animate-in slide-in-from-left-2 duration-300">Parcel</span>
     </a>
 
-    <div *ngIf="!(isCollapsed$ | async)"
-      class="pt-3 pb-1 px-3 text-[10px] font-bold tracking-widest uppercase text-secondary-500">Analytics</div>
+    <a routerLink="/pay-park" routerLinkActive="nav-active"
+      class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-300 cursor-pointer group relative"
+      style="color: var(--text-secondary)">
+      <i class="fa-regular fa-square-parking w-5 flex-shrink-0 text-center group-hover:text-primary-400"></i>
+      <span *ngIf="!(isCollapsed$ | async)"
+        class="text-sm font-medium group-hover:text-primary-400 truncate animate-in slide-in-from-left-2 duration-300">Pay &amp; Park Management</span>
+    </a>
 
-    <a routerLink="/coaching-analytics" routerLinkActive="bg-primary-600 !text-white"
-      class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all duration-300 cursor-pointer group"
+    <a routerLink="/nfr" routerLinkActive="nav-active"
+      class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-300 cursor-pointer group relative"
+      style="color: var(--text-secondary)">
+      <i class="fa-regular fa-hand-holding-dollar w-5 flex-shrink-0 text-center group-hover:text-primary-400"></i>
+      <span *ngIf="!(isCollapsed$ | async)"
+        class="text-sm font-medium group-hover:text-primary-400 truncate animate-in slide-in-from-left-2 duration-300">Non-Fare Revenue</span>
+    </a>
+
+    <div *ngIf="!(isCollapsed$ | async)"
+      class="pt-4 pb-1 px-3 text-[10px] font-bold tracking-widest uppercase text-accent-400/80 flex items-center gap-2">
+      <span class="w-4 h-px bg-accent-500/50"></span>Analytics
+    </div>
+
+    <a routerLink="/coaching-analytics" routerLinkActive="nav-active"
+      class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-300 cursor-pointer group relative"
       style="color: var(--text-secondary)">
       <i class="fa-regular fa-chart-line w-5 flex-shrink-0 text-center group-hover:text-primary-400"></i>
       <span *ngIf="!(isCollapsed$ | async)"
@@ -72,8 +97,8 @@
         Analytics</span>
     </a>
 
-    <a routerLink="/parcel-analytics" routerLinkActive="bg-primary-600 !text-white"
-      class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all duration-300 cursor-pointer group"
+    <a routerLink="/parcel-analytics" routerLinkActive="nav-active"
+      class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-300 cursor-pointer group relative"
       style="color: var(--text-secondary)">
       <i class="fa-regular fa-chart-pie w-5 flex-shrink-0 text-center group-hover:text-primary-400"></i>
       <span *ngIf="!(isCollapsed$ | async)"
@@ -81,8 +106,8 @@
         Analytics</span>
     </a>
 
-    <a routerLink="/freight-analytics" routerLinkActive="bg-primary-600 !text-white"
-      class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all duration-300 cursor-pointer group"
+    <a routerLink="/freight-analytics" routerLinkActive="nav-active"
+      class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-300 cursor-pointer group relative"
       style="color: var(--text-secondary)">
       <i class="fa-regular fa-chart-column w-5 flex-shrink-0 text-center group-hover:text-primary-400"></i>
       <span *ngIf="!(isCollapsed$ | async)"
@@ -90,8 +115,8 @@
         Analytics</span>
     </a>
 
-    <a routerLink="/catering-analytics" routerLinkActive="bg-primary-600 !text-white"
-      class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all duration-300 cursor-pointer group"
+    <a routerLink="/catering-analytics" routerLinkActive="nav-active"
+      class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-300 cursor-pointer group relative"
       style="color: var(--text-secondary)">
       <i class="fa-regular fa-chart-simple w-5 flex-shrink-0 text-center group-hover:text-primary-400"></i>
       <span *ngIf="!(isCollapsed$ | async)"
@@ -100,18 +125,20 @@
     </a>
 
     <div *ngIf="!(isCollapsed$ | async)"
-      class="pt-3 pb-1 px-3 text-[10px] font-bold tracking-widest uppercase text-secondary-500">System</div>
+      class="pt-4 pb-1 px-3 text-[10px] font-bold tracking-widest uppercase text-secondary-500 flex items-center gap-2">
+      <span class="w-4 h-px bg-secondary-700"></span>System
+    </div>
 
-    <a routerLink="/settings" routerLinkActive="bg-primary-600 !text-white"
-      class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all duration-300 cursor-pointer group"
+    <a routerLink="/settings" routerLinkActive="nav-active"
+      class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-300 cursor-pointer group relative"
       style="color: var(--text-secondary)">
       <i class="fa-regular fa-cog w-5 flex-shrink-0 text-center group-hover:text-primary-400"></i>
       <span *ngIf="!(isCollapsed$ | async)"
         class="text-sm font-medium group-hover:text-primary-400 truncate animate-in slide-in-from-left-2 duration-300">Settings</span>
     </a>
 
-    <a routerLink="/ticket-management" routerLinkActive="bg-primary-600 !text-white"
-      class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all duration-300 cursor-pointer group"
+    <a routerLink="/ticket-management" routerLinkActive="nav-active"
+      class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-300 cursor-pointer group relative"
       style="color: var(--text-secondary)">
       <i class="fa-regular fa-ticket w-5 flex-shrink-0 text-center group-hover:text-primary-400"></i>
       <span *ngIf="!(isCollapsed$ | async)"
@@ -120,9 +147,9 @@
     </a>
   </nav>
 
-  <div class="p-4 border-t" style="border-color: var(--divider)">
+  <div class="p-4 border-t relative z-10" style="border-color: var(--divider)">
     <button
-      class="flex items-center justify-center gap-2 w-full py-2.5 rounded-lg text-sm transition-all duration-300 overflow-hidden border"
+      class="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl text-sm transition-all duration-300 overflow-hidden border hover:border-red-500/30 hover:text-red-400"
       style="background: var(--surface2); border-color: var(--border); color: var(--text-muted)">
       <i class="fa-regular fa-sign-out flex-shrink-0"></i>
       <span *ngIf="!(isCollapsed$ | async)"

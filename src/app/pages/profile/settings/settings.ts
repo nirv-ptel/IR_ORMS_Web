@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MatTabsModule } from '@angular/material/tabs';
@@ -6,6 +6,11 @@ import { MatDialogModule, MatDialog } from '@angular/material/dialog';
 import { EditTargetDialogComponent } from './edit-target-dialog/edit-target-dialog';
 import { AddStationDialogComponent } from './add-station-dialog/add-station-dialog';
 
+import { MockDataService } from '../../../services/mock-data.service';
+import { CrudService } from '../../../services/crud.service';
+import { PaginationService, PaginationState } from '../../../services/pagination.service';
+import { PaginationComponent } from '../../../components/pagination/pagination.component';
+import { RevenueTarget, StationInfo } from '../../../models/settings.model';
 
 @Component({
   selector: 'app-settings',
@@ -14,7 +19,8 @@ import { AddStationDialogComponent } from './add-station-dialog/add-station-dial
     CommonModule,
     FormsModule,
     MatTabsModule,
-    MatDialogModule
+    MatDialogModule,
+    PaginationComponent
   ],
   templateUrl: './settings.html',
   styles: [`
@@ -31,26 +37,50 @@ import { AddStationDialogComponent } from './add-station-dialog/add-station-dial
     }
   `]
 })
+export class SettingsComponent implements OnInit {
+  constructor(
+    private dialog: MatDialog,
+    private mockDataService: MockDataService
+  ) { }
 
-export class SettingsComponent {
-  constructor(private dialog: MatDialog) { }
+  targets: RevenueTarget[] = [];
+  stations: StationInfo[] = [];
 
+  targetsPagination: PaginationState | null = null;
+  stationsPagination: PaginationState | null = null;
 
-  targets = [
-    { category: 'Freight', icon: 'fa-regular fa-box', iconBg: 'bg-blue-500/10 text-blue-400 border-blue-500', val: '₹ 500 Cr', date: 'Oct 12, 2023', perf: 75, perfColor: 'bg-emerald-500' },
-    { category: 'Parcel', icon: 'fa-regular fa-truck', iconBg: 'bg-indigo-500/10 text-indigo-400 border-indigo-500', val: '₹ 120 Cr', date: 'Oct 10, 2023', perf: 42, perfColor: 'bg-amber-500' },
-    { category: 'Pay & Park', icon: 'fa-solid fa-parking', iconBg: 'bg-amber-500/10 text-amber-500 border-amber-500', val: '₹ 45 Cr', date: 'Oct 05, 2023', perf: 60, perfColor: 'bg-blue-500' },
-    { category: 'Catering', icon: 'fa-regular fa-cutlery', iconBg: 'bg-pink-500/10 text-pink-400 border-pink-500', val: '₹ 85 Cr', date: 'Oct 08, 2023', perf: 88, perfColor: 'bg-emerald-500' },
-    { category: 'Coaching', icon: 'fa-regular fa-users', iconBg: 'bg-emerald-500/10 text-emerald-400 border-emerald-500', val: '₹ 210 Cr', date: 'Oct 11, 2023', perf: 54, perfColor: 'bg-blue-500' },
-  ];
+  private targetsCrud = new CrudService<RevenueTarget>();
+  private stationsCrud = new CrudService<StationInfo>();
+  private targetsPagination$ = new PaginationService<RevenueTarget>();
+  private stationsPagination$ = new PaginationService<StationInfo>();
 
-  stations = [
-    { code: 'ADI', city: 'Ahmedabad', state: 'Gujarat' },
-    { code: 'ST', city: 'Surat', state: 'Gujarat' },
-    { code: 'BRC', city: 'Vadodara', state: 'Gujarat' },
-    { code: 'BCT', city: 'Mumbai', state: 'Maharastra' },
-    { code: 'BVI', city: 'Borivali', state: 'Maharastra' }
-  ];
+  ngOnInit(): void {
+    const mockTargets = this.mockDataService.getRevenueTargets();
+    const mockStations = this.mockDataService.getStations();
+
+    this.targetsCrud.initializeData(mockTargets);
+    this.stationsCrud.initializeData(mockStations);
+
+    this.targetsPagination$.initialize(mockTargets, 8);
+    this.stationsPagination$.initialize(mockStations, 8);
+
+    this.targetsCrud.getData$().subscribe(data => this.targetsPagination$.updateData(data));
+    this.stationsCrud.getData$().subscribe(data => this.stationsPagination$.updateData(data));
+
+    this.targetsPagination$.getPaginatedData$().subscribe(result => {
+      this.targets = result.data;
+      this.targetsPagination = result.pagination;
+    });
+    this.stationsPagination$.getPaginatedData$().subscribe(result => {
+      this.stations = result.data;
+      this.stationsPagination = result.pagination;
+    });
+  }
+
+  onTargetsPageChange(page: number) { this.targetsPagination$.goToPage(page); }
+  onTargetsPageSizeChange(size: number) { this.targetsPagination$.setPageSize(size); }
+  onStationsPageChange(page: number) { this.stationsPagination$.goToPage(page); }
+  onStationsPageSizeChange(size: number) { this.stationsPagination$.setPageSize(size); }
 
   openModal(target?: any) {
     this.dialog.open(EditTargetDialogComponent, {
@@ -66,7 +96,7 @@ export class SettingsComponent {
       width: '600px',
       backdropClass: 'custom-backdrop',
       panelClass: 'custom-dialog-container'
-    });
+    }).afterClosed().subscribe(r => { if (r) this.stationsCrud.add(r); });
   }
 
 }

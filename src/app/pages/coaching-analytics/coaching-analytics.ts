@@ -101,7 +101,7 @@ export class CoachingAnalyticsComponent implements AfterViewInit, OnDestroy {
       yAxis: { ...t.yAxis, title: { text: 'Passengers (Lakh)', style: { color: '#64748b' } } },
       plotOptions: { column: { grouping: true, borderWidth: 0, borderRadius: 3 } },
       series: [
-        { name: 'Reserved',   data: [55, 35, 45, 65, 50].map(v => Math.round(v * m)), color: '#2563EB' },
+        { name: 'Reserved',   data: [55, 35, 45, 65, 50].map(v => Math.round(v * m)), color: '#135BEC' },
         { name: 'Unreserved', data: [30, 20, 25, 35, 30].map(v => Math.round(v * m)), color: '#1E40AF' }
       ],
       tooltip: { ...t.tooltip, valueSuffix: ' L' }
@@ -132,7 +132,7 @@ export class CoachingAnalyticsComponent implements AfterViewInit, OnDestroy {
       xAxis: { ...t.xAxis, categories: ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN'] },
       yAxis: { ...t.yAxis, title: { text: 'Passengers (Lakh)', style: { color: '#64748b' } } },
       series: [
-        { name: 'FY 2024-25', data: [20, 35, 30, 50, 65, 85].map(v => Math.round(v * m)), color: '#2563EB', marker: { radius: 4 } },
+        { name: 'FY 2024-25', data: [20, 35, 30, 50, 65, 85].map(v => Math.round(v * m)), color: '#135BEC', marker: { radius: 4 } },
         { name: 'FY 2023-24', data: [15, 18, 22, 28, 35, 45].map(v => Math.round(v * m)), color: '#64748B', dashStyle: 'ShortDash', marker: { radius: 4 } }
       ],
       tooltip: { ...t.tooltip, valueSuffix: ' L' }
@@ -153,7 +153,7 @@ export class CoachingAnalyticsComponent implements AfterViewInit, OnDestroy {
       series: [{
         name: 'Passengers %',
         data: [
-          { name: 'AC Classes', y: 52, color: '#2563EB' },
+          { name: 'AC Classes', y: 52, color: '#135BEC' },
           { name: 'Sleeper',    y: 28, color: '#1E40AF' },
           { name: 'General',    y: 15, color: '#64748B' },
           { name: 'Other',      y: 5,  color: '#94A3B8' }

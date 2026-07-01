@@ -1,0 +1,231 @@
+<div class="flex flex-col bg-dark-500 text-white overflow-hidden border border-gray-800 shadow-2xl shadow-black/40 rounded-[28px] ring-1 ring-white/[0.04]">
+    <!-- Modal Header -->
+    <div class="px-6 py-4 bg-gray-900 border-b border-white/5 flex items-center justify-between">
+        <h3 class="text-xl font-bold text-white">{{isEdit ? 'Edit Bidding Position' : 'New Bidding Position'}}</h3>
+        <button (click)="close()" class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-red-500/10 text-secondary-200 hover:text-red-500 transition-all">
+            <i class="fa-regular fa-times text-lg"></i>
+        </button>
+    </div>
+
+    <!-- Modal Content -->
+    <div class="px-6 py-5 space-y-6 max-h-[75vh] overflow-y-auto custom-scrollbar">
+
+        <!-- Basic Information -->
+        <div class="space-y-4">
+            <div class="section-label">Basic Information</div>
+            <div class="grid grid-cols-2 gap-6">
+                <div>
+                    <label class="form-label">Licensee (Customer) <span class="text-red-500">*</span></label>
+                    <mat-form-field appearance="fill" class="w-full" color="primary">
+                        <mat-select [(ngModel)]="newPosition.licenseeName" placeholder="Select Licensee (Customer)">
+                            <mat-option value="OOH Advertising Pvt Ltd">OOH Advertising Pvt Ltd</mat-option>
+                            <mat-option value="Skyline Media Solutions">Skyline Media Solutions</mat-option>
+                            <mat-option value="Western Kiosk Enterprises">Western Kiosk Enterprises</mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+                <div>
+                    <label class="form-label">Work Name <span class="text-red-500">*</span></label>
+                    <mat-form-field appearance="fill" class="w-full" color="primary">
+                        <input matInput type="text" [(ngModel)]="newPosition.workName" placeholder="e.g. OOH Advertisement">
+                    </mat-form-field>
+                </div>
+                <div>
+                    <label class="form-label">Detail of Revenue</label>
+                    <mat-form-field appearance="fill" class="w-full" color="primary">
+                        <input matInput type="text" [(ngModel)]="newPosition.revenueDetail" placeholder="Advt details">
+                    </mat-form-field>
+                </div>
+                <div>
+                    <label class="form-label">Station <span class="text-red-500">*</span></label>
+                    <mat-form-field appearance="fill" class="w-full" color="primary">
+                        <mat-select [(ngModel)]="newPosition.station" placeholder="Select Station">
+                            <mat-option value="Ahmedabad (ADI)">Ahmedabad (ADI)</mat-option>
+                            <mat-option value="Vadodara (BRC)">Vadodara (BRC)</mat-option>
+                            <mat-option value="Surat (ST)">Surat (ST)</mat-option>
+                            <mat-option value="Rajkot (RJT)">Rajkot (RJT)</mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+                <div>
+                    <label class="form-label">Section CMI</label>
+                    <mat-form-field appearance="fill" class="w-full" color="primary">
+                        <input matInput type="text" [(ngModel)]="newPosition.sectionCmi" placeholder="e.g. ADI-GNB">
+                    </mat-form-field>
+                </div>
+                <div>
+                    <label class="form-label">File Number</label>
+                    <mat-form-field appearance="fill" class="w-full" color="primary">
+                        <input matInput type="text" [(ngModel)]="newPosition.fileNumber" placeholder="e.g. 25881">
+                    </mat-form-field>
+                </div>
+            </div>
+        </div>
+
+        <div class="h-px bg-white/5"></div>
+
+        <!-- Contract & Policy -->
+        <div class="space-y-4">
+            <div class="section-label">Contract &amp; Policy</div>
+            <div class="grid grid-cols-3 gap-6">
+                <div>
+                    <label class="form-label">Policy</label>
+                    <mat-form-field appearance="fill" class="w-full" color="primary">
+                        <input matInput type="text" [(ngModel)]="newPosition.policy" placeholder="Policy">
+                    </mat-form-field>
+                </div>
+                <div>
+                    <label class="form-label">Awarded Through</label>
+                    <mat-form-field appearance="fill" class="w-full" color="primary">
+                        <input matInput type="text" [(ngModel)]="newPosition.awardedThrough" placeholder="e.g. E-Auction">
+                    </mat-form-field>
+                </div>
+                <div>
+                    <label class="form-label">Status</label>
+                    <mat-form-field appearance="fill" class="w-full" color="primary">
+                        <mat-select [(ngModel)]="newPosition.status" placeholder="Select Status">
+                            <mat-option value="On-Going">On-Going</mat-option>
+                            <mat-option value="Completed">Completed</mat-option>
+                            <mat-option value="Renewed">Renewed</mat-option>
+                            <mat-option value="Terminated">Terminated</mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+                <div>
+                    <label class="form-label">Asset Code</label>
+                    <mat-form-field appearance="fill" class="w-full" color="primary">
+                        <input matInput type="text" [(ngModel)]="newPosition.assetCode" placeholder="Asset code">
+                    </mat-form-field>
+                </div>
+                <div>
+                    <label class="form-label">NIT / Auction Date</label>
+                    <mat-form-field appearance="fill" class="w-full" color="primary">
+                        <input matInput [matDatepicker]="nitPicker" [(ngModel)]="newPosition.nitAuctionDate" placeholder="dd mm yyyy">
+                        <mat-datepicker-toggle matIconSuffix [for]="nitPicker"></mat-datepicker-toggle>
+                        <mat-datepicker #nitPicker></mat-datepicker>
+                    </mat-form-field>
+                </div>
+                <div>
+                    <label class="form-label">LOA Date</label>
+                    <mat-form-field appearance="fill" class="w-full" color="primary">
+                        <input matInput [matDatepicker]="loaPicker" [(ngModel)]="newPosition.loaDate" placeholder="dd mm yyyy">
+                        <mat-datepicker-toggle matIconSuffix [for]="loaPicker"></mat-datepicker-toggle>
+                        <mat-datepicker #loaPicker></mat-datepicker>
+                    </mat-form-field>
+                </div>
+                <div>
+                    <label class="form-label">Period (Years)</label>
+                    <mat-form-field appearance="fill" class="w-full" color="primary">
+                        <input matInput type="number" [(ngModel)]="newPosition.periodYears" placeholder="0">
+                    </mat-form-field>
+                </div>
+                <div>
+                    <label class="form-label">Period Start</label>
+                    <mat-form-field appearance="fill" class="w-full" color="primary">
+                        <input matInput [matDatepicker]="periodStartPicker" [(ngModel)]="newPosition.periodStart" placeholder="dd mm yyyy">
+                        <mat-datepicker-toggle matIconSuffix [for]="periodStartPicker"></mat-datepicker-toggle>
+                        <mat-datepicker #periodStartPicker></mat-datepicker>
+                    </mat-form-field>
+                </div>
+                <div>
+                    <label class="form-label">Expiry Date</label>
+                    <mat-form-field appearance="fill" class="w-full" color="primary">
+                        <input matInput [matDatepicker]="expiryPicker" [(ngModel)]="newPosition.expiryDate" placeholder="dd mm yyyy">
+                        <mat-datepicker-toggle matIconSuffix [for]="expiryPicker"></mat-datepicker-toggle>
+                        <mat-datepicker #expiryPicker></mat-datepicker>
+                    </mat-form-field>
+                </div>
+            </div>
+        </div>
+
+        <div class="h-px bg-white/5"></div>
+
+        <!-- Financial Details -->
+        <div class="space-y-4">
+            <div class="section-label">Financial Details (₹)</div>
+            <div class="grid grid-cols-3 gap-6">
+                <div>
+                    <label class="form-label">Yearly License Fee <span class="text-red-500">*</span></label>
+                    <mat-form-field appearance="fill" class="w-full" color="primary">
+                        <input matInput type="number" [(ngModel)]="newPosition.yearlyLicenseFee" placeholder="0">
+                    </mat-form-field>
+                </div>
+                <div>
+                    <label class="form-label">Contractual Value</label>
+                    <mat-form-field appearance="fill" class="w-full" color="primary">
+                        <input matInput type="number" [(ngModel)]="newPosition.contractualValue" placeholder="0">
+                    </mat-form-field>
+                </div>
+                <div>
+                    <label class="form-label">SD Amount</label>
+                    <mat-form-field appearance="fill" class="w-full" color="primary">
+                        <input matInput type="number" [(ngModel)]="newPosition.sdAmount" placeholder="0">
+                    </mat-form-field>
+                </div>
+                <div>
+                    <label class="form-label">Expected Revenue (25-26)</label>
+                    <mat-form-field appearance="fill" class="w-full" color="primary">
+                        <input matInput type="number" [(ngModel)]="newPosition.expectedRevenue" placeholder="0">
+                    </mat-form-field>
+                </div>
+                <div>
+                    <label class="form-label">Amount Received</label>
+                    <mat-form-field appearance="fill" class="w-full" color="primary">
+                        <input matInput type="number" [(ngModel)]="newPosition.amountReceived" placeholder="0">
+                    </mat-form-field>
+                </div>
+                <div>
+                    <label class="form-label">Outstanding</label>
+                    <mat-form-field appearance="fill" class="w-full" color="primary">
+                        <input matInput type="number" [(ngModel)]="newPosition.outstanding" placeholder="0">
+                    </mat-form-field>
+                </div>
+            </div>
+        </div>
+
+        <div class="h-px bg-white/5"></div>
+
+        <!-- Asset & Other Details -->
+        <div class="space-y-4">
+            <div class="section-label">Asset &amp; Other Details</div>
+            <div class="grid grid-cols-2 gap-6">
+                <div>
+                    <label class="form-label">Area (Sq Ft)</label>
+                    <mat-form-field appearance="fill" class="w-full" color="primary">
+                        <input matInput type="number" [(ngModel)]="newPosition.areaSqFt" placeholder="0">
+                    </mat-form-field>
+                </div>
+                <div>
+                    <label class="form-label">No. of RDN Units</label>
+                    <mat-form-field appearance="fill" class="w-full" color="primary">
+                        <input matInput type="number" [(ngModel)]="newPosition.rdnUnits" placeholder="0">
+                    </mat-form-field>
+                </div>
+            </div>
+
+            <div>
+                <label class="form-label">Contact Details</label>
+                <mat-form-field appearance="fill" class="w-full" color="primary">
+                    <input matInput type="text" [(ngModel)]="newPosition.contactDetails" placeholder="Name, Phone, Email...">
+                </mat-form-field>
+            </div>
+
+            <div>
+                <label class="form-label">Remarks</label>
+                <mat-form-field appearance="fill" class="w-full" color="primary">
+                    <textarea matInput [(ngModel)]="newPosition.remarks" placeholder="Additional remarks..."></textarea>
+                </mat-form-field>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Footer -->
+    <div class="px-6 py-4 text-sm bg-gray-900 border-t border-white/5 flex items-center justify-end gap-4">
+        <button (click)="close()" class="px-6 py-3 bg-gray-800 hover:bg-gray-800/70 text-white rounded-xl font-semibold tracking-widest transition-all border border-white/5">
+            Cancel
+        </button>
+        <button (click)="save()" class="px-6 py-3 btn-brand rounded-xl font-semibold tracking-widest transition-all uppercase flex items-center gap-2">
+            <i class="fa-regular fa-floppy-disk"></i> {{isEdit ? 'Update Record' : 'Save Record'}}
+        </button>
+    </div>
+</div>

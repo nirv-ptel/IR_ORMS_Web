@@ -1,6 +1,6 @@
-<div class="flex flex-col bg-dark-500 text-white overflow-hidden border border-gray-800 shadow-2xl rounded-[30px]">
+<div class="flex flex-col bg-dark-500 text-white overflow-hidden border border-gray-800 shadow-2xl shadow-black/40 rounded-[28px] ring-1 ring-white/[0.04]">
     <!-- Modal Header -->
-    <div class="px-6 py-3 bg-gray-900 border-b border-gray-800 flex items-center justify-between">
+    <div class="px-6 py-4 bg-gray-900 border-b border-white/5 flex items-center justify-between">
         <div>
             <h3 class="text-xl font-bold text-white">{{isEdit ? 'Edit Task' : 'Add New Task'}}</h3>
             <p class="text-sm text-secondary-200">Create a new oprational risk management task.</p>
@@ -16,17 +16,17 @@
 
             <!-- Task ID -->
             <div>
-                <label class="text-sm text-secondary-200 tracking-widest pl-1">Task ID <span class="text-red-500">*</span></label>
+                <label class="form-label">Task ID <span class="text-red-500">*</span></label>
                 <mat-form-field appearance="fill" class="w-full" color="primary">
-                    <input matInput type="text" [(ngModel)]="newTask.taskId" placeholder="Task id" class="text-white">
+                    <input matInput type="text" [(ngModel)]="newTask.taskId" placeholder="Task id">
                 </mat-form-field>
             </div>
 
             <!-- Category -->
             <div>
-                <label class="text-sm text-secondary-200 tracking-widest pl-1">Category <span class="text-red-500">*</span></label>
+                <label class="form-label">Category <span class="text-red-500">*</span></label>
                 <mat-form-field appearance="fill" class="w-full" color="primary">
-                    <mat-select [(ngModel)]="newTask.category" placeholder="Select Category" class="text-white">
+                    <mat-select [(ngModel)]="newTask.category" placeholder="Select Category">
                         <mat-option value="a">Category A</mat-option>
                         <mat-option value="b">Category B</mat-option>
                     </mat-select>
@@ -35,33 +35,33 @@
 
             <!-- Task Description -->
             <div class="col-span-2">
-                <label class="text-sm text-secondary-200 tracking-widest pl-1">Task Discription<span class="text-red-500">*</span></label>
+                <label class="form-label">Task Discription<span class="text-red-500">*</span></label>
                 <mat-form-field appearance="fill" class="w-full" color="primary">
-                    <textarea matInput type="text" [(ngModel)]="newTask.description" placeholder="Enter task discription" class="text-white"></textarea>
+                    <textarea matInput type="text" [(ngModel)]="newTask.description" placeholder="Enter task discription"></textarea>
                 </mat-form-field>
             </div>
 
             <!-- Responsible Officer -->
             <div>
-                <label class="text-sm text-secondary-200 tracking-widest pl-1">Responsible Officer <span class="text-red-500">*</span></label>
+                <label class="form-label">Responsible Officer <span class="text-red-500">*</span></label>
                 <mat-form-field appearance="fill" class="w-full" color="primary">
-                    <input matInput type="text" [(ngModel)]="newTask.responsibleOfficer" placeholder="Officer Name" class="text-white">
+                    <input matInput type="text" [(ngModel)]="newTask.responsibleOfficer" placeholder="Officer Name">
                 </mat-form-field>
             </div>
 
             <!-- Executing Officer -->
             <div>
-                <label class="text-sm text-secondary-200 tracking-widest pl-1">Executing Officer <span class="text-red-500">*</span></label>
+                <label class="form-label">Executing Officer <span class="text-red-500">*</span></label>
                 <mat-form-field appearance="fill" class="w-full" color="primary">
-                    <input matInput type="text" [(ngModel)]="newTask.executingOfficer" placeholder="Officer Name" class="text-white">
+                    <input matInput type="text" [(ngModel)]="newTask.executingOfficer" placeholder="Officer Name">
                 </mat-form-field>
             </div>
 
             <!-- Target Date -->
             <div class="col-span-2">
-                <label class="text-sm text-secondary-200 tracking-widests pl-1">Target Date <span class="text-red-500">*</span></label>
+                <label class="form-label">Target Date <span class="text-red-500">*</span></label>
                 <mat-form-field appearance="fill" class="w-full" color="primary">
-                    <input matInput [matDatepicker]="taskPicker" [(ngModel)]="newTask.targetDate" placeholder="Choose a date" class="text-white">
+                    <input matInput [matDatepicker]="taskPicker" [(ngModel)]="newTask.targetDate" placeholder="Choose a date">
                     <mat-datepicker-toggle matIconSuffix [for]="taskPicker"></mat-datepicker-toggle>
                     <mat-datepicker #taskPicker></mat-datepicker>
                 </mat-form-field>
@@ -69,20 +69,20 @@
 
             <!-- Remark -->
             <div class="col-span-2">
-                <label class="text-sm text-secondary-200 tracking-widest pl-1">Remark<span class="text-red-500">*</span></label>
+                <label class="form-label">Remark<span class="text-red-500">*</span></label>
                 <mat-form-field appearance="fill" class="w-full" color="primary">
-                    <textarea matInput type="text" [(ngModel)]="newTask.remark" placeholder="Remark" class="text-white"></textarea>
+                    <textarea matInput type="text" [(ngModel)]="newTask.remark" placeholder="Remark"></textarea>
                 </mat-form-field>
             </div>
         </div>
     </div>
 
     <!-- Modal Footer -->
-    <div class="px-6 py-3 text-sm bg-gray-900 border-t border-gray-800 flex items-center gap-4">
-        <button (click)="close()" class="w-1/2 py-3 bg-gray-800 hover:bg-gray-800/70 text-white rounded-xl font-semibold tracking-widest transition-all">
+    <div class="px-6 py-4 text-sm bg-gray-900 border-t border-white/5 flex items-center gap-4">
+        <button (click)="close()" class="w-1/2 py-3 bg-gray-800 hover:bg-gray-800/70 text-white rounded-xl font-semibold tracking-widest transition-all border border-white/5">
             Cancel
         </button>
-        <button (click)="save()" class="w-1/2 py-3 bg-primary-500 hover:bg-primary-600 text-white rounded-xl font-semibold tracking-widest shadow-[0_0_20px_rgba(37,99,235,0.4)] transition-all uppercase">
+        <button (click)="save()" class="w-1/2 py-3 btn-brand rounded-xl font-semibold tracking-widest transition-all uppercase">
             {{isEdit ? 'Update Task' : 'Add Task'}}
         </button>
     </div>

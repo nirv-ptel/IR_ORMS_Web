@@ -2,27 +2,26 @@
   <div class="flex items-center gap-6">
     <!-- sidebar toggle button -->
     <button (click)="toggleSidebar()"
-      class="w-8 h-8 rounded-lg bg-secondary-900 hover:bg-secondary-800 hover:text-primary-500 transition-colors">
+      class="w-9 h-9 rounded-xl bg-secondary-900 hover:bg-primary-500/10 hover:text-primary-400 border border-transparent hover:border-primary-500/20 transition-all">
       <i class="fa-regular fa-bars text-secondary-300"></i>
     </button>
 
-    <div class="flex items-center gap-6">
-      <!-- <h1 class="text-xl font-bold text-white tracking-wide">Operational Dashboard</h1> -->
-      <div class="h-6 w-px bg-secondary-600"></div>
-      <p class="text-base" style="color: var(--text-primary)">Real-time Performance Monitoring</p>
+    <div class="flex items-center gap-3">
+      <span class="flex h-2 w-2 rounded-full bg-accent-500 shadow-glow-accent"></span>
+      <p class="text-sm font-semibold tracking-wide" style="color: var(--text-primary)">Real-time Performance Monitoring</p>
     </div>
   </div>
 
   <div class="flex items-center gap-6">
     <!-- Profile Dropdown Trigger -->
-    <div class="flex items-center gap-3 cursor-pointer hover:bg-secondary-800/50 p-1.5 rounded-xl transition-colors"
+    <div class="flex items-center gap-3 cursor-pointer hover:bg-primary-500/[0.06] p-1.5 pr-3 rounded-xl border border-transparent hover:border-primary-500/15 transition-all"
       [matMenuTriggerFor]="profileMenu">
-      <div class="h-9 w-9 rounded-full bg-primary-900/50 flex items-center justify-center border border-primary-800">
-        <i class="fa-regular fa-user-circle text-primary-400 text-lg"></i>
+      <div class="h-9 w-9 rounded-full bg-brand-gradient flex items-center justify-center shadow-glow-primary">
+        <i class="fa-regular fa-user text-white text-sm"></i>
       </div>
       <div class="flex flex-col">
         <span class="text-sm font-semibold leading-tight" style="color: var(--text-primary)">Railway Admin</span>
-        <span class="text-[10px] text-secondary-400 tracking-wider font-semibold">SYSTEM CONTROL</span>
+        <span class="text-[10px] text-accent-400 tracking-wider font-bold">SYSTEM CONTROL</span>
       </div>
       <i class="fa-regular fa-chevron-down text-[10px] text-secondary-500 ml-1"></i>
     </div>
@@ -67,11 +66,11 @@
     </button>
 
     <button
-      class="relative w-10 h-10 p-1 rounded-lg bg-secondary-800 hover:bg-secondary-700 transition-colors border border-secondary-700"
+      class="relative w-10 h-10 p-1 rounded-xl bg-secondary-800 hover:bg-accent-500/10 hover:border-accent-500/30 transition-all border border-secondary-700"
       [matMenuTriggerFor]="notificationMenu">
       <i class="fa-regular fa-bell text-secondary-300"></i>
       <span *ngIf="unreadCount > 0"
-        class="absolute -top-1 -right-1 h-5 w-5 rounded-full bg-red-600 border-2 border-gray-800 text-[10px] font-bold text-white flex items-center justify-center">
+        class="absolute -top-1 -right-1 h-5 w-5 rounded-full bg-accent-500 border-2 border-gray-800 text-[10px] font-bold text-white flex items-center justify-center shadow-glow-accent">
         {{ unreadCount }}
       </span>
     </button>
@@ -83,7 +82,7 @@
           <h3 class="text-base font-semibold mb-0.5" style="color: var(--text-primary)">Notifications</h3>
           <p class="text-xs text-secondary-300 tracking-widest">Employee Alerts</p>
         </div>
-        <button class="text-xs text-primary-500 uppercase hover:text-primary-600">Mark all as read</button>
+        <button class="text-xs text-accent-500 font-bold uppercase hover:text-accent-400 tracking-wide">Mark all as read</button>
       </div>
 
       <div class="max-h-[380px] overflow-y-auto scrollbar-thin">

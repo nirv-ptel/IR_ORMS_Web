@@ -111,7 +111,7 @@ export class ParcelAnalyticsComponent implements AfterViewInit, OnDestroy {
       series: [{
         name: 'Revenue (Cr.)',
         data: [2800, 3800, 3000, 5200, 2600, 5800].map(v => Math.round(v * m)),
-        color: '#2563EB'
+        color: '#135BEC'
       }],
       tooltip: { ...t.tooltip, valueSuffix: ' Cr.' }
     }));
@@ -141,7 +141,7 @@ export class ParcelAnalyticsComponent implements AfterViewInit, OnDestroy {
       series: [{
         name: 'Revenue %',
         data: [
-          { name: 'ADI',   y: 61.8, color: '#2563EB' },
+          { name: 'ADI',   y: 61.8, color: '#135BEC' },
           { name: 'PNU',   y: 16.1, color: '#10B981' },
           { name: 'LCH',   y: 13.0, color: '#F59E0B' },
           { name: 'ASV',   y: 5.0,  color: '#8B5CF6' },
@@ -162,7 +162,7 @@ export class ParcelAnalyticsComponent implements AfterViewInit, OnDestroy {
       yAxis: { ...t.yAxis, title: { text: 'Value', style: { color: '#64748b' } } },
       plotOptions: { column: { grouping: true, borderWidth: 0, borderRadius: 3 } },
       series: [
-        { name: 'Revenue (Cr.)', data: [145.43, 102.52, 133.33, 12.06, 1.10].map(v => Number((v * m).toFixed(2))), color: '#2563EB' },
+        { name: 'Revenue (Cr.)', data: [145.43, 102.52, 133.33, 12.06, 1.10].map(v => Number((v * m).toFixed(2))), color: '#135BEC' },
         { name: 'Weight (MT)',   data: [134.43,   4.42,   2.71, 10.29, 1.00].map(v => Number((v * m).toFixed(2))), color: '#F59E0B' }
       ],
       tooltip: { ...t.tooltip }

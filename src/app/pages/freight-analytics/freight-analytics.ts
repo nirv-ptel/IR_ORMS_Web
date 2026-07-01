@@ -94,7 +94,7 @@ export class FreightAnalyticsComponent implements AfterViewInit, OnDestroy {
       xAxis: { ...t.xAxis, categories: this.months },
       yAxis: { ...t.yAxis, title: { text: '₹ Crore', style: { color: '#64748b' } } },
       series: [
-        { name: 'FY 2024-25', data: [320,410,380,460,520,500,640,720,680,760,820,880].map(v => Math.round(v * m)), color: '#2563EB', marker: { radius: 3 } },
+        { name: 'FY 2024-25', data: [320,410,380,460,520,500,640,720,680,760,820,880].map(v => Math.round(v * m)), color: '#135BEC', marker: { radius: 3 } },
         { name: 'FY 2023-24', data: [280,350,340,420,480,470,580,660,620,700,760,820].map(v => Math.round(v * m)), color: '#10B981', marker: { radius: 3 }, dashStyle: 'ShortDash' },
         { name: 'FY 2022-23', data: [220,290,310,380,430,420,520,600,560,640,700,760].map(v => Math.round(v * m)), color: '#64748B', marker: { radius: 3 }, dashStyle: 'Dot' }
       ],
@@ -127,7 +127,7 @@ export class FreightAnalyticsComponent implements AfterViewInit, OnDestroy {
       series: [{
         name: 'Revenue %',
         data: [
-          { name: 'ADI',   y: 45, color: '#2563EB' },
+          { name: 'ADI',   y: 45, color: '#135BEC' },
           { name: 'PNU',   y: 25, color: '#10B981' },
           { name: 'LCH',   y: 15, color: '#F59E0B' },
           { name: 'BRC',   y: 10, color: '#8B5CF6' },
@@ -147,7 +147,7 @@ export class FreightAnalyticsComponent implements AfterViewInit, OnDestroy {
       series: [{
         name: 'Revenue %',
         data: [
-          { name: 'Coal',   y: 38, color: '#2563EB' },
+          { name: 'Coal',   y: 38, color: '#135BEC' },
           { name: 'Cement', y: 22, color: '#10B981' },
           { name: 'Iron',   y: 18, color: '#F59E0B' },
           { name: 'Grain',  y: 12, color: '#8B5CF6' },

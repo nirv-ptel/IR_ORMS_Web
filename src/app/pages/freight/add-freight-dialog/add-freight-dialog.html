@@ -1,7 +1,7 @@
 <div
-    class="min-w-xl flex flex-col bg-dark-500 text-white overflow-hidden border border-gray-800 shadow-2xl rounded-[30px]">
+    class="min-w-xl flex flex-col bg-dark-500 text-white overflow-hidden border border-gray-800 shadow-2xl shadow-black/40 rounded-[28px] ring-1 ring-white/[0.04]">
     <!-- Modal Header -->
-    <div class="px-6 py-3 bg-gray-900 border-b border-gray-800 flex items-center justify-between">
+    <div class="px-6 py-4 bg-gray-900 border-b border-white/5 flex items-center justify-between">
         <div>
             <h3 class="text-xl font-bold text-white">{{isEdit ? 'Edit Freight Entry' : 'Add New Freight Entry'}}</h3>
             <p class="text-sm text-secondary-200">Fill in the freight details to create a new record in the IR-ORMS
@@ -24,34 +24,34 @@
             </div>
             <div class="grid grid-cols-4 gap-6 mb-2">
                 <div>
-                    <label class="text-sm text-secondary-200 tracking-widest pl-1">Div <span
+                    <label class="form-label">Div <span
                             class="text-red-500">*</span></label>
                     <mat-form-field appearance="fill" class="w-full" color="primary">
-                        <mat-select [(ngModel)]="newFreight.div" placeholder="Select Division" class="text-white">
+                        <mat-select [(ngModel)]="newFreight.div" placeholder="Select Division">
                             <mat-option value="a">Div A</mat-option>
                             <mat-option value="b">Div B</mat-option>
                         </mat-select>
                     </mat-form-field>
                 </div>
                 <div>
-                    <label class="text-sm text-secondary-200 tracking-widest pl-1">Station From <span
+                    <label class="form-label">Station From <span
                             class="text-red-500">*</span></label>
                     <mat-form-field appearance="fill" class="w-full" color="primary">
-                        <input matInput type="text" [(ngModel)]="newFreight.stationFrom" placeholder="Station From" class="text-white">
+                        <input matInput type="text" [(ngModel)]="newFreight.stationFrom" placeholder="Station From">
                     </mat-form-field>
                 </div>
                 <div>
-                    <label class="text-sm text-secondary-200 tracking-widest pl-1">Station To <span
+                    <label class="form-label">Station To <span
                             class="text-red-500">*</span></label>
                     <mat-form-field appearance="fill" class="w-full" color="primary">
-                        <input matInput type="text" [(ngModel)]="newFreight.stationTo" placeholder="Station To" class="text-white">
+                        <input matInput type="text" [(ngModel)]="newFreight.stationTo" placeholder="Station To">
                     </mat-form-field>
                 </div>
                 <div>
-                    <label class="text-sm text-secondary-200 tracking-widest pl-1">8WHLR (Units) <span
+                    <label class="form-label">8WHLR (Units) <span
                             class="text-red-500">*</span></label>
                     <mat-form-field appearance="fill" class="w-full" color="primary">
-                        <input matInput type="number" [(ngModel)]="newFreight.units8whlr" placeholder="0" class="text-white">
+                        <input matInput type="number" [(ngModel)]="newFreight.units8whlr" placeholder="0">
                     </mat-form-field>
                 </div>
             </div>
@@ -64,63 +64,63 @@
             </div>
             <div class="grid grid-cols-4 gap-6 mb-2">
                 <div>
-                    <label class="text-sm text-secondary-200 tracking-widest pl-1">RR Number <span
+                    <label class="form-label">RR Number <span
                             class="text-red-500">*</span></label>
                     <mat-form-field appearance="fill" class="w-full" color="primary">
-                        <input matInput type="number" [(ngModel)]="newFreight.rrNumber" placeholder="RR Number" class="text-white">
+                        <input matInput type="number" [(ngModel)]="newFreight.rrNumber" placeholder="RR Number">
                     </mat-form-field>
                 </div>
                 <div>
-                    <label class="text-sm text-secondary-200 tracking-widest pl-1">RR Date <span
+                    <label class="form-label">RR Date <span
                             class="text-red-500">*</span></label>
                     <mat-form-field appearance="fill" class="w-full" color="primary">
-                        <input matInput [matDatepicker]="rrDatePicker" [(ngModel)]="newFreight.rrDate" placeholder="Choose a date" class="text-white">
+                        <input matInput [matDatepicker]="rrDatePicker" [(ngModel)]="newFreight.rrDate" placeholder="Choose a date">
                         <mat-datepicker-toggle matIconSuffix [for]="rrDatePicker"></mat-datepicker-toggle>
                         <mat-datepicker #rrDatePicker></mat-datepicker>
                     </mat-form-field>
                 </div>
                 <div>
-                    <label class="text-sm text-secondary-200 tracking-widest pl-1">Invoice Number <span
+                    <label class="form-label">Invoice Number <span
                             class="text-red-500">*</span></label>
                     <mat-form-field appearance="fill" class="w-full" color="primary">
-                        <input matInput type="text" [(ngModel)]="newFreight.invoiceNumber" placeholder="INV-0000" class="text-white">
+                        <input matInput type="text" [(ngModel)]="newFreight.invoiceNumber" placeholder="INV-0000">
                     </mat-form-field>
                 </div>
                 <div>
-                    <label class="text-sm text-secondary-200 tracking-widest pl-1">Invoice Date <span
+                    <label class="form-label">Invoice Date <span
                             class="text-red-500">*</span></label>
                     <mat-form-field appearance="fill" class="w-full" color="primary">
-                        <input matInput [matDatepicker]="invDatePicker" [(ngModel)]="newFreight.invoiceDate" placeholder="Choose a date" class="text-white">
+                        <input matInput [matDatepicker]="invDatePicker" [(ngModel)]="newFreight.invoiceDate" placeholder="Choose a date">
                         <mat-datepicker-toggle matIconSuffix [for]="invDatePicker"></mat-datepicker-toggle>
                         <mat-datepicker #invDatePicker></mat-datepicker>
                     </mat-form-field>
                 </div>
                 <div>
-                    <label class="text-sm text-secondary-200 tracking-widest pl-1">CMDT Code <span
+                    <label class="form-label">CMDT Code <span
                             class="text-red-500">*</span></label>
                     <mat-form-field appearance="fill" class="w-full" color="primary">
-                        <input matInput type="text" [(ngModel)]="newFreight.cmdtCode" placeholder="CMDT Code" class="text-white">
+                        <input matInput type="text" [(ngModel)]="newFreight.cmdtCode" placeholder="CMDT Code">
                     </mat-form-field>
                 </div>
                 <div>
-                    <label class="text-sm text-secondary-200 tracking-widest pl-1">CNSR Code <span
+                    <label class="form-label">CNSR Code <span
                             class="text-red-500">*</span></label>
                     <mat-form-field appearance="fill" class="w-full" color="primary">
-                        <input matInput type="text" [(ngModel)]="newFreight.cnsrCode" placeholder="CNSR Code" class="text-white">
+                        <input matInput type="text" [(ngModel)]="newFreight.cnsrCode" placeholder="CNSR Code">
                     </mat-form-field>
                 </div>
                 <div>
-                    <label class="text-sm text-secondary-200 tracking-widest pl-1">CNSG Code <span
+                    <label class="form-label">CNSG Code <span
                             class="text-red-500">*</span></label>
                     <mat-form-field appearance="fill" class="w-full" color="primary">
-                        <input matInput type="text" [(ngModel)]="newFreight.cnsgCode" placeholder="CNSG Code" class="text-white">
+                        <input matInput type="text" [(ngModel)]="newFreight.cnsgCode" placeholder="CNSG Code">
                     </mat-form-field>
                 </div>
                 <div>
-                    <label class="text-sm text-secondary-200 tracking-widest pl-1">FR_Month / Year <span
+                    <label class="form-label">FR_Month / Year <span
                             class="text-red-500">*</span></label>
                     <mat-form-field appearance="fill" class="w-full" color="primary">
-                        <input matInput [matDatepicker]="frMonthPicker" [(ngModel)]="newFreight.frMonthYear" placeholder="Choose a date" class="text-white">
+                        <input matInput [matDatepicker]="frMonthPicker" [(ngModel)]="newFreight.frMonthYear" placeholder="Choose a date">
                         <mat-datepicker-toggle matIconSuffix [for]="frMonthPicker"></mat-datepicker-toggle>
                         <mat-datepicker #frMonthPicker></mat-datepicker>
                     </mat-form-field>
@@ -136,52 +136,52 @@
             </div>
             <div class="grid grid-cols-4 gap-6 mb-2 px-4 py-4 bg-primary-500/10 border border-gray-800 rounded-xl">
                 <div>
-                    <label class="text-sm text-secondary-200 tracking-widest pl-1">Weight ACTL (T) <span
+                    <label class="form-label">Weight ACTL (T) <span
                             class="text-red-500">*</span></label>
                     <mat-form-field appearance="fill" class="w-full" color="primary">
-                        <input matInput type="number" [(ngModel)]="newFreight.weightActl" placeholder="0.00" class="text-white">
+                        <input matInput type="number" [(ngModel)]="newFreight.weightActl" placeholder="0.00">
                     </mat-form-field>
                 </div>
                 <div>
-                    <label class="text-sm text-secondary-200 tracking-widest pl-1">Rate / T <span
+                    <label class="form-label">Rate / T <span
                             class="text-red-500">*</span></label>
                     <mat-form-field appearance="fill" class="w-full" color="primary">
-                        <input matInput type="number" [(ngModel)]="newFreight.ratePerT" placeholder="0.00" class="text-white">
+                        <input matInput type="number" [(ngModel)]="newFreight.ratePerT" placeholder="0.00">
                     </mat-form-field>
                 </div>
                 <div>
-                    <label class="text-sm text-secondary-200 tracking-widest pl-1">Distance Charges <span
+                    <label class="form-label">Distance Charges <span
                             class="text-red-500">*</span></label>
                     <mat-form-field appearance="fill" class="w-full" color="primary">
-                        <input matInput type="number" [(ngModel)]="newFreight.distanceCharges" placeholder="0.00" class="text-white">
+                        <input matInput type="number" [(ngModel)]="newFreight.distanceCharges" placeholder="0.00">
                     </mat-form-field>
                 </div>
                 <div>
-                    <label class="text-sm text-secondary-200 tracking-widest pl-1">Weight Charges <span
+                    <label class="form-label">Weight Charges <span
                             class="text-red-500">*</span></label>
                     <mat-form-field appearance="fill" class="w-full" color="primary">
-                        <input matInput type="number" [(ngModel)]="newFreight.weightCharges" placeholder="0.00" class="text-white">
+                        <input matInput type="number" [(ngModel)]="newFreight.weightCharges" placeholder="0.00">
                     </mat-form-field>
                 </div>
                 <div>
-                    <label class="text-sm text-secondary-200 tracking-widest pl-1">Basic Freight <span
+                    <label class="form-label">Basic Freight <span
                             class="text-red-500">*</span></label>
                     <mat-form-field appearance="fill" class="w-full" color="primary">
-                        <input matInput type="number" [(ngModel)]="newFreight.basicFreight" placeholder="0.00" class="text-white">
+                        <input matInput type="number" [(ngModel)]="newFreight.basicFreight" placeholder="0.00">
                     </mat-form-field>
                 </div>
                 <div>
-                    <label class="text-sm text-secondary-200 tracking-widest pl-1">Total Freight <span
+                    <label class="form-label">Total Freight <span
                             class="text-red-500">*</span></label>
                     <mat-form-field appearance="fill" class="w-full bg-primary-500/20 rounded-xl" color="primary">
-                        <input matInput type="number" [(ngModel)]="newFreight.totalFreight" placeholder="0.00" class="text-white">
+                        <input matInput type="number" [(ngModel)]="newFreight.totalFreight" placeholder="0.00">
                     </mat-form-field>
                 </div>
                 <div>
-                    <label class="text-sm text-secondary-200 tracking-widest pl-1">Payment Mode <span
+                    <label class="form-label">Payment Mode <span
                             class="text-red-500">*</span></label>
                     <mat-form-field appearance="fill" class="w-full" color="primary">
-                        <mat-select [(ngModel)]="newFreight.paymentMode" placeholder="Select Payment Mode" class="text-white">
+                        <mat-select [(ngModel)]="newFreight.paymentMode" placeholder="Select Payment Mode">
                             <mat-option value="online">Online</mat-option>
                             <mat-option value="offline">Offline</mat-option>
                         </mat-select>
@@ -192,11 +192,11 @@
     </div>
 
     <!-- Modal Footer -->
-    <div class="px-6 py-3 text-sm bg-gray-900 border-t border-gray-800 flex items-center gap-4">
-        <button (click)="close()" class="w-1/2 py-3 bg-gray-800 hover:bg-gray-800/70 text-white rounded-xl font-semibold tracking-widest transition-all">
+    <div class="px-6 py-4 text-sm bg-gray-900 border-t border-white/5 flex items-center gap-4">
+        <button (click)="close()" class="w-1/2 py-3 bg-gray-800 hover:bg-gray-800/70 text-white rounded-xl font-semibold tracking-widest transition-all border border-white/5">
             Cancel
         </button>
-        <button (click)="save()" class="w-1/2 py-3 bg-primary-500 hover:bg-primary-600 text-white rounded-xl font-semibold tracking-widest shadow-[0_0_20px_rgba(37,99,235,0.4)] transition-all uppercase">
+        <button (click)="save()" class="w-1/2 py-3 btn-brand rounded-xl font-semibold tracking-widest transition-all uppercase">
             {{isEdit ? 'Update Entry' : 'Save Entry'}}
         </button>
     </div>

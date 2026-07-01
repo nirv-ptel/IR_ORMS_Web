@@ -1,13 +1,19 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { AddTaskDialogComponent } from './add-task-dialog/add-task-dialog';
 
+import { MockDataService } from '../../services/mock-data.service';
+import { CrudService } from '../../services/crud.service';
+import { PaginationService, PaginationState } from '../../services/pagination.service';
+import { PaginationComponent } from '../../components/pagination/pagination.component';
+import { TaskItem } from '../../models/task.model';
+
 @Component({
   selector: 'app-task',
   standalone: true,
-  imports: [CommonModule, FormsModule, MatDialogModule],
+  imports: [CommonModule, FormsModule, MatDialogModule, PaginationComponent],
   templateUrl: './task.html',
   styles: [`      
     .task-grid { grid-template-columns: 10% 10% 150px 10% 10% 10% 175px 10% 175px; }
@@ -16,27 +22,48 @@ import { AddTaskDialogComponent } from './add-task-dialog/add-task-dialog';
     }
   `],
 })
-export class TaskComponent {
+export class TaskComponent implements OnInit {
 
-  taskData = [
-    { taskId: 'TSK-001', category: 'Infrastructure', description: 'Platform renovation at ADI station', responsibleOfficer: 'DRM ADI', executingOfficer: 'SSE Works',   targetDate: '2024-06-30', remark: 'In progress', status: 'Pending'    },
-    { taskId: 'TSK-002', category: 'Safety',          description: 'Fire safety audit – BRC division',   responsibleOfficer: 'ADSTE',   executingOfficer: 'ASTE BRC',    targetDate: '2024-05-15', remark: 'Audit scheduled', status: 'Pending' },
-    { taskId: 'TSK-003', category: 'Operations',      description: 'Train timing optimization Q2',        responsibleOfficer: 'DRM ST',  executingOfficer: 'SR.DCM',      targetDate: '2024-07-01', remark: 'Data collection', status: 'Completed' },
-    { taskId: 'TSK-004', category: 'HR',              description: 'Recruitment drive for Group D',       responsibleOfficer: 'DRM PNU', executingOfficer: 'SPO PNU',     targetDate: '2024-08-10', remark: '',               status: 'Pending'    },
-    { taskId: 'TSK-005', category: 'Finance',         description: 'Annual budget reconciliation FY25',   responsibleOfficer: 'FA&CAO',  executingOfficer: 'Sr. AAO',     targetDate: '2024-05-31', remark: 'Under review',   status: 'Completed' },
-    { taskId: 'TSK-006', category: 'IT',              description: 'IRMS software deployment',            responsibleOfficer: 'CMT',     executingOfficer: 'IT Cell ADI', targetDate: '2024-09-30', remark: 'Testing phase',  status: 'Pending'    },
-  ];
-  private nextTaskNum = 7;
+  taskData: TaskItem[] = [];
+  taskPagination: PaginationState | null = null;
+  private nextTaskNum = 1;
 
   private readonly DIALOG_CONFIG = { width: '600px', panelClass: 'task-dialog-container', backdropClass: 'custom-backdrop' };
 
-  constructor(private dialog: MatDialog) {}
+  private taskCrud = new CrudService<TaskItem>();
+  private taskPagination$ = new PaginationService<TaskItem>();
+
+  constructor(
+    private dialog: MatDialog,
+    private mockDataService: MockDataService
+  ) {}
+
+  ngOnInit(): void {
+    this.initializeData();
+  }
+
+  private initializeData(): void {
+    const mockTasks = this.mockDataService.getTaskData();
+    this.nextTaskNum = mockTasks.length + 1;
+
+    this.taskCrud.initializeData(mockTasks);
+    this.taskPagination$.initialize(mockTasks, 10);
+
+    this.taskCrud.getData$().subscribe(data => {
+      this.taskPagination$.updateData(data);
+    });
+
+    this.taskPagination$.getPaginatedData$().subscribe(result => {
+      this.taskData = result.data;
+      this.taskPagination = result.pagination;
+    });
+  }
 
   openAddTaskDialog() {
     this.dialog.open(AddTaskDialogComponent, this.DIALOG_CONFIG)
       .afterClosed().subscribe(r => {
         if (r) {
-          this.taskData.push({
+          this.taskCrud.add({
             ...r,
             taskId: 'TSK-' + String(this.nextTaskNum++).padStart(3, '0'),
             status: 'Pending'
@@ -45,12 +72,29 @@ export class TaskComponent {
       });
   }
 
-  editTask(item: any, i: number) {
+  editTask(item: TaskItem, pageIndex: number) {
+    const actualIndex = this.getActualIndex(pageIndex);
     this.dialog.open(AddTaskDialogComponent, { ...this.DIALOG_CONFIG, data: { ...item } })
-      .afterClosed().subscribe(r => { if (r) this.taskData[i] = { ...this.taskData[i], ...r }; });
+      .afterClosed().subscribe(r => { if (r) this.taskCrud.updateByIndex(actualIndex, { ...item, ...r }); });
   }
 
-  deleteTask(i: number) { this.taskData.splice(i, 1); }
+  deleteTask(pageIndex: number) {
+    const actualIndex = this.getActualIndex(pageIndex);
+    this.taskCrud.deleteByIndex(actualIndex);
+  }
+
+  onPageChange(page: number) {
+    this.taskPagination$.goToPage(page);
+  }
+
+  onPageSizeChange(size: number) {
+    this.taskPagination$.setPageSize(size);
+  }
+
+  private getActualIndex(pageIndex: number): number {
+    if (!this.taskPagination) return pageIndex;
+    return (this.taskPagination.currentPage - 1) * this.taskPagination.pageSize + pageIndex;
+  }
 
   statusClass(status: string) {
     return status === 'Completed'

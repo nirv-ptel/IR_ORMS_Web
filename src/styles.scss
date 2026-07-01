@@ -78,11 +78,21 @@ html[data-theme="light"] {
   --border-glass:   rgba(255, 255, 255, 0.08);
   --divider:        rgba(255, 255, 255, 0.10);
 
-  // Primary (Blue)
+  // Primary (Railway Blue)
   --primary:        #135BEC;
   --primary-400:    #3B7DEE;
   --primary-hover:  #104FD0;
   --primary-bg:     rgba(19, 91, 236, 0.12);
+
+  // Accent (Saffron)
+  --accent:         #FF7A1A;
+  --accent-400:     #FF9933;
+  --accent-hover:   #F2620A;
+  --accent-bg:      rgba(255, 122, 26, 0.14);
+
+  // Brand gradient
+  --brand-gradient:      linear-gradient(135deg, #135BEC 0%, #3B7DEE 45%, #FF7A1A 100%);
+  --brand-gradient-soft: linear-gradient(135deg, rgba(19,91,236,0.16) 0%, rgba(255,122,26,0.10) 100%);
 
   // Inputs
   --input-bg:       rgba(255, 255, 255, 0.03);
@@ -156,6 +166,16 @@ html[data-theme="light"] {
   --primary-hover:  #104FD0;
   --primary-bg:     rgba(19, 91, 236, 0.08);
 
+  // Accent (Saffron)
+  --accent:         #F2620A;
+  --accent-400:     #FF7A1A;
+  --accent-hover:   #C94F08;
+  --accent-bg:      rgba(242, 98, 10, 0.10);
+
+  // Brand gradient
+  --brand-gradient:      linear-gradient(135deg, #135BEC 0%, #3B7DEE 45%, #F2620A 100%);
+  --brand-gradient-soft: linear-gradient(135deg, rgba(19,91,236,0.10) 0%, rgba(242,98,10,0.08) 100%);
+
   // Inputs
   --input-bg:       rgba(0, 0, 0, 0.02);
   --input-border:   #E2E8F0;
@@ -191,6 +211,7 @@ body {
   min-height: 100vh;
   font-family: 'Inter', sans-serif;
   font-feature-settings: 'cv11', 'ss01';
+  font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   transition: background 0.3s ease, color 0.3s ease;
@@ -242,6 +263,102 @@ body {
   box-shadow: 0 0 15px rgba(59, 130, 246, 0.3);
 }
 
+// ── Brand / Vibrant Utilities ───────────────────────────────────────────────
+.text-gradient-brand {
+  background: var(--brand-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.bg-brand-gradient {
+  background: var(--brand-gradient);
+}
+
+.bg-brand-gradient-soft {
+  background: var(--brand-gradient-soft);
+}
+
+.btn-brand {
+  background: var(--brand-gradient);
+  background-size: 160% 160%;
+  background-position: 0% 50%;
+  color: #fff;
+  box-shadow: 0 8px 20px -6px rgba(19, 91, 236, 0.45);
+  transition: background-position 0.4s ease, box-shadow 0.3s ease, transform 0.2s ease;
+}
+
+.btn-brand:hover {
+  background-position: 100% 50%;
+  box-shadow: 0 10px 26px -6px rgba(255, 122, 26, 0.45);
+  transform: translateY(-1px);
+}
+
+.badge-accent {
+  background: var(--accent-bg);
+  color: var(--accent-400);
+  border: 1px solid rgba(255, 122, 26, 0.25);
+}
+
+.card-vibrant {
+  position: relative;
+  background: var(--card);
+  border: 1px solid var(--border-glass);
+  border-radius: 1rem;
+  overflow: hidden;
+  transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-vibrant::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: var(--brand-gradient);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.card-vibrant:hover {
+  border-color: rgba(255, 122, 26, 0.25);
+  box-shadow: 0 16px 32px -14px rgba(19, 91, 236, 0.25);
+}
+
+.card-vibrant:hover::before {
+  opacity: 1;
+}
+
+.chip-glow {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.05), 0 4px 12px -4px rgba(0, 0, 0, 0.3);
+}
+
+// ── Form Typography ─────────────────────────────────────────────────────────
+// Single consistent label style used across every form/dialog in the app.
+.form-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin-bottom: 6px;
+  padding-left: 2px;
+}
+
+// ── Table Typography ────────────────────────────────────────────────────────
+// Shared sizing so every data table in the app reads at the same density.
+.table-header-row {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.table-cell {
+  font-size: 13px;
+  line-height: 1.4;
+}
+
 // ── Angular Material Overrides ─────────────────────────────────────────────
 .mat-mdc-form-field {
   width: 100%;
@@ -283,8 +400,38 @@ body {
   height: 46px !important;
 }
 
+// Textareas need to grow instead of being clipped inside the fixed 46px row height.
+.mat-mdc-form-field:has(textarea) .mat-mdc-form-field-flex {
+  height: auto !important;
+  min-height: 46px;
+  align-items: flex-start !important;
+  padding-top: 11px !important;
+  padding-bottom: 11px !important;
+}
+
+.mat-mdc-form-field:has(textarea) textarea.mat-mdc-input-element {
+  min-height: 72px;
+  resize: vertical;
+}
+
 .mat-mdc-form-field-subscript-wrapper {
   display: none !important;
+}
+
+// Text inputs / textareas were falling back to Material's default (~16px) typography,
+// visibly larger and inconsistent with the 13px used by selects. Normalize both.
+.mat-mdc-input-element {
+  color: var(--text-primary) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  font-family: 'Inter', sans-serif !important;
+}
+
+.mat-mdc-input-element::placeholder {
+  color: var(--text-faint) !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  opacity: 1 !important;
 }
 
 .mat-mdc-select-value {
@@ -298,6 +445,17 @@ body {
   font-size: 13px !important;
   font-weight: 500 !important;
   font-style: italic !important;
+}
+
+.mat-mdc-select-arrow svg {
+  fill: var(--text-faint) !important;
+}
+
+.mat-datepicker-toggle .mat-mdc-icon-button {
+  color: var(--text-faint) !important;
+  width: 32px !important;
+  height: 32px !important;
+  padding: 4px !important;
 }
 
 .mat-mdc-checkbox .mdc-checkbox .mdc-checkbox__native-control:enabled:not(:checked):not(:indeterminate):not([data-indeterminate=true])~.mdc-checkbox__background {
